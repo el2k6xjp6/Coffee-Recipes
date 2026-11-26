@@ -1,7 +1,13 @@
 import type { Recipe } from "@/types/recipes";
 import { BREW_STEP_TYPES, SWITCH_STATUS } from "@/constants/recipes";
 
+/**
+ * 食譜資料
+ * - targetWater 為「秤上累計重量」
+ * - needsReview: 秒數尚未對照原始影片確認，UI 會顯示「待確認」
+ */
 export const recipes: Recipe[] = [
+  // --- 粕谷哲 惡魔手沖 2025 新版（2025/1 公開）---
   {
     id: "god-devil-standard",
     method: "V60 Switch",
@@ -12,6 +18,10 @@ export const recipes: Recipe[] = [
     ratio: 15,
     temp: 92,
     grindSize: "Grind.Coarse",
+    equipment: ["hario_switch", "scale", "grinder", "gooseneck_kettle", "temp_kettle"],
+    optionalEquipment: ["thermometer"],
+    sourceUrl: "https://youtu.be/4FeUp_zNiiY",
+    totalTime: 210,
     steps: [
       {
         type: BREW_STEP_TYPES.BLOOM,
@@ -54,55 +64,8 @@ export const recipes: Recipe[] = [
       },
     ],
   },
-  {
-    id: "tetsu-kasuya-46",
-    method: "V60",
-    nameKey: "recipes.tetsu_46.name",
-    author: "Tetsu Kasuya",
-    descriptionKey: "recipes.tetsu_46.description",
-    defaultCoffee: 20,
-    ratio: 15,
-    temp: 92,
-    grindSize: "Grind.Coarse",
-    steps: [
-      {
-        type: BREW_STEP_TYPES.BLOOM,
-        startAt: 0,
-        targetWater: 60,
-        noteKey: "steps.bloom",
-      },
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 45,
-        targetWater: 120,
-        noteKey: "steps.pour_sweetness",
-      },
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 90,
-        targetWater: 180,
-        noteKey: "steps.pour_strength",
-      },
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 135,
-        targetWater: 240,
-        noteKey: "steps.pour_strength",
-      },
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 180,
-        targetWater: 300,
-        noteKey: "steps.pour_final",
-      },
-      {
-        type: BREW_STEP_TYPES.WAIT,
-        startAt: 225,
-        targetWater: 300,
-        noteKey: "steps.drain",
-      },
-    ],
-  },
+
+  // --- 粕谷哲 惡魔手沖 初版 ---
   {
     id: "god-devil-switch",
     method: "V60 Switch",
@@ -112,7 +75,12 @@ export const recipes: Recipe[] = [
     defaultCoffee: 20,
     ratio: 14,
     temp: 92,
-    grindSize: "Grind.MediumCoarse",
+    grindSize: "Grind.MediumFine",
+    equipment: ["hario_switch", "scale", "grinder", "gooseneck_kettle", "temp_kettle"],
+    optionalEquipment: ["thermometer"],
+    sourceUrl:
+      "https://outpostcoffee.com/blogs/brew-at-home/tetsu-kasuyas-hario-switch-recipe-for-perfect-coffee",
+    totalTime: 180,
     steps: [
       {
         type: BREW_STEP_TYPES.BLOOM,
@@ -147,87 +115,187 @@ export const recipes: Recipe[] = [
       },
     ],
   },
+
+  // --- 粕谷哲 4:6（平衡版 60/60）---
   {
-    id: "hoffmann-v60-1cup",
+    id: "tetsu-kasuya-46",
+    method: "V60",
+    nameKey: "recipes.tetsu_46.name",
+    author: "Tetsu Kasuya",
+    descriptionKey: "recipes.tetsu_46.description",
+    defaultCoffee: 20,
+    ratio: 15,
+    temp: 92,
+    grindSize: "Grind.Coarse",
+    equipment: ["v60", "scale", "grinder", "gooseneck_kettle"],
+    sourceUrl:
+      "https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya",
+    totalTime: 210,
+    steps: [
+      { type: BREW_STEP_TYPES.BLOOM, startAt: 0, targetWater: 60, noteKey: "steps.bloom" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 45, targetWater: 120, noteKey: "steps.pour_sweetness" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 90, targetWater: 180, noteKey: "steps.pour_strength" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 135, targetWater: 240, noteKey: "steps.pour_strength" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 180, targetWater: 300, noteKey: "steps.pour_final" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 225, targetWater: 300, noteKey: "steps.drain" },
+    ],
+  },
+
+  // --- Matt Winton 五段注水（2021 WBrC 冠軍）---
+  {
+    id: "matt-winton-five-pour",
+    method: "V60",
+    nameKey: "recipes.winton_five_pour.name",
+    author: "Matt Winton",
+    descriptionKey: "recipes.winton_five_pour.description",
+    defaultCoffee: 20,
+    ratio: 15,
+    temp: 93,
+    grindSize: "Grind.Coarse",
+    equipment: ["v60", "scale", "grinder", "gooseneck_kettle"],
+    sourceUrl: "https://honestcoffeeguide.com/brew-recipes/matt-winton-v60-five-pour/",
+    totalTime: 210,
+    steps: [
+      { type: BREW_STEP_TYPES.BLOOM, startAt: 0, targetWater: 60, noteKey: "steps.pour_center_circle" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 30, targetWater: 120, noteKey: "steps.pour_center_circle" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 60, targetWater: 180, noteKey: "steps.pour_center_circle" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 90, targetWater: 240, noteKey: "steps.pour_center_circle" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 120, targetWater: 300, noteKey: "steps.pour_final" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 180, targetWater: 300, noteKey: "steps.drain" },
+    ],
+  },
+
+  // --- James Hoffmann Ultimate V60（原版 30g / 500g）---
+  {
+    id: "hoffmann-ultimate-v60",
     method: "V60",
     nameKey: "recipes.hoffmann_v60.name",
     author: "James Hoffmann",
     descriptionKey: "recipes.hoffmann_v60.description",
-    defaultCoffee: 15,
-    ratio: 16.7, // 60g/1L
-    temp: 100, // James 建議越熱越好
+    defaultCoffee: 30,
+    ratio: 16.7, // 30g / 500g
+    temp: 100, // Hoffmann：越熱越好
     grindSize: "Grind.MediumFine",
+    equipment: ["v60", "scale", "grinder", "gooseneck_kettle", "spoon"],
+    sourceUrl: "https://www.youtube.com/watch?v=AI4ynXzkSQo",
+    totalTime: 210,
     steps: [
-      {
-        type: BREW_STEP_TYPES.BLOOM,
-        startAt: 0,
-        targetWater: 30, // 2x 粉重
-        noteKey: "steps.bloom_swirl", // 悶蒸並搖晃
-      },
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 45,
-        targetWater: 150, // 60% 總水量
-        noteKey: "steps.pour_fast_60",
-      },
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 75, // 1:15
-        targetWater: 250, // 100% 總水量
-        noteKey: "steps.pour_slow_100",
-      },
-      {
-        type: BREW_STEP_TYPES.WAIT,
-        startAt: 105, // 1:45 (給予注水完成後的處理時間)
-        targetWater: 250,
-        noteKey: "steps.stir_swirl", // 攪拌一圈並搖晃
-      },
-      {
-        type: BREW_STEP_TYPES.WAIT,
-        startAt: 180, // 3:00
-        targetWater: 250,
-        noteKey: "steps.drain",
-      },
+      { type: BREW_STEP_TYPES.BLOOM, startAt: 0, targetWater: 60, noteKey: "steps.bloom_swirl" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 45, targetWater: 300, noteKey: "steps.pour_fast_60" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 75, targetWater: 500, noteKey: "steps.pour_slow_100" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 105, targetWater: 500, noteKey: "steps.stir_swirl" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 180, targetWater: 500, noteKey: "steps.drain" },
     ],
   },
+
+  // --- James Hoffmann Better 1 Cup V60（15g / 250g）---
+  {
+    id: "hoffmann-better-1-cup-v60",
+    method: "V60",
+    nameKey: "recipes.hoffmann_1cup.name",
+    author: "James Hoffmann",
+    descriptionKey: "recipes.hoffmann_1cup.description",
+    defaultCoffee: 15,
+    ratio: 16.7, // 15g / 250g
+    temp: 100,
+    grindSize: "Grind.MediumFine",
+    equipment: ["v60", "scale", "grinder", "gooseneck_kettle"],
+    sourceUrl: "https://www.youtube.com/watch?v=1oB1oDrDkHM",
+    totalTime: 180,
+    steps: [
+      { type: BREW_STEP_TYPES.BLOOM, startAt: 0, targetWater: 50, noteKey: "steps.bloom_swirl" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 45, targetWater: 100, noteKey: "steps.pour_gentle" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 70, targetWater: 150, noteKey: "steps.pour_gentle" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 90, targetWater: 200, noteKey: "steps.pour_gentle" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 110, targetWater: 250, noteKey: "steps.pour_gentle" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 120, targetWater: 250, noteKey: "steps.swirl_drawdown" },
+    ],
+  },
+
+  // --- Scott Rao V60（Rao Spin）---
+  {
+    id: "scott-rao-v60",
+    method: "V60",
+    nameKey: "recipes.rao_v60.name",
+    author: "Scott Rao",
+    descriptionKey: "recipes.rao_v60.description",
+    defaultCoffee: 20,
+    ratio: 16.5, // 20g / 330g
+    temp: 97,
+    grindSize: "Grind.Medium",
+    equipment: ["v60", "scale", "grinder", "gooseneck_kettle"],
+    sourceUrl:
+      "https://www.hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-scott-rao",
+    needsReview: true, // 第二次注水依「70% 流下」判斷，秒數為估計
+    totalTime: 255,
+    steps: [
+      { type: BREW_STEP_TYPES.BLOOM, startAt: 0, targetWater: 60, noteKey: "steps.bloom_spin" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 40, targetWater: 200, noteKey: "steps.pour_spin_gentle" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 105, targetWater: 330, noteKey: "steps.pour_after_70_spin" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 180, targetWater: 330, noteKey: "steps.drain" },
+    ],
+  },
+
+  // --- 日式冰手沖 ---
+  {
+    id: "japanese-iced-v60",
+    method: "V60",
+    nameKey: "recipes.japanese_iced.name",
+    author: "Classic",
+    descriptionKey: "recipes.japanese_iced.description",
+    defaultCoffee: 20,
+    ratio: 10, // 熱水 200g，另備冰塊約 100g
+    temp: 93,
+    grindSize: "Grind.MediumFine",
+    equipment: ["v60", "scale", "grinder", "gooseneck_kettle", "ice"],
+    steps: [
+      { type: BREW_STEP_TYPES.BLOOM, startAt: 0, targetWater: 40, noteKey: "steps.bloom_over_ice" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 40, targetWater: 120, noteKey: "steps.pour_steady" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 80, targetWater: 200, noteKey: "steps.pour_steady" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 120, targetWater: 200, noteKey: "steps.swirl_chill" },
+    ],
+  },
+
+  // --- Switch 簡易浸泡 ---
   {
     id: "simple-switch-immersion",
     method: "Switch / Clever",
     nameKey: "recipes.switch_immersion.name",
-    author: "Coffee Lovers",
+    author: "Classic",
     descriptionKey: "recipes.switch_immersion.description",
     defaultCoffee: 20,
     ratio: 16,
     temp: 93,
     grindSize: "Grind.Medium",
+    equipment: ["hario_switch", "scale", "grinder"],
+    optionalEquipment: ["gooseneck_kettle"],
     steps: [
       {
         type: BREW_STEP_TYPES.POUR,
         startAt: 0,
         targetWater: 320,
         temp: 93,
-        switch: SWITCH_STATUS.CLOSED, // 全程關閉
-        noteKey: "steps.pour_all_switch", // 一次注完
+        switch: SWITCH_STATUS.CLOSED,
+        noteKey: "steps.pour_all_switch",
       },
       {
         type: BREW_STEP_TYPES.WAIT,
-        startAt: 120, // 浸泡 2 分鐘
+        startAt: 30,
         targetWater: 320,
         switch: SWITCH_STATUS.CLOSED,
-        noteKey: "steps.steep", // 靜置浸泡
+        noteKey: "steps.steep",
       },
       {
         type: BREW_STEP_TYPES.WAIT,
-        startAt: 130, // 2:10 開始流
+        startAt: 120,
         targetWater: 320,
-        switch: SWITCH_STATUS.OPEN, // 打開開關
-        noteKey: "steps.release_drain", // 釋放濾杯
+        switch: SWITCH_STATUS.OPEN,
+        noteKey: "steps.release_drain",
       },
     ],
   },
-  // ... (原本的 V60 和 Switch 食譜)
 
-  // --- 新增 3: Aeropress 愛樂壓 (James Hoffmann 手法) ---
+  // --- James Hoffmann Ultimate AeroPress ---
   {
     id: "aeropress-standard",
     method: "Aeropress",
@@ -235,112 +303,59 @@ export const recipes: Recipe[] = [
     author: "James Hoffmann",
     descriptionKey: "recipes.aeropress_standard.description",
     defaultCoffee: 11,
-    ratio: 18.2, // 11g / 200ml
-    temp: 99,
-    grindSize: "Grind.Fine",
+    ratio: 18, // 11g / 200g
+    temp: 100,
+    grindSize: "Grind.MediumFine",
+    equipment: ["aeropress", "scale", "grinder"],
+    sourceUrl: "https://www.youtube.com/watch?v=j6VlT_jUVPc",
+    totalTime: 180,
     steps: [
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 0,
-        targetWater: 200,
-        noteKey: "steps.pour_all", // 一次注滿
-      },
-      {
-        type: BREW_STEP_TYPES.WAIT,
-        startAt: 30, // 0:30
-        targetWater: 200,
-        noteKey: "steps.wait_steep", // 靜置浸泡到 2:00
-      },
-      {
-        type: BREW_STEP_TYPES.WAIT,
-        startAt: 120, // 2:00
-        targetWater: 200,
-        noteKey: "steps.swirl_press", // 輕搖並壓桿 (30秒內壓完)
-      },
+      { type: BREW_STEP_TYPES.POUR, startAt: 0, targetWater: 200, noteKey: "steps.pour_all_plunger" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 20, targetWater: 200, noteKey: "steps.wait_steep" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 120, targetWater: 200, noteKey: "steps.swirl_press" },
     ],
   },
 
-  // --- 新增 4: French Press 法式濾壓壺 (經典 4 分鐘) ---
+  // --- James Hoffmann 法式濾壓壺 ---
   {
-    id: "french-press-classic",
+    id: "hoffmann-french-press",
     method: "French Press",
     nameKey: "recipes.french_press_classic.name",
-    author: "Classic",
+    author: "James Hoffmann",
     descriptionKey: "recipes.french_press_classic.description",
     defaultCoffee: 30,
-    ratio: 16.7, // 30g / 500ml
-    temp: 94,
-    grindSize: "Grind.Coarse",
+    ratio: 16.7, // 30g / 500g
+    temp: 100,
+    grindSize: "Grind.Medium",
+    equipment: ["french_press", "scale", "grinder", "spoon"],
+    sourceUrl: "https://www.youtube.com/watch?v=st571DYYTR8",
     steps: [
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 0,
-        targetWater: 500,
-        noteKey: "steps.pour_all",
-      },
-      {
-        type: BREW_STEP_TYPES.WAIT,
-        startAt: 60, // 1:00 (只是標記點，實際上是等 4 分鐘)
-        targetWater: 500,
-        noteKey: "steps.wait_4_min", // 等待 4 分鐘
-      },
-      {
-        type: BREW_STEP_TYPES.WAIT,
-        startAt: 240, // 4:00
-        targetWater: 500,
-        noteKey: "steps.break_crust_scoop", // 破渣並撈除浮沫
-      },
-      {
-        type: BREW_STEP_TYPES.WAIT,
-        startAt: 300, // 5:00 (選用：稍微靜置讓粉沉底)
-        targetWater: 500,
-        noteKey: "steps.plunge_pour", // 壓下濾網並倒出
-      },
+      { type: BREW_STEP_TYPES.POUR, startAt: 0, targetWater: 500, noteKey: "steps.pour_all" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 20, targetWater: 500, noteKey: "steps.wait_4_min" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 240, targetWater: 500, noteKey: "steps.break_crust_scoop" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 270, targetWater: 500, noteKey: "steps.wait_settle" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 540, targetWater: 500, noteKey: "steps.plunge_surface_pour" },
     ],
   },
 
-  // --- 新增 5: Chemex 經典手沖 ---
+  // --- Chemex 經典 ---
   {
     id: "chemex-classic",
     method: "Chemex",
     nameKey: "recipes.chemex_classic.name",
     author: "Classic",
     descriptionKey: "recipes.chemex_classic.description",
-    defaultCoffee: 40, // Chemex 通常煮比較大壺
-    ratio: 15, // 1:15
+    defaultCoffee: 40,
+    ratio: 15,
     temp: 93,
     grindSize: "Grind.MediumCoarse",
+    equipment: ["chemex", "scale", "grinder", "gooseneck_kettle"],
     steps: [
-      {
-        type: BREW_STEP_TYPES.BLOOM,
-        startAt: 0,
-        targetWater: 80, // 2x 粉重
-        noteKey: "steps.bloom",
-      },
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 45,
-        targetWater: 250,
-        noteKey: "steps.pour_steady",
-      },
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 120,
-        targetWater: 450,
-        noteKey: "steps.pour_steady",
-      },
-      {
-        type: BREW_STEP_TYPES.POUR,
-        startAt: 195,
-        targetWater: 600,
-        noteKey: "steps.pour_steady",
-      },
-      {
-        type: BREW_STEP_TYPES.WAIT,
-        startAt: 270, // 4:30 (Chemex 流速慢，通常總時間較長)
-        targetWater: 600,
-        noteKey: "steps.drain",
-      },
+      { type: BREW_STEP_TYPES.BLOOM, startAt: 0, targetWater: 80, noteKey: "steps.bloom" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 45, targetWater: 250, noteKey: "steps.pour_steady" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 120, targetWater: 450, noteKey: "steps.pour_steady" },
+      { type: BREW_STEP_TYPES.POUR, startAt: 195, targetWater: 600, noteKey: "steps.pour_steady" },
+      { type: BREW_STEP_TYPES.WAIT, startAt: 270, targetWater: 600, noteKey: "steps.drain" },
     ],
   },
 ];

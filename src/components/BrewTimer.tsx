@@ -36,7 +36,8 @@ export default function BrewTimer({
     return Math.min((elapsed / duration) * 100, 100);
   }, [seconds, currentStep, nextStep]);
 
-  const totalDuration = recipe.steps[recipe.steps.length - 1].startAt + 30;
+  const totalDuration =
+    recipe.totalTime ?? recipe.steps[recipe.steps.length - 1].startAt + 30;
   const totalProgress = Math.min((seconds / totalDuration) * 100, 100);
 
   const displayTemp = currentStep.temp || recipe.temp;

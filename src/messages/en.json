@@ -23,32 +23,48 @@
       "description": "Precision control over acidity and sweetness via water ratios."
     },
     "devil_pour": {
-      "name": "God-Devil Method",
-      "description": "Kasuya's world-class hybrid method: High-temp extraction followed by low-temp immersion for extreme sweetness."
+      "name": "Devil's Recipe (Original)",
+      "description": "Kasuya's original hybrid method: hot pours with the valve open for aroma, then a 70°C closed-valve immersion for sweetness."
     },
     "god_devil_standard": {
-      "name": "Devil Switch: Ultimate Sweetness",
-      "description": "Optimized for 20g: A 4-stage precision method using temperature drops and immersion switching to maximize sweetness."
+      "name": "Devil's Recipe (2025 Update)",
+      "description": "Tetsu Kasuya's evolved Hario Switch recipe from Jan 2025: a closed-valve bloom, two hot pours with the valve open, then a 70°C immersion finish for intense sweetness."
     },
     "hoffmann_v60": {
       "name": "Ultimate V60 Technique",
-      "description": "James Hoffmann's classic method. High temp, two-stage pour, swirl and stir for high extraction and evenness."
+      "description": "James Hoffmann's classic 30g / 500g method. Boiling water, two-stage pour, a stir and a swirl for high, even extraction."
     },
     "switch_immersion": {
       "name": "Simple Switch Immersion",
       "description": "The easiest and most consistent method. Pour all water, steep, and release for a full-bodied and sweet cup."
     },
     "aeropress_standard": {
-      "name": "Everyday Aeropress",
-      "description": "James Hoffmann's ultimate technique. No inversion needed. Simple, forgiving, clean and sweet."
+      "name": "Ultimate AeroPress",
+      "description": "James Hoffmann's technique. No inversion, no stirring: steep, swirl and press gently for a clean, sweet cup."
     },
     "french_press_classic": {
-      "name": "Classic French Press",
-      "description": "Pure immersion brewing. Long steep time creates a rich, heavy body. Perfect for lazy mornings."
+      "name": "Ultimate French Press",
+      "description": "James Hoffmann's technique: steep 4 minutes, skim the crust, let it settle, then press only to the surface. Rich but surprisingly clean."
     },
     "chemex_classic": {
       "name": "Classic Chemex",
       "description": "Thick filters remove oils and fines, resulting in an incredibly clean, bright, and elegant cup."
+    },
+    "hoffmann_1cup": {
+      "name": "Better 1 Cup V60",
+      "description": "Hoffmann's method designed for a single 15g cup: a bigger bloom and five small, gentle pours keep small brews consistent."
+    },
+    "winton_five_pour": {
+      "name": "Five-Pour V60",
+      "description": "Matt Winton's 2021 World Brewers Cup method: five identical 60g pours, no stirring. Simple, repeatable and balanced."
+    },
+    "rao_v60": {
+      "name": "Rao Spin V60",
+      "description": "Scott Rao's method: spin the bloom hard, pour in two stages and finish with a gentle spin for a flat bed and even extraction."
+    },
+    "japanese_iced": {
+      "name": "Japanese Iced Pour Over",
+      "description": "Brew hot coffee directly onto ice (about half the hot water's weight) to lock in aroma. Bright, clean and refreshing."
     }
   },
   "steps": {
@@ -73,7 +89,18 @@
     "wait_4_min": "Cover & Wait 4 minutes",
     "break_crust_scoop": "Break crust & Scoop foam",
     "plunge_pour": "Plunge (not to bottom) & Pour",
-    "pour_steady": "Pour steadily in circles to target"
+    "pour_steady": "Pour steadily in circles to target",
+    "pour_center_circle": "Pour from the center outward in circles",
+    "pour_gentle": "Pour gently in small circles",
+    "swirl_drawdown": "Swirl gently to flatten the bed, draw down",
+    "bloom_spin": "Bloom, then spin the dripper hard",
+    "pour_spin_gentle": "Pour to target, then a gentle spin",
+    "bloom_over_ice": "Put ice in the server, then bloom",
+    "swirl_chill": "Draw down, then swirl the server until chilled",
+    "pour_all_plunger": "Pour all water, insert plunger (don't press)",
+    "wait_settle": "Let it settle for 5 minutes",
+    "plunge_surface_pour": "Press only to the surface, pour gently",
+    "pour_after_70_spin": "When ~70% has drained, pour to target, then a gentle spin"
   },
   "common": {
     "all": "All",
@@ -87,7 +114,11 @@
     "pause": "Pause",
     "exit": "Exit",
     "switch_open": "Switch: Open",
-    "switch_closed": "Switch: Closed"
+    "switch_closed": "Switch: Closed",
+    "equipment": "You'll need",
+    "optional_equipment": "Optional",
+    "source": "Source",
+    "needs_review": "Timings unverified"
   },
   "Footer": {
     "github": "Source Code",
@@ -101,5 +132,19 @@
     "MediumFine": "Medium Fine",
     "Fine": "Fine",
     "ExtraFine": "Extra Fine"
+  },
+  "Equipment": {
+    "v60": "V60 dripper",
+    "hario_switch": "Hario Switch (or Clever)",
+    "aeropress": "AeroPress",
+    "french_press": "French press",
+    "chemex": "Chemex",
+    "scale": "Scale",
+    "grinder": "Grinder",
+    "gooseneck_kettle": "Gooseneck kettle",
+    "temp_kettle": "Temp-control kettle (2 temps)",
+    "thermometer": "Thermometer",
+    "spoon": "Spoon",
+    "ice": "Ice"
   }
 }

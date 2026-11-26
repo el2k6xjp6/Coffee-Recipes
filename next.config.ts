@@ -30,6 +30,22 @@ const cspHeader = `
 const nextConfig: NextConfig = {
   // PWA 設定已經移到上面的 withPWAInit 裡了，這裡不需要再寫 pwa: {}
 
+  // 食譜 id 更名後的舊網址轉址
+  async redirects() {
+    return [
+      {
+        source: "/:locale(en|zh-TW)/recipe/french-press-classic",
+        destination: "/:locale/recipe/hoffmann-french-press",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|zh-TW)/recipe/hoffmann-v60-1cup",
+        destination: "/:locale/recipe/hoffmann-better-1-cup-v60",
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

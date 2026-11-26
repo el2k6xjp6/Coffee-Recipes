@@ -23,32 +23,48 @@
       "description": "透過調整注水比例來精確控制酸甜感與強度。"
     },
     "devil_pour": {
-      "name": "與惡魔交換的手沖法",
-      "description": "粕谷哲世界冠軍配方：前段高溫萃取香氣，後段低溫浸泡增加甜感。"
+      "name": "惡魔手沖（初版）",
+      "description": "粕谷哲最早的混合萃取法：前段打開開關高溫注水萃取香氣，後段關閉以 70°C 浸泡增加甜感。"
     },
     "god_devil_standard": {
-      "name": "惡魔切換法：極致甜感",
-      "description": "20g 豆專用：透過四段精確溫控與開關切換，榨出咖啡最極致的甜味。"
+      "name": "惡魔手沖（2025 新版）",
+      "description": "粕谷哲 2025 年 1 月公開的進化版 Switch 配方：關閉悶蒸、打開後兩段高溫注水，最後以 70°C 關閉浸泡收尾，甜感更集中。"
     },
     "hoffmann_v60": {
       "name": "究極 V60 沖煮法",
-      "description": "James Hoffmann 的經典手法。高水溫、兩段注水、攪拌與搖晃，帶來高萃取率與均勻的風味。"
+      "description": "James Hoffmann 經典 30g / 500g 手法：沸水、兩段注水、攪拌與搖晃，帶來高且均勻的萃取。"
     },
     "switch_immersion": {
       "name": "Switch 聰明浸泡法",
       "description": "最簡單穩定的手法。將水一次注入，浸泡後釋放，得到口感厚實且甜感豐富的咖啡。"
     },
     "aeropress_standard": {
-      "name": "愛樂壓日常手法",
-      "description": "James Hoffmann 推薦的終極愛樂壓手法。不需要倒置，簡單、容錯率高，能煮出乾淨且甜感豐富的咖啡。"
+      "name": "究極愛樂壓",
+      "description": "James Hoffmann 的手法：不倒置、不攪拌，浸泡後輕搖、慢慢下壓，乾淨又甜。"
     },
     "french_press_classic": {
-      "name": "法式濾壓壺經典沖煮",
-      "description": "最純粹的浸泡式萃取。長浸泡時間帶出咖啡的醇厚度，適合喜歡 heavy body 的人。"
+      "name": "究極法式濾壓壺",
+      "description": "James Hoffmann 的手法：浸泡 4 分鐘、破渣撈沫、靜置沉澱，濾網只壓到液面，醇厚卻意外乾淨。"
     },
     "chemex_classic": {
       "name": "Chemex 經典手沖",
       "description": "Chemex 厚濾紙能濾除油脂與細粉，帶來極致乾淨、明亮且優雅的風味。"
+    },
+    "hoffmann_1cup": {
+      "name": "更好的單杯 V60",
+      "description": "Hoffmann 專為 15g 單杯設計：較大的悶蒸量加上五次輕柔小注水，讓小份量也能穩定好喝。"
+    },
+    "winton_five_pour": {
+      "name": "五段注水法",
+      "description": "Matt Winton 2021 世界沖煮冠軍手法：五次相同的 60g 注水、不攪拌，簡單、穩定又平衡。"
+    },
+    "rao_v60": {
+      "name": "Rao Spin V60",
+      "description": "Scott Rao 的手法：悶蒸後用力旋轉濾杯，兩段注水，最後輕轉讓粉床平整、萃取均勻。"
+    },
+    "japanese_iced": {
+      "name": "日式冰手沖",
+      "description": "熱咖啡直接滴在冰塊上（冰塊約為熱水重量的一半），鎖住香氣，口感明亮清爽。"
     }
   },
   "steps": {
@@ -73,7 +89,18 @@
     "wait_4_min": "蓋上蓋子，靜置 4 分鐘",
     "break_crust_scoop": "攪拌破渣，撈除表面浮沫",
     "plunge_pour": "壓下濾網 (不壓到底)，倒出咖啡",
-    "pour_steady": "穩定緩慢繞圈注水至目標"
+    "pour_steady": "穩定緩慢繞圈注水至目標",
+    "pour_center_circle": "從中心往外繞圈注水",
+    "pour_gentle": "小圈輕柔注水",
+    "swirl_drawdown": "輕搖濾杯讓粉床平整，等待流乾",
+    "bloom_spin": "悶蒸後用力旋轉濾杯",
+    "pour_spin_gentle": "注水到目標後輕轉濾杯",
+    "bloom_over_ice": "下壺先放冰塊，開始悶蒸",
+    "swirl_chill": "流乾後搖晃下壺至冰涼",
+    "pour_all_plunger": "注入所有水，放上活塞（先不要壓）",
+    "wait_settle": "靜置 5 分鐘讓細粉沉澱",
+    "plunge_surface_pour": "濾網只壓到液面，緩慢倒出",
+    "pour_after_70_spin": "等約 70% 流下後注水到目標，再輕轉濾杯"
   },
   "common": {
     "all": "全部",
@@ -87,7 +114,11 @@
     "coffee": "咖啡粉",
     "start_brew": "開始沖煮",
     "pause": "暫停",
-    "exit": "退出"
+    "exit": "退出",
+    "equipment": "所需器具",
+    "optional_equipment": "選用",
+    "source": "出處",
+    "needs_review": "秒數待確認"
   },
   "Footer": {
     "github": "原始碼",
@@ -101,5 +132,19 @@
     "MediumFine": "中細研磨",
     "Fine": "細研磨",
     "ExtraFine": "極細研磨"
+  },
+  "Equipment": {
+    "v60": "V60 濾杯",
+    "hario_switch": "Hario Switch（或聰明濾杯）",
+    "aeropress": "愛樂壓",
+    "french_press": "法式濾壓壺",
+    "chemex": "Chemex",
+    "scale": "電子秤",
+    "grinder": "磨豆機",
+    "gooseneck_kettle": "細口手沖壺",
+    "temp_kettle": "溫控壺（需兩種水溫）",
+    "thermometer": "溫度計",
+    "spoon": "湯匙",
+    "ice": "冰塊"
   }
 }

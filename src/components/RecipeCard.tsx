@@ -10,7 +10,13 @@ import {
   Droplets,
   ChevronRight,
   CupSoda,
+  ExternalLink,
+  Wrench,
 } from "lucide-react";
+import type { Equipment } from "@/types/recipes";
+
+// 幾乎每個食譜都需要，卡片上不重複顯示
+const BASIC_EQUIPMENT: Equipment[] = ["scale", "grinder", "gooseneck_kettle"];
 
 interface Props {
   recipe: Recipe;
@@ -21,6 +27,11 @@ export default function RecipeCard({ recipe }: Props) {
   const tCommon = useTranslations("common");
   const tMethods = useTranslations("Methods");
   const tRecipe = useTranslations();
+  const tEquipment = useTranslations("Equipment");
+
+  const specialEquipment = recipe.equipment.filter(
+    (item) => !BASIC_EQUIPMENT.includes(item),
+  );
 
   const [coffeeWeight, setCoffeeWeight] = useState(recipe.defaultCoffee);
   const totalWater = Math.round(coffeeWeight * recipe.ratio);
@@ -58,9 +69,45 @@ export default function RecipeCard({ recipe }: Props) {
           </h3>
         </div>
 
-        <p className="mt-2 text-sm font-medium text-zinc-500">
-          by {recipe.author}
-        </p>
+        <div className="mt-2 flex items-center gap-2 text-sm font-medium text-zinc-500">
+          <span>by {recipe.author}</span>
+          {recipe.sourceUrl && (
+            <a
+              href={recipe.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-0.5 text-xs text-zinc-600 underline-offset-2 hover:text-zinc-300 hover:underline"
+            >
+              {tCommon("source")}
+              <ExternalLink size={11} />
+            </a>
+          )}
+          {recipe.needsReview && (
+            <span className="rounded-full border border-zinc-700 px-2 py-0.5 text-[10px] text-zinc-500">
+              {tCommon("needs_review")}
+            </span>
+          )}
+        </div>
+
+        {/* 所需器具（基本器具不重複列出） */}
+        {specialEquipment.length > 0 && (
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <Wrench size={12} className="text-zinc-600" />
+            {specialEquipment.map((item) => (
+              <span
+                key={item}
+                className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                  item === "temp_kettle"
+                    ? "bg-orange-500/10 text-orange-400"
+                    : "bg-white/5 text-zinc-300"
+                }`}
+              >
+                {tEquipment(item)}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* 2. 參數網格區：Grid 區域 (標題置頂、數字置底版) */}
