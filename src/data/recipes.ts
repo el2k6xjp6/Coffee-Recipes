@@ -53,7 +53,7 @@ export const recipes: Recipe[] = [
         targetWater: 300,
         temp: 70,
         switch: SWITCH_STATUS.CLOSED,
-        noteKey: "steps.pour_sweetness",
+        noteKey: "steps.pour_immersion_cool",
       },
       {
         type: BREW_STEP_TYPES.WAIT,
@@ -104,7 +104,7 @@ export const recipes: Recipe[] = [
         targetWater: 280,
         temp: 70,
         switch: SWITCH_STATUS.CLOSED,
-        noteKey: "steps.pour_sweetness",
+        noteKey: "steps.pour_immersion_cool",
       },
       {
         type: BREW_STEP_TYPES.WAIT,

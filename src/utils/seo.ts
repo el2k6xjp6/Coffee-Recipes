@@ -1,4 +1,5 @@
 import { Recipe } from "@/types/recipes";
+import { getTotalWater } from "@/utils/recipe";
 
 /**
  * 產生食譜的 JSON-LD 結構化資料
@@ -27,7 +28,7 @@ export function generateRecipeJsonLd(recipe: Recipe, locale: string) {
     // 材料轉換
     recipeIngredient: [
       `${recipe.defaultCoffee}g Coffee Beans`,
-      `${(recipe.defaultCoffee * recipe.ratio).toFixed(0)}g Water`, // 自動計算水量
+      `${getTotalWater(recipe)}g Water`, // 自動計算水量
       `${recipe.temp}°C Water`,
       `${recipe.grindSize} Grind`,
     ],

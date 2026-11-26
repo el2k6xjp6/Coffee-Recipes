@@ -1,259 +1,289 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useTimer } from "@/hooks/useTimer";
+import { useEffect, useRef, useState } from "react";
+import { useTimer, useWakeLock } from "@/hooks/useTimer";
 import type { Recipe } from "@/types/recipes";
 import { ProgressBar } from "./ProgressBar";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
-import { Play, Pause, X, RotateCcw } from "lucide-react";
+import { ArrowLeft, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { BREW_STEP_TYPES, SWITCH_STATUS } from "@/constants/recipes";
+import { formatTime, getTotalTime, getTotalWater, scaleWater } from "@/utils/recipe";
+
+/** 短促提示音 + 震動（AudioContext 需在使用者點擊後建立） */
+function cue(ctx: AudioContext | null, times = 1) {
+  if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+    navigator.vibrate(times > 1 ? [150, 100, 150] : 150);
+  }
+  if (!ctx) return;
+  for (let i = 0; i < times; i++) {
+    const start = ctx.currentTime + i * 0.22;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.18, start);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.18);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + 0.2);
+  }
+}
 
 export default function BrewTimer({
   recipe,
-  initialCoffee,
+  coffee,
+  onExit,
 }: {
   recipe: Recipe;
-  initialCoffee: number;
+  coffee: number;
+  onExit: () => void;
 }) {
   const t = useTranslations();
-  const tCommon = useTranslations("common");
-  const router = useRouter();
+  const tTimer = useTranslations("Timer");
 
-  const [isActive, setIsActive] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+  const audioRef = useRef<AudioContext | null>(null);
+  const totalDuration = getTotalTime(recipe);
+
+  // 完成後自動停止：timer 只在「已開始且未完成」時運作
+  const [doneLatch, setDoneLatch] = useState(false);
+  const isActive = started && !doneLatch;
   const { seconds, reset } = useTimer(isActive);
+  const isDone = seconds >= totalDuration;
+  if (isDone && !doneLatch) setDoneLatch(true);
+  useWakeLock(isActive);
 
-  const currentStepIndex = recipe.steps.findLastIndex(
-    (step) => seconds >= step.startAt,
+  const currentStepIndex = Math.max(
+    0,
+    recipe.steps.findLastIndex((step) => seconds >= step.startAt),
   );
-  const currentStep = recipe.steps[currentStepIndex] || recipe.steps[0];
+  const currentStep = recipe.steps[currentStepIndex];
   const nextStep = recipe.steps[currentStepIndex + 1];
 
-  const stepProgress = useMemo(() => {
-    if (!nextStep) return 100;
-    const duration = nextStep.startAt - currentStep.startAt;
-    const elapsed = seconds - currentStep.startAt;
-    return Math.min((elapsed / duration) * 100, 100);
-  }, [seconds, currentStep, nextStep]);
-
-  const totalDuration =
-    recipe.totalTime ?? recipe.steps[recipe.steps.length - 1].startAt + 30;
+  const stepEnd = nextStep ? nextStep.startAt : totalDuration;
+  const stepProgress = Math.min(
+    ((seconds - currentStep.startAt) / Math.max(1, stepEnd - currentStep.startAt)) * 100,
+    100,
+  );
   const totalProgress = Math.min((seconds / totalDuration) * 100, 100);
 
-  const displayTemp = currentStep.temp || recipe.temp;
-  const isWarmWater = displayTemp <= 85;
+  const displayTemp = currentStep.temp ?? recipe.temp;
+  const isLowTemp = displayTemp < recipe.temp;
+  const targetWater = scaleWater(recipe, currentStep.targetWater, coffee);
+  const prevWater =
+    currentStepIndex > 0
+      ? scaleWater(recipe, recipe.steps[currentStepIndex - 1].targetWater, coffee)
+      : 0;
+  const pourDelta = targetWater - prevWater;
+  const totalWater = getTotalWater(recipe, coffee);
+  const isPouring = pourDelta > 0;
 
-  const scale = initialCoffee / recipe.defaultCoffee;
-  const targetWater = Math.round(currentStep.targetWater * scale);
-  const totalWater = Math.round(recipe.defaultCoffee * recipe.ratio * scale);
+  // 換步驟時提示
+  const lastStepRef = useRef(currentStepIndex);
+  useEffect(() => {
+    if (currentStepIndex === lastStepRef.current) return;
+    lastStepRef.current = currentStepIndex;
+    if (isActive && soundOn) cue(audioRef.current);
+  }, [currentStepIndex, isActive, soundOn]);
 
-  const isDone = seconds >= totalDuration && totalProgress >= 100;
+  // 完成時提示
+  useEffect(() => {
+    if (doneLatch && soundOn) cue(audioRef.current, 2);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [doneLatch]);
 
-  const handleReset = () => {
-    setIsActive(false);
-    reset();
+  const toggle = () => {
+    if (isDone) return;
+    // 在使用者點擊時建立 / 喚醒 AudioContext，行動裝置才會出聲
+    if (!audioRef.current && typeof window !== "undefined" && "AudioContext" in window) {
+      audioRef.current = new AudioContext();
+    }
+    audioRef.current?.resume();
+    setStarted((a) => !a);
   };
 
-  const stepLabel =
+  const restart = () => {
+    setStarted(false);
+    setDoneLatch(false);
+    reset();
+    lastStepRef.current = 0;
+  };
+
+  const typeLabel =
     currentStep.type === BREW_STEP_TYPES.BLOOM
-      ? t("steps.bloom")
+      ? tTimer("type_bloom")
       : currentStep.type === BREW_STEP_TYPES.WAIT
-        ? tCommon("time")
-        : t("steps.pour");
+        ? tTimer("type_wait")
+        : tTimer("type_pour");
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-zinc-950 text-white">
-      {/* Top total progress bar */}
+    <div className="relative flex min-h-dvh flex-col bg-zinc-950 text-white">
       <div className="fixed top-0 left-0 z-50 w-full">
-        <ProgressBar
-          progress={totalProgress}
-          colorClass="bg-amber-500"
-          heightClass="h-[2px]"
-        />
+        <ProgressBar progress={totalProgress} colorClass="bg-amber-500" heightClass="h-[3px]" />
       </div>
 
-      {/* Header */}
-      <header className="relative z-10 flex items-center justify-between px-5 pt-10 pb-2">
+      {/* 頂部 */}
+      <header className="mx-auto flex w-full max-w-md items-center justify-between px-5 pt-6">
         <button
-          onClick={() => router.back()}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-500 transition-colors hover:text-white"
+          onClick={onExit}
+          aria-label={tTimer("back")}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:text-white"
         >
-          <X size={18} />
+          <ArrowLeft size={18} />
         </button>
-        <div className="text-center">
-          <p className="text-[10px] font-medium tracking-[0.25em] text-zinc-600 uppercase">
-            {recipe.author}
+        <div className="min-w-0 px-3 text-center">
+          <p className="truncate text-sm font-bold text-zinc-200">{t(recipe.nameKey)}</p>
+          <p className="text-[11px] text-zinc-500 tabular-nums">
+            {coffee}g · {totalWater}g
           </p>
-          <h1 className="text-sm font-bold text-zinc-200">
-            {t(recipe.nameKey)}
-          </h1>
         </div>
-        {/* Spacer to balance the back button */}
-        <div className="w-10" />
+        <button
+          onClick={() => setSoundOn((s) => !s)}
+          aria-label={soundOn ? tTimer("sound_on") : tTimer("sound_off")}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:text-white"
+        >
+          {soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}
+        </button>
       </header>
 
-      {/* Step track */}
-      <div className="relative z-10 flex items-center justify-center gap-1.5 px-6 py-5">
+      {/* 步驟軌道 */}
+      <div className="flex items-center justify-center gap-1.5 px-6 pt-6">
         {recipe.steps.map((_, i) => (
           <div
             key={i}
             className={`h-1 rounded-full transition-all duration-500 ${
-              i < currentStepIndex
-                ? "w-4 bg-amber-500"
+              isDone || i < currentStepIndex
+                ? "w-4 bg-amber-500/60"
                 : i === currentStepIndex
-                  ? "w-7 bg-amber-400"
+                  ? "w-8 bg-amber-400"
                   : "w-4 bg-zinc-800"
             }`}
           />
         ))}
       </div>
 
-      {/* Hero section */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-4">
-        {/* Step type + switch badges */}
-        <div className="mb-5 flex items-center gap-2">
-          <span className="rounded-full bg-zinc-800/80 px-4 py-1.5 text-[10px] font-black tracking-widest text-zinc-400 uppercase">
-            {stepLabel}
-          </span>
-          {currentStep.switch && (
-            <span
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-black tracking-widest uppercase transition-all ${
-                currentStep.switch === SWITCH_STATUS.OPEN
-                  ? "bg-green-500/10 text-green-400"
-                  : "bg-orange-500/10 text-orange-400"
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 animate-pulse rounded-full ${
-                  currentStep.switch === SWITCH_STATUS.OPEN
-                    ? "bg-green-400"
-                    : "bg-orange-400"
-                }`}
-              />
-              {currentStep.switch === SWITCH_STATUS.OPEN
-                ? tCommon("switch_open")
-                : tCommon("switch_closed")}
-            </span>
-          )}
-        </div>
-
-        {/* Water target — the hero number */}
-        <div className="flex items-end gap-2">
-          <span className="text-[6.5rem] leading-none font-black tracking-tighter tabular-nums text-white drop-shadow-2xl">
-            {targetWater}
-          </span>
-          <span className="mb-3 text-2xl font-bold text-zinc-500">g</span>
-        </div>
-
-        {/* Water progress track */}
-        <div className="mt-3 w-40">
-          <div className="h-1 overflow-hidden rounded-full bg-zinc-800">
-            <div
-              className="h-full rounded-full bg-amber-500 transition-all duration-300"
-              style={{ width: `${(targetWater / totalWater) * 100}%` }}
-            />
-          </div>
-          <p className="mt-1.5 text-center text-[10px] font-medium tabular-nums text-zinc-600">
-            of {totalWater}g total
-          </p>
-        </div>
-
-        {/* Step instruction */}
-        <p className="mt-6 text-center text-lg font-semibold text-zinc-400">
-          {t(currentStep.noteKey)}
-        </p>
-      </div>
-
-      {/* Bottom panel */}
-      <div className="relative z-10 px-4 pb-8">
-        <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-zinc-900/70 shadow-2xl backdrop-blur-xl">
-
-          {/* Time + Temp */}
-          <div className="grid grid-cols-2 divide-x divide-white/5">
-            <div className="flex flex-col items-center py-5">
-              <span className="mb-1.5 text-[10px] font-bold tracking-widest text-zinc-600 uppercase">
-                {tCommon("time")}
+      {/* 主要資訊 */}
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-6 text-center">
+        {isDone ? (
+          <>
+            <p className="text-6xl">☕</p>
+            <p className="mt-6 text-2xl font-black">{tTimer("done")}</p>
+            <p className="mt-2 text-sm text-zinc-500 tabular-nums">{formatTime(seconds)}</p>
+          </>
+        ) : (
+          <>
+            <div className="mb-5 flex flex-wrap items-center justify-center gap-2">
+              <span className="rounded-full bg-zinc-800/80 px-3.5 py-1.5 text-[11px] font-black tracking-widest text-zinc-300 uppercase">
+                {typeLabel}
               </span>
-              <span className="font-mono text-3xl font-black tabular-nums text-white">
-                {Math.floor(seconds / 60)}:
-                {(seconds % 60).toString().padStart(2, "0")}
-              </span>
-            </div>
-            <div className="flex flex-col items-center py-5">
-              <span className="mb-1.5 text-[10px] font-bold tracking-widest text-zinc-600 uppercase">
-                {tCommon("temp")}
-              </span>
-              <span
-                className={`text-3xl font-black tabular-nums transition-colors duration-500 ${
-                  isWarmWater ? "text-cyan-400" : "text-orange-500"
-                }`}
-              >
-                {displayTemp}°
-              </span>
-            </div>
-          </div>
-
-          {/* Next step preview */}
-          {nextStep && !isDone && (
-            <div className="flex items-center gap-3 border-t border-white/5 px-5 py-3">
-              <span className="text-[10px] font-bold tracking-widest text-zinc-700 uppercase">
-                Next
-              </span>
-              <span className="flex-1 truncate text-sm text-zinc-500">
-                {t(nextStep.noteKey)}
-              </span>
-              <span className="shrink-0 font-mono text-xs tabular-nums text-zinc-600">
-                {Math.floor(nextStep.startAt / 60)}:
-                {(nextStep.startAt % 60).toString().padStart(2, "0")}
-              </span>
-            </div>
-          )}
-
-          {/* Done banner */}
-          {isDone && (
-            <div className="border-t border-amber-500/20 bg-amber-500/5 px-5 py-3 text-center text-sm font-bold text-amber-400">
-              Enjoy your coffee ☕
-            </div>
-          )}
-
-          {/* Step progress bar */}
-          <div className="px-4 pb-2">
-            <ProgressBar
-              progress={stepProgress}
-              colorClass="bg-amber-500"
-              heightClass="h-1"
-            />
-          </div>
-
-          {/* Buttons */}
-          <div className="grid grid-cols-5 gap-2.5 p-4">
-            <button
-              onClick={() => setIsActive(!isActive)}
-              className={`col-span-3 flex items-center justify-center gap-2.5 rounded-2xl py-4 text-base font-black tracking-wide transition-all active:scale-[0.97] ${
-                isActive
-                  ? "border border-zinc-700 bg-zinc-800/80 text-zinc-300"
-                  : "bg-white text-zinc-950 shadow-[0_0_24px_rgba(255,255,255,0.1)]"
-              }`}
-            >
-              {isActive ? (
-                <Pause fill="currentColor" size={18} />
-              ) : (
-                <Play fill="currentColor" size={18} />
+              {currentStep.switch && (
+                <span
+                  className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-black ${
+                    currentStep.switch === SWITCH_STATUS.OPEN
+                      ? "bg-green-500/10 text-green-400"
+                      : "bg-orange-500/10 text-orange-400"
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 animate-pulse rounded-full ${
+                      currentStep.switch === SWITCH_STATUS.OPEN ? "bg-green-400" : "bg-orange-400"
+                    }`}
+                  />
+                  {t(
+                    currentStep.switch === SWITCH_STATUS.OPEN
+                      ? "common.switch_open"
+                      : "common.switch_closed",
+                  )}
+                </span>
               )}
-              {isActive ? tCommon("pause") : tCommon("start_brew")}
-            </button>
-            <button
-              onClick={handleReset}
-              className="col-span-1 flex items-center justify-center rounded-2xl border border-zinc-800 text-zinc-500 transition-colors hover:border-zinc-700 hover:text-white active:scale-[0.97]"
+            </div>
+
+            <p className="text-sm font-semibold text-zinc-500">
+              {isPouring ? tTimer("pour_to") : tTimer("hold")}
+            </p>
+            <div className="flex items-end gap-1.5">
+              <span className="text-[6.5rem] leading-none font-black tracking-tighter text-white tabular-nums">
+                {targetWater}
+              </span>
+              <span className="mb-3 text-2xl font-bold text-zinc-500">g</span>
+            </div>
+            <p className="mt-2 text-sm text-zinc-500 tabular-nums">
+              {isPouring && (
+                <span className="mr-2 rounded-md bg-amber-500/10 px-2 py-0.5 font-bold text-amber-400">
+                  {tTimer("this_pour")} +{pourDelta}g
+                </span>
+              )}
+              {tTimer("of_total", { total: totalWater })}
+            </p>
+
+            <p className="mt-6 text-lg font-semibold text-zinc-200">{t(currentStep.noteKey)}</p>
+            <p
+              className={`mt-2 text-sm font-semibold tabular-nums ${
+                isLowTemp ? "text-cyan-400" : "text-orange-400"
+              }`}
             >
-              <RotateCcw size={17} />
-            </button>
-            <button
-              onClick={() => router.back()}
-              className="col-span-1 flex items-center justify-center rounded-2xl border border-zinc-800 text-zinc-500 transition-colors hover:border-zinc-700 hover:text-white active:scale-[0.97]"
-            >
-              <X size={17} />
-            </button>
+              {displayTemp}°C
+            </p>
+          </>
+        )}
+      </main>
+
+      {/* 底部控制區 */}
+      <div className="mx-auto w-full max-w-md px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-zinc-900/70 backdrop-blur-xl">
+          <div className="flex items-center justify-between px-5 pt-4">
+            <span className="font-mono text-4xl font-black tabular-nums">{formatTime(seconds)}</span>
+            {nextStep && !isDone ? (
+              <div className="min-w-0 text-right">
+                <p className="text-[11px] font-bold tracking-widest text-zinc-500 uppercase">
+                  {tTimer("next")} ·{" "}
+                  <span className="text-amber-400 tabular-nums">
+                    {tTimer("next_in", { time: formatTime(nextStep.startAt - seconds) })}
+                  </span>
+                </p>
+                <p className="truncate text-sm text-zinc-400">{t(nextStep.noteKey)}</p>
+              </div>
+            ) : (
+              !isActive &&
+              seconds === 0 && <p className="text-right text-xs text-zinc-500">{tTimer("ready")}</p>
+            )}
+          </div>
+
+          <div className="px-5 pt-3">
+            <ProgressBar progress={isDone ? 100 : stepProgress} colorClass="bg-amber-500" heightClass="h-1" />
+          </div>
+
+          <div className="grid grid-cols-4 gap-2.5 p-4">
+            {isDone ? (
+              <button
+                onClick={restart}
+                className="col-span-4 flex items-center justify-center gap-2 rounded-2xl bg-white py-4 font-black text-zinc-950 active:scale-[0.98]"
+              >
+                <RotateCcw size={18} />
+                {tTimer("restart")}
+              </button>
+            ) : (
+              <>
+                <button
+                  onClick={toggle}
+                  className={`col-span-3 flex items-center justify-center gap-2.5 rounded-2xl py-4 text-base font-black transition-all active:scale-[0.98] ${
+                    isActive
+                      ? "border border-zinc-700 bg-zinc-800/80 text-zinc-200"
+                      : "bg-white text-zinc-950 shadow-[0_0_24px_rgba(255,255,255,0.1)]"
+                  }`}
+                >
+                  {isActive ? <Pause fill="currentColor" size={18} /> : <Play fill="currentColor" size={18} />}
+                  {isActive ? t("common.pause") : t("common.start_brew")}
+                </button>
+                <button
+                  onClick={restart}
+                  aria-label={tTimer("restart")}
+                  className="flex items-center justify-center rounded-2xl border border-zinc-800 text-zinc-400 transition-colors hover:text-white active:scale-[0.98]"
+                >
+                  <RotateCcw size={18} />
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

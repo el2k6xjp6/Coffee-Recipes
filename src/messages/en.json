@@ -12,10 +12,21 @@
     "Siphon": "Siphon"
   },
   "Index": {
-    "title": "Coffee Timer",
+    "title": "Coffee Brew Timer",
     "footer": "Coffee Timer",
     "description": "Your brewing companion",
-    "start": "Select Recipe"
+    "start": "Select Recipe",
+    "tagline": "Follow world-champion recipes, step by step.",
+    "browse": "Browse recipes",
+    "how_title": "How it works",
+    "how_1_title": "Pick a recipe",
+    "how_1_desc": "Filter by brewer. Every recipe lists the gear you need.",
+    "how_2_title": "Prepare",
+    "how_2_desc": "Set your coffee dose. Water, temperature and grind are worked out for you.",
+    "how_3_title": "Brew along",
+    "how_3_desc": "Put your cup on the scale and tare. Pour to the weight shown — we'll beep at each step.",
+    "recipes_title": "Recipes",
+    "recipe_count": "{count} recipes"
   },
   "recipes": {
     "tetsu_46": {
@@ -100,7 +111,8 @@
     "pour_all_plunger": "Pour all water, insert plunger (don't press)",
     "wait_settle": "Let it settle for 5 minutes",
     "plunge_surface_pour": "Press only to the surface, pour gently",
-    "pour_after_70_spin": "When ~70% has drained, pour to target, then a gentle spin"
+    "pour_after_70_spin": "When ~70% has drained, pour to target, then a gentle spin",
+    "pour_immersion_cool": "Close the switch, pour cooler water and steep"
   },
   "common": {
     "all": "All",
@@ -146,5 +158,45 @@
     "thermometer": "Thermometer",
     "spoon": "Spoon",
     "ice": "Ice"
+  },
+  "Recipe": {
+    "back": "All recipes",
+    "dose": "Coffee",
+    "water": "Water",
+    "temp": "Temp",
+    "grind": "Grind",
+    "ratio": "Ratio",
+    "total_time": "Brew time",
+    "equipment": "You'll need",
+    "optional": "Optional",
+    "prepare_title": "Before you start",
+    "prep_grind": "Grind {coffee}g of coffee — {grind}.",
+    "prep_heat": "Heat water to {temp}°C.",
+    "prep_second_temp": "A later step uses {temp}°C water. A temp-control kettle helps, or set some aside to cool.",
+    "prep_scale": "Put the brewer and cup on the scale, add the coffee, then tare to 0.",
+    "prep_weight": "Weights in the timer are the total on the scale, not the amount per pour.",
+    "steps_title": "Steps",
+    "start": "Start brewing",
+    "source": "Watch the original",
+    "needs_review": "Some timings are estimates — adjust them to your coffee.",
+    "decrease": "Less coffee",
+    "increase": "More coffee"
+  },
+  "Timer": {
+    "pour_to": "Pour to",
+    "this_pour": "this pour",
+    "hold": "Hold at",
+    "of_total": "of {total}g",
+    "next": "Next",
+    "next_in": "in {time}",
+    "done": "Done — enjoy your coffee",
+    "ready": "Press start as you begin pouring",
+    "restart": "Restart",
+    "back": "Back to recipe",
+    "sound_on": "Sound on",
+    "sound_off": "Sound off",
+    "type_bloom": "Bloom",
+    "type_pour": "Pour",
+    "type_wait": "Wait"
   }
 }

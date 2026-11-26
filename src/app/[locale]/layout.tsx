@@ -4,7 +4,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Locale, locales } from "@/i18n/config";
 import "../globals.css";
-import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { Metadata, Viewport } from "next"; // 1. 引入型別
 
 const geistSans = Geist({
@@ -22,10 +21,9 @@ const geistMono = Geist_Mono({
  * 把 theme-color 從 metadata 獨立出來
  */
 export const viewport: Viewport = {
-  themeColor: "#fafafa",
+  themeColor: "#09090b",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1, // 如果不希望使用者縮放 (對 App 體驗較好)
 };
 
 /**
@@ -108,7 +106,6 @@ export default async function LocaleLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <NextIntlClientProvider messages={messages}>
-          <LocaleSwitcher />
           {children}
         </NextIntlClientProvider>
       </body>

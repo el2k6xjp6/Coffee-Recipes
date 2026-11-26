@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coffee Brew Timer ☕
 
-## Getting Started
+開源手沖咖啡計時器，收錄世界冠軍與知名咖啡師的配方，一步一步帶你沖煮。
+An open-source pour-over timer with step-by-step recipes from world champions and well-known baristas.
 
-First, run the development server:
+🔗 https://coffee.el2k6xjp6.com
+
+## Features
+
+- **Verified recipes**: Tetsu Kasuya (4:6, Devil's Recipe 2025 / Original), James Hoffmann (V60, 1 Cup, AeroPress, French Press), Matt Winton, Scott Rao, and more — each with a link to the original source
+- **Prepare screen**: required gear, adjustable dose, auto-scaled water, prep checklist and a full step overview
+- **Brew timer**: target weight + amount for this pour, next-step countdown, sound & vibration cues, screen wake lock, drift-free timing
+- Traditional Chinese / English, installable PWA
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Adding a recipe
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Add an entry to `src/data/recipes.ts`. `targetWater` is the **cumulative** weight on the scale.
+2. Add the name, description and any new step texts to both `src/messages/en.json` and `src/messages/zh-TW.json`.
+3. Set `sourceUrl` to the original video or article. If step timings aren't confirmed, set `needsReview: true`.
 
-## Learn More
+## Tech
 
-To learn more about Next.js, take a look at the following resources:
+Next.js 15 (App Router) · next-intl · Tailwind CSS 4 · next-pwa
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT

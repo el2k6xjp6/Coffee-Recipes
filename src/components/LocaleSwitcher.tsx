@@ -1,39 +1,30 @@
-// src/components/LocaleSwitcher.tsx
 "use client";
 
 import { useLocale } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/navigation";
-import { useParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { Languages } from "lucide-react";
 
 export default function LocaleSwitcher() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const params = useParams();
+  const searchParams = useSearchParams();
 
   const toggleLocale = () => {
     const nextLocale = locale === "en" ? "zh-TW" : "en";
-
-    // 使用 query 傳遞參數，符合 next-intl router API
-    router.replace(
-      { pathname, query: params as Record<string, string> },
-      { locale: nextLocale },
-    );
+    const query = Object.fromEntries(searchParams.entries());
+    router.replace({ pathname, query }, { locale: nextLocale });
   };
 
   return (
     <button
       onClick={toggleLocale}
-      className="group fixed top-6 right-6 z-50 flex items-center gap-2 rounded-full border border-zinc-200 bg-white/80 px-3 py-1.5 shadow-sm backdrop-blur-md transition-all hover:shadow-md active:scale-95"
+      aria-label={locale === "en" ? "切換為繁體中文" : "Switch to English"}
+      className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
     >
-      <div className="flex h-5 w-5 items-center justify-center rounded-full bg-zinc-100 transition-colors group-hover:bg-orange-100">
-        <span className="text-[10px] font-bold text-zinc-600 group-hover:text-orange-600">
-          {locale === "en" ? "EN" : "中"}
-        </span>
-      </div>
-      <span className="text-xs font-bold tracking-tight text-zinc-900">
-        {locale === "en" ? "English" : "繁體中文"}
-      </span>
+      <Languages size={14} />
+      {locale === "en" ? "中文" : "EN"}
     </button>
   );
 }

@@ -3,9 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { generateWebSiteJsonLd } from "@/utils/seo";
 import Footer from "@/components/Footer";
 import RecipeExplorer from "@/components/RecipeExplorer";
-import Link from "next/link";
-
-export const runtime = "edge";
+import SiteHeader from "@/components/SiteHeader";
+import { BookOpen, Scale, Timer } from "lucide-react";
 
 export default async function IndexPage({
   params,
@@ -15,53 +14,84 @@ export default async function IndexPage({
   const { locale } = await params;
   const jsonLd = generateWebSiteJsonLd(locale);
   const t = await getTranslations("Index");
-  const tRecipes = await getTranslations("recipes");
+
+  const howSteps = [
+    { icon: BookOpen, title: t("how_1_title"), desc: t("how_1_desc") },
+    { icon: Scale, title: t("how_2_title"), desc: t("how_2_desc") },
+    { icon: Timer, title: t("how_3_title"), desc: t("how_3_desc") },
+  ];
 
   return (
-    // 1. 背景改為深色 zinc-950，並隱藏溢出避免光暈產生 scrollbar
-    <main className="relative flex min-h-screen flex-col items-center overflow-hidden bg-zinc-950">
+    <div className="relative flex min-h-screen flex-col bg-zinc-950 text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[500px] bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.12),transparent_60%)]" />
 
-      {/* 2. 新增：背景氛圍光 (與計時器頁面呼應) */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_var(--tw-gradient-stops))] from-zinc-800/40 via-zinc-950 to-zinc-950" />
+      <SiteHeader />
 
-      {/* 3. 內容區塊都要加 relative z-10 才能浮在光暈上面 */}
-      <header className="relative z-10 px-6 pt-20 pb-8 text-center">
-        <h1 className="mb-3 text-5xl font-black tracking-tighter text-white drop-shadow-xl">
-          {t("title")}
-        </h1>
-        {/* 加個副標題增加質感，如果沒有 key 可以先寫死英文 */}
-        <p className="text-xs font-medium tracking-[0.2em] text-zinc-500 uppercase">
-          {t("description")}
-        </p>
-      </header>
+      <main className="relative mx-auto w-full max-w-6xl flex-1 px-5">
+        {/* Hero */}
+        <section className="pt-16 pb-12 text-center sm:pt-24">
+          <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
+            {t("title")}
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-base text-zinc-400 sm:text-lg">
+            {t("tagline")}
+          </p>
+          <a
+            href="#recipes"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-zinc-950 transition-transform hover:scale-105"
+          >
+            {t("browse")}
+          </a>
+        </section>
 
-      {/* Carousel */}
-      <div className="relative z-10 w-full">
-        <RecipeExplorer recipes={recipes} />
-      </div>
-
-      {/* SEO: server-rendered recipe list, visually hidden but crawlable by Googlebot */}
-      <nav aria-label="recipes" className="sr-only">
-        <ul>
-          {recipes.map((recipe) => {
-            // nameKey format: "recipes.god_devil_standard.name" → strip "recipes." prefix
-            const key = recipe.nameKey.replace(/^recipes\./, "") as Parameters<typeof tRecipes>[0];
-            return (
-              <li key={recipe.id}>
-                <Link href={`/${locale}/recipe/${recipe.id}`}>
-                  {tRecipes(key)}
-                </Link>
+        {/* 怎麼使用 */}
+        <section aria-labelledby="how-title" className="pb-16">
+          <h2
+            id="how-title"
+            className="mb-6 text-center text-xs font-bold tracking-[0.25em] text-zinc-500 uppercase"
+          >
+            {t("how_title")}
+          </h2>
+          <ol className="grid gap-3 sm:grid-cols-3">
+            {howSteps.map(({ icon: Icon, title, desc }, i) => (
+              <li
+                key={title}
+                className="flex gap-4 rounded-2xl border border-white/5 bg-white/[0.02] p-5"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
+                  <Icon size={18} />
+                </span>
+                <div>
+                  <p className="text-sm font-bold text-white">
+                    <span className="mr-1.5 text-zinc-600 tabular-nums">{i + 1}.</span>
+                    {title}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-zinc-500">{desc}</p>
+                </div>
               </li>
-            );
-          })}
-        </ul>
-      </nav>
+            ))}
+          </ol>
+        </section>
+
+        {/* 食譜 */}
+        <section id="recipes" aria-labelledby="recipes-title" className="scroll-mt-20 pb-20">
+          <div className="mb-5 flex items-baseline justify-between">
+            <h2 id="recipes-title" className="text-2xl font-black tracking-tight">
+              {t("recipes_title")}
+            </h2>
+            <span className="text-sm text-zinc-500">
+              {t("recipe_count", { count: recipes.length })}
+            </span>
+          </div>
+          <RecipeExplorer recipes={recipes} />
+        </section>
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }

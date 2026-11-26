@@ -1,0 +1,292 @@
+"use client";
+
+import { useState } from "react";
+import type { Recipe } from "@/types/recipes";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import {
+  ArrowLeft,
+  Check,
+  ExternalLink,
+  Info,
+  Minus,
+  Play,
+  Plus,
+} from "lucide-react";
+import { BREW_STEP_TYPES, SWITCH_STATUS } from "@/constants/recipes";
+import {
+  formatTime,
+  getSecondaryTemp,
+  getTotalTime,
+  getTotalWater,
+  scaleWater,
+} from "@/utils/recipe";
+import BrewTimer from "./BrewTimer";
+import SiteHeader from "./SiteHeader";
+
+const MIN_COFFEE = 5;
+const MAX_COFFEE = 60;
+
+export default function RecipeSession({
+  recipe,
+  initialCoffee,
+}: {
+  recipe: Recipe;
+  initialCoffee: number;
+}) {
+  const t = useTranslations();
+  const tR = useTranslations("Recipe");
+  const tMethods = useTranslations("Methods");
+  const tEquipment = useTranslations("Equipment");
+  const tTimer = useTranslations("Timer");
+
+  const [coffee, setCoffee] = useState(() =>
+    Number.isFinite(initialCoffee) && initialCoffee >= MIN_COFFEE
+      ? Math.min(initialCoffee, MAX_COFFEE)
+      : recipe.defaultCoffee,
+  );
+  const [brewing, setBrewing] = useState(false);
+
+  if (brewing) {
+    return (
+      <BrewTimer
+        recipe={recipe}
+        coffee={coffee}
+        onExit={() => setBrewing(false)}
+      />
+    );
+  }
+
+  const changeCoffee = (next: number) =>
+    setCoffee(Math.min(MAX_COFFEE, Math.max(MIN_COFFEE, Math.round(next))));
+
+  const totalWater = getTotalWater(recipe, coffee);
+  const secondaryTemp = getSecondaryTemp(recipe);
+
+  const prepItems = [
+    tR("prep_grind", { coffee, grind: t(recipe.grindSize) }),
+    tR("prep_heat", { temp: recipe.temp }),
+    ...(secondaryTemp ? [tR("prep_second_temp", { temp: secondaryTemp })] : []),
+    tR("prep_scale"),
+  ];
+
+  const stats = [
+    { label: tR("water"), value: `${totalWater}g` },
+    { label: tR("temp"), value: secondaryTemp ? `${recipe.temp}° / ${secondaryTemp}°` : `${recipe.temp}°C` },
+    { label: tR("grind"), value: t(recipe.grindSize) },
+    { label: tR("total_time"), value: formatTime(getTotalTime(recipe)) },
+  ];
+
+  return (
+    <div className="min-h-screen bg-zinc-950 pb-32 text-white">
+      <SiteHeader />
+
+      <main className="mx-auto max-w-2xl px-5">
+        <Link
+          href="/"
+          className="mt-6 inline-flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-white"
+        >
+          <ArrowLeft size={14} />
+          {tR("back")}
+        </Link>
+
+        {/* 標題 */}
+        <header className="mt-6">
+          <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-400 uppercase">
+            {tMethods(recipe.method)}
+          </span>
+          <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">
+            {t(recipe.nameKey)}
+          </h1>
+          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500">
+            <span>by {recipe.author}</span>
+            {recipe.sourceUrl && (
+              <a
+                href={recipe.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-zinc-400 underline-offset-4 hover:text-white hover:underline"
+              >
+                {tR("source")}
+                <ExternalLink size={12} />
+              </a>
+            )}
+          </p>
+          <p className="mt-4 leading-relaxed text-zinc-300">
+            {t(recipe.descriptionKey)}
+          </p>
+          {recipe.needsReview && (
+            <p className="mt-3 flex items-start gap-2 rounded-xl bg-white/[0.03] px-3 py-2 text-xs text-zinc-500">
+              <Info size={14} className="mt-px shrink-0" />
+              {tR("needs_review")}
+            </p>
+          )}
+        </header>
+
+        {/* 粉量調整 + 參數 */}
+        <section className="mt-8 rounded-3xl border border-white/[0.08] bg-zinc-900/50 p-5">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-semibold text-zinc-400">{tR("dose")}</span>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => changeCoffee(coffee - 1)}
+                aria-label={tR("decrease")}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:bg-white/5 active:scale-95"
+              >
+                <Minus size={16} />
+              </button>
+              <label className="flex items-baseline gap-1">
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={MIN_COFFEE}
+                  max={MAX_COFFEE}
+                  value={coffee}
+                  onChange={(e) => changeCoffee(Number(e.target.value) || MIN_COFFEE)}
+                  aria-label={tR("dose")}
+                  className="w-14 bg-transparent text-center text-3xl font-black tabular-nums focus:outline-none"
+                />
+                <span className="text-sm font-bold text-zinc-500">g</span>
+              </label>
+              <button
+                onClick={() => changeCoffee(coffee + 1)}
+                aria-label={tR("increase")}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:bg-white/5 active:scale-95"
+              >
+                <Plus size={16} />
+              </button>
+            </div>
+          </div>
+          <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {stats.map(({ label, value }) => (
+              <div key={label} className="rounded-2xl bg-white/[0.03] px-3 py-3">
+                <dt className="text-[11px] font-semibold text-zinc-500">{label}</dt>
+                <dd className="mt-1 text-base font-bold text-white tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* 所需器具 */}
+        <section className="mt-8">
+          <h2 className="mb-3 text-lg font-black">{tR("equipment")}</h2>
+          <ul className="flex flex-wrap gap-2">
+            {recipe.equipment.map((item) => (
+              <li
+                key={item}
+                className={`rounded-full border px-3 py-1.5 text-sm ${
+                  item === "temp_kettle"
+                    ? "border-orange-500/30 bg-orange-500/10 text-orange-300"
+                    : "border-white/10 text-zinc-300"
+                }`}
+              >
+                {tEquipment(item)}
+              </li>
+            ))}
+            {recipe.optionalEquipment?.map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-dashed border-white/10 px-3 py-1.5 text-sm text-zinc-500"
+              >
+                {tEquipment(item)} · {tR("optional")}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 開始之前 */}
+        <section className="mt-8">
+          <h2 className="mb-3 text-lg font-black">{tR("prepare_title")}</h2>
+          <ul className="space-y-2">
+            {prepItems.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-zinc-300">
+                <Check size={16} className="mt-0.5 shrink-0 text-amber-400" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm text-amber-200/90">
+            {tR("prep_weight")}
+          </p>
+        </section>
+
+        {/* 步驟總覽 */}
+        <section className="mt-8">
+          <h2 className="mb-3 text-lg font-black">{tR("steps_title")}</h2>
+          <ol className="relative space-y-1 border-l border-white/10 pl-5">
+            {recipe.steps.map((step, i) => {
+              const water = scaleWater(recipe, step.targetWater, coffee);
+              const prevWater =
+                i > 0 ? scaleWater(recipe, recipe.steps[i - 1].targetWater, coffee) : 0;
+              const delta = water - prevWater;
+              const typeKey =
+                step.type === BREW_STEP_TYPES.BLOOM
+                  ? "type_bloom"
+                  : step.type === BREW_STEP_TYPES.WAIT
+                    ? "type_wait"
+                    : "type_pour";
+              return (
+                <li key={i} className="relative py-2.5">
+                  <span className="absolute top-4 -left-[25px] h-2 w-2 rounded-full bg-zinc-600" />
+                  <div className="flex items-baseline justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-semibold text-zinc-500">
+                        <span className="font-mono tabular-nums">{formatTime(step.startAt)}</span>
+                        {" · "}
+                        {tTimer(typeKey)}
+                        {step.temp && step.temp !== recipe.temp && (
+                          <span className="text-cyan-400"> · {step.temp}°C</span>
+                        )}
+                        {step.switch && (
+                          <span
+                            className={
+                              step.switch === SWITCH_STATUS.OPEN
+                                ? "text-green-400"
+                                : "text-orange-400"
+                            }
+                          >
+                            {" · "}
+                            {t(
+                              step.switch === SWITCH_STATUS.OPEN
+                                ? "common.switch_open"
+                                : "common.switch_closed",
+                            )}
+                          </span>
+                        )}
+                      </p>
+                      <p className="mt-0.5 text-sm text-zinc-200">{t(step.noteKey)}</p>
+                    </div>
+                    <p className="shrink-0 text-right tabular-nums">
+                      <span className="text-base font-bold text-white">{water}g</span>
+                      {delta > 0 && (
+                        <span className="block text-xs text-amber-400">+{delta}g</span>
+                      )}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      </main>
+
+      {/* 固定在底部的開始按鈕 */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 px-5 py-4 backdrop-blur-md">
+        <div className="mx-auto flex max-w-2xl items-center gap-4">
+          <div className="hidden text-sm text-zinc-400 sm:block">
+            <span className="font-bold text-white tabular-nums">{coffee}g</span> ·{" "}
+            <span className="tabular-nums">{totalWater}g</span> ·{" "}
+            <span className="tabular-nums">{recipe.temp}°C</span>
+          </div>
+          <button
+            onClick={() => setBrewing(true)}
+            className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-white py-4 text-base font-black text-zinc-950 shadow-[0_0_24px_rgba(255,255,255,0.1)] transition-transform active:scale-[0.98]"
+          >
+            <Play size={18} fill="currentColor" />
+            {tR("start")}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

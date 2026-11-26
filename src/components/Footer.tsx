@@ -2,7 +2,7 @@ import { Github, Coffee, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 mt-auto flex flex-col items-center gap-2 py-2">
+    <footer className="relative z-10 mt-auto flex flex-col items-center gap-3 border-t border-white/5 py-8">
       {/* 1. 社交連結區 (Icon Bar) */}
       <div className="flex items-center gap-6">
         {/* GitHub */}

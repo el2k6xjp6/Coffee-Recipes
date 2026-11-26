@@ -1,8 +1,10 @@
 import { recipes } from "@/data/recipes";
 import { notFound } from "next/navigation";
-import BrewTimer from "@/components/BrewTimer";
+import RecipeSession from "@/components/RecipeSession";
 import { generateRecipeJsonLd } from "@/utils/seo";
 import { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { getTotalWater } from "@/utils/recipe";
 const baseUrl = "https://coffee.el2k6xjp6.com";
 
 export async function generateStaticParams() {
@@ -20,12 +22,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!recipe) return {};
 
   const isZh = locale === "zh-TW";
+  const t = await getTranslations({ locale });
+  const name = t(recipe.nameKey);
+  const water = getTotalWater(recipe);
+  // 例：「惡魔手沖（2025 新版）- V60 Switch 食譜」
   const title = isZh
-    ? `${recipe.method} 手沖咖啡食譜`
-    : `${recipe.method} Brewing Recipe`;
+    ? `${name} - ${recipe.method} 食譜與計時器`
+    : `${name} - ${recipe.method} Recipe & Timer`;
   const description = isZh
-    ? `${recipe.method} 沖煮配方：咖啡粉 ${recipe.defaultCoffee}g，水溫 ${recipe.temp}°C，粉水比 1:${recipe.ratio}。附帶計時器與步驟引導。`
-    : `${recipe.method} brewing recipe: ${recipe.defaultCoffee}g coffee, ${recipe.temp}°C water, 1:${recipe.ratio} ratio. Includes step-by-step timer.`;
+    ? `${t(recipe.descriptionKey)} ${recipe.author} 的配方：咖啡粉 ${recipe.defaultCoffee}g、水 ${water}g、水溫 ${recipe.temp}°C，附逐步計時器。`
+    : `${t(recipe.descriptionKey)} ${recipe.author}'s recipe: ${recipe.defaultCoffee}g coffee, ${water}g water at ${recipe.temp}°C, with a step-by-step timer.`;
   const url = `${baseUrl}/${locale}/recipe/${recipe.id}`;
 
   return {
@@ -73,13 +79,12 @@ export default async function RecipeDetailPage({
   const initialCoffee = coffee ? Number(coffee) : recipe.defaultCoffee;
 
   return (
-    <main className="flex min-h-screen flex-col bg-zinc-950 text-white">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* 這裡我們交給 Client Component 處理複雜的計時邏輯 */}
-      <BrewTimer recipe={recipe} initialCoffee={initialCoffee} />
-    </main>
+      <RecipeSession recipe={recipe} initialCoffee={initialCoffee} />
+    </>
   );
 }

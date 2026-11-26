@@ -12,10 +12,21 @@
     "Siphon": "虹吸壺"
   },
   "Index": {
-    "title": "咖啡計時器",
+    "title": "手沖咖啡計時器",
     "footer": "咖啡計時器",
     "description": "你的手沖伴侶",
-    "start": "選擇配方"
+    "start": "選擇配方",
+    "tagline": "跟著世界冠軍的配方，一步一步沖出好咖啡。",
+    "browse": "瀏覽食譜",
+    "how_title": "怎麼使用",
+    "how_1_title": "選一個食譜",
+    "how_1_desc": "依器具篩選，每個食譜都會列出需要的器具。",
+    "how_2_title": "準備",
+    "how_2_desc": "設定咖啡粉量，水量、水溫、研磨度都幫你算好。",
+    "how_3_title": "跟著計時",
+    "how_3_desc": "把杯子放上電子秤歸零，倒到畫面上的重量，每一步都會提示。",
+    "recipes_title": "食譜",
+    "recipe_count": "共 {count} 個食譜"
   },
   "recipes": {
     "tetsu_46": {
@@ -100,7 +111,8 @@
     "pour_all_plunger": "注入所有水，放上活塞（先不要壓）",
     "wait_settle": "靜置 5 分鐘讓細粉沉澱",
     "plunge_surface_pour": "濾網只壓到液面，緩慢倒出",
-    "pour_after_70_spin": "等約 70% 流下後注水到目標，再輕轉濾杯"
+    "pour_after_70_spin": "等約 70% 流下後注水到目標，再輕轉濾杯",
+    "pour_immersion_cool": "關閉開關，注入低溫水浸泡"
   },
   "common": {
     "all": "全部",
@@ -146,5 +158,45 @@
     "thermometer": "溫度計",
     "spoon": "湯匙",
     "ice": "冰塊"
+  },
+  "Recipe": {
+    "back": "所有食譜",
+    "dose": "咖啡粉",
+    "water": "水量",
+    "temp": "水溫",
+    "grind": "研磨度",
+    "ratio": "水粉比",
+    "total_time": "總時間",
+    "equipment": "所需器具",
+    "optional": "選用",
+    "prepare_title": "開始之前",
+    "prep_grind": "磨 {coffee}g 咖啡豆，{grind}。",
+    "prep_heat": "把水加熱到 {temp}°C。",
+    "prep_second_temp": "之後的步驟會用到 {temp}°C 的水，建議用溫控壺，或先倒一些出來放涼。",
+    "prep_scale": "把濾杯和下壺放上電子秤，倒入咖啡粉後歸零。",
+    "prep_weight": "計時器顯示的是秤上的「累計重量」，不是每次要倒的量。",
+    "steps_title": "步驟",
+    "start": "開始沖煮",
+    "source": "觀看原始出處",
+    "needs_review": "部分秒數為估計值，請依你的豆子調整。",
+    "decrease": "減少粉量",
+    "increase": "增加粉量"
+  },
+  "Timer": {
+    "pour_to": "倒到",
+    "this_pour": "這次倒",
+    "hold": "維持在",
+    "of_total": "共 {total}g",
+    "next": "下一步",
+    "next_in": "{time} 後",
+    "done": "完成，享用你的咖啡吧",
+    "ready": "開始注水時按下開始",
+    "restart": "重來",
+    "back": "回到食譜",
+    "sound_on": "聲音開",
+    "sound_off": "聲音關",
+    "type_bloom": "悶蒸",
+    "type_pour": "注水",
+    "type_wait": "等待"
   }
 }
