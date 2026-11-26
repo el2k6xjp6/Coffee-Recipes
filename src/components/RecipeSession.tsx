@@ -43,6 +43,7 @@ const FOUR_SIX_TASTE_KEY = "coffee-timer:46:taste";
 const FOUR_SIX_STRENGTH_KEY = "coffee-timer:46:strength";
 import BrewTimer from "./BrewTimer";
 import SiteHeader from "./SiteHeader";
+import Footer from "./Footer";
 import GrindGuide from "./GrindGuide";
 import { getGuideForMethod } from "@/data/methods";
 import NoScaleGuide from "./NoScaleGuide";
@@ -444,6 +445,8 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
           </div>
         </section>
       </main>
+
+      <Footer />
 
       {/* 固定在底部的開始按鈕 */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 px-5 py-4 backdrop-blur-md">

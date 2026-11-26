@@ -4,6 +4,7 @@ import type { FeedbackIssue, Recipe } from "@/types/recipes";
 import { useTranslations } from "next-intl";
 import { Lightbulb, X } from "lucide-react";
 import { useStoredFeedback } from "@/hooks/useStored";
+import SupportButton from "./SupportButton";
 
 const ISSUES: FeedbackIssue[] = [
   "sour",
@@ -33,6 +34,7 @@ function Advice({ recipe, issue }: { recipe: Recipe; issue: FeedbackIssue }) {
 /** 沖完後：選擇這杯的感覺，顯示調整建議並記住 */
 export function FeedbackPicker({ recipe }: { recipe: Recipe }) {
   const t = useTranslations("Feedback");
+  const tFooter = useTranslations("Footer");
   const [issue, setIssue] = useStoredFeedback(recipe.id);
 
   return (
@@ -61,6 +63,14 @@ export function FeedbackPicker({ recipe }: { recipe: Recipe }) {
           <Advice recipe={recipe} issue={issue} />
         </div>
       )}
+
+      {/* 沖完一杯是最自然的感謝時機：輕量邀請，不用彈窗 */}
+      <div className="mt-6 flex flex-col items-center gap-3 border-t border-white/5 pt-5">
+        <p className="max-w-xs text-xs leading-relaxed text-zinc-500">
+          {tFooter("done_blurb")}
+        </p>
+        <SupportButton size="sm" />
+      </div>
     </div>
   );
 }

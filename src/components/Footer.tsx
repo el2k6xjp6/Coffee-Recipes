@@ -1,10 +1,19 @@
-import { Github, Coffee, Mail } from "lucide-react";
+import { Github, Mail } from "lucide-react";
+import { useTranslations } from "next-intl";
+import SupportButton from "./SupportButton";
 
 export default function Footer() {
+  const t = useTranslations("Footer");
   return (
     <footer className="relative z-10 mt-auto flex flex-col items-center gap-3 border-t border-white/5 py-8">
-      {/* 1. 社交連結區 (Icon Bar) */}
-      <div className="flex items-center gap-6">
+      {/* 1. 支持作者：醒目的文字按鈕 */}
+      <p className="max-w-xs text-center text-xs text-zinc-500">
+        {t("support_blurb")}
+      </p>
+      <SupportButton />
+
+      {/* 2. 其他連結 */}
+      <div className="mt-2 flex items-center gap-6">
         {/* GitHub */}
         <a
           href="https://github.com/el2k6xjp6/Coffee-Recipes"
@@ -14,17 +23,6 @@ export default function Footer() {
           aria-label="GitHub Repo"
         >
           <Github size={20} />
-        </a>
-
-        {/* Buy Me a Coffee (重點強調) */}
-        <a
-          href="https://www.buymeacoffee.com/el2k6xjp6"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group flex items-center justify-center rounded-full bg-amber-500/10 p-2 text-amber-500 transition-all hover:scale-110 hover:bg-amber-500 hover:text-zinc-950"
-          aria-label="Buy me a coffee"
-        >
-          <Coffee size={20} strokeWidth={2.5} />
         </a>
 
         {/* Email 或 個人網站 */}
@@ -37,7 +35,7 @@ export default function Footer() {
         </a>
       </div>
 
-      {/* 2. 版權宣告 & 版本號 */}
+      {/* 3. 版權宣告 & 版本號 */}
       <div className="flex flex-col items-center gap-1 text-[10px] tracking-widest text-zinc-600 uppercase">
         <p>© 2026 Coffee Timer. Open Source Project.</p>
         <p className="opacity-50">v1.0.0 • Made with ❤️ by el2k6xjp6</p>

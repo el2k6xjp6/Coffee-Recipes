@@ -13,6 +13,7 @@ export const BASE_NAMESPACES = [
   "Equipment",
   "recipes",
   "Index",
+  "Footer",
 ] as const;
 
 /** 食譜頁額外需要：準備頁、計時器、回饋、磨豆機等 */
