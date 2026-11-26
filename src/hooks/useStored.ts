@@ -1,4 +1,5 @@
 import { useMemo, useSyncExternalStore } from "react";
+import type { FeedbackIssue } from "@/types/recipes";
 
 /**
  * 以 localStorage 儲存使用者偏好（收藏、上次粉量）
@@ -74,5 +75,30 @@ export function useStoredDose(recipeId: string) {
   const dose = raw === null ? null : Number(raw);
   const setDose = (value: number | null) =>
     writeStored(doseKey(recipeId), value === null ? null : String(value));
-  return [dose !== null && Number.isFinite(dose) ? dose : null, setDose] as const;
+  return [
+    dose !== null && Number.isFinite(dose) ? dose : null,
+    setDose,
+  ] as const;
+}
+
+// --- 每個食譜上次沖完的回饋 ---
+const feedbackKey = (recipeId: string) => `coffee-timer:feedback:${recipeId}`;
+const FEEDBACK_ISSUES: FeedbackIssue[] = [
+  "sour",
+  "bitter",
+  "weak",
+  "strong",
+  "fast",
+  "slow",
+  "good",
+];
+
+export function useStoredFeedback(recipeId: string) {
+  const raw = useStoredRaw(feedbackKey(recipeId));
+  const issue = FEEDBACK_ISSUES.includes(raw as FeedbackIssue)
+    ? (raw as FeedbackIssue)
+    : null;
+  const setIssue = (value: FeedbackIssue | null) =>
+    writeStored(feedbackKey(recipeId), value);
+  return [issue, setIssue] as const;
 }

@@ -225,5 +225,28 @@
     "recipe_setting": "{author} uses {value}",
     "source_note": "Counted from zero (burrs fully closed) — dial in by taste. Ranges from",
     "not_listed": "Grinder not listed? Use the grind size above."
+  },
+  "Feedback": {
+    "title": "How was this cup?",
+    "last_time": "Last time: {issue}",
+    "dismiss": "Dismiss",
+    "one_change": "Change one thing at a time so you can tell what made the difference.",
+    "issue_sour": "Sour or thin",
+    "issue_bitter": "Bitter or dry",
+    "issue_weak": "Too weak",
+    "issue_strong": "Too strong",
+    "issue_fast": "Drained too fast",
+    "issue_slow": "Drained too slow",
+    "issue_good": "Just right",
+    "advice_sour": "Under-extracted. Next time grind a little finer, or raise the water temperature by 1–2°C.",
+    "advice_bitter": "Over-extracted. Next time grind a little coarser, drop the temperature by 1–2°C, and agitate less when pouring.",
+    "advice_weak": "Balanced but weak: add 1–2g of coffee and keep the grind the same.",
+    "advice_strong": "Balanced but strong: use 1–2g less coffee and keep the grind the same.",
+    "advice_fast": "A fast drawdown usually tastes sour and thin. Grind a little finer next time.",
+    "advice_slow": "A slow drawdown usually tastes bitter and dry. Grind a little coarser and pour more gently.",
+    "advice_good": "Keep this dose and grind setting and brew it the same way next time.",
+    "tip_46_sweeter": "4:6 tip from Kasuya: in the first 40%, pour less in the first pour and more in the second — less water first means more sweetness.",
+    "tip_46_stronger": "4:6 tip from Kasuya: split the last 60% into more pours (e.g. 4 instead of 3) for a stronger cup.",
+    "tip_46_lighter": "4:6 tip from Kasuya: split the last 60% into fewer pours (e.g. 2 instead of 3) for a lighter cup."
   }
 }

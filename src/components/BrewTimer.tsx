@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTimer, useWakeLock } from "@/hooks/useTimer";
 import type { Recipe } from "@/types/recipes";
 import { ProgressBar } from "./ProgressBar";
+import { FeedbackPicker } from "./BrewFeedback";
 import { useTranslations } from "next-intl";
 import {
   ArrowLeft,
@@ -23,7 +24,12 @@ import {
 
 /** 短促提示音 + 震動（AudioContext 需在使用者點擊後建立） */
 function cue(ctx: AudioContext | null, times = 1) {
-  if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+  // 瀏覽器只允許使用者互動過的頁面震動
+  if (
+    typeof navigator !== "undefined" &&
+    "vibrate" in navigator &&
+    (navigator.userActivation?.hasBeenActive ?? true)
+  ) {
     navigator.vibrate(times > 1 ? [150, 100, 150] : 150);
   }
   if (!ctx) return;
@@ -217,11 +223,12 @@ export default function BrewTimer({
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-6 text-center">
         {isDone ? (
           <>
-            <p className="text-6xl">☕</p>
-            <p className="mt-6 text-2xl font-black">{tTimer("done")}</p>
+            <p className="text-5xl">☕</p>
+            <p className="mt-4 text-2xl font-black">{tTimer("done")}</p>
             <p className="mt-2 text-sm text-zinc-500 tabular-nums">
               {formatTime(seconds)}
             </p>
+            <FeedbackPicker recipe={recipe} />
           </>
         ) : (
           <>

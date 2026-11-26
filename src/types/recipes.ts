@@ -38,6 +38,16 @@ export type Equipment =
   | "spoon"
   | "ice";
 
+/** 沖完後的回饋 */
+export type FeedbackIssue =
+  | "sour"
+  | "bitter"
+  | "weak"
+  | "strong"
+  | "fast"
+  | "slow"
+  | "good";
+
 export type Difficulty = "beginner" | "intermediate" | "advanced";
 
 export interface Recipe {
@@ -65,6 +75,8 @@ export interface Recipe {
   totalTime?: number;
   /** 原始出處明確寫出的磨豆機刻度，優先於通用對照表 */
   grinderSettings?: { grinder: GrinderId; value: string }[];
+  /** 食譜專屬的調整建議（翻譯 key），會接在通用建議後面 */
+  feedbackTips?: Partial<Record<FeedbackIssue, string>>;
   /** 步驟秒數尚未對照原始影片確認 */
   needsReview?: boolean;
 }

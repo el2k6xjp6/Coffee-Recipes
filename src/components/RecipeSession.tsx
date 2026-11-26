@@ -26,6 +26,7 @@ import {
 import BrewTimer from "./BrewTimer";
 import SiteHeader from "./SiteHeader";
 import GrindGuide from "./GrindGuide";
+import { FeedbackReminder } from "./BrewFeedback";
 import { useFavorites, useStoredDose } from "@/hooks/useStored";
 
 const MIN_COFFEE = 5;
@@ -171,6 +172,7 @@ export default function RecipeSession({
               {tR("needs_review")}
             </p>
           )}
+          <FeedbackReminder recipe={recipe} />
         </header>
 
         {/* 粉量調整 + 參數 */}
