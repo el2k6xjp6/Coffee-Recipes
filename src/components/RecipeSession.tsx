@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   Check,
   ExternalLink,
+  Heart,
   Info,
   Minus,
   Play,
@@ -16,6 +17,7 @@ import {
 import { BREW_STEP_TYPES, SWITCH_STATUS } from "@/constants/recipes";
 import {
   formatTime,
+  getIce,
   getSecondaryTemp,
   getTotalTime,
   getTotalWater,
@@ -23,16 +25,18 @@ import {
 } from "@/utils/recipe";
 import BrewTimer from "./BrewTimer";
 import SiteHeader from "./SiteHeader";
+import { useFavorites, useStoredDose } from "@/hooks/useStored";
 
 const MIN_COFFEE = 5;
 const MAX_COFFEE = 60;
 
 export default function RecipeSession({
   recipe,
-  initialCoffee,
+  urlCoffee,
 }: {
   recipe: Recipe;
-  initialCoffee: number;
+  /** 網址上的 ?coffee= 參數（分享連結用），優先於記住的粉量 */
+  urlCoffee: number | null;
 }) {
   const t = useTranslations();
   const tR = useTranslations("Recipe");
@@ -40,12 +44,18 @@ export default function RecipeSession({
   const tEquipment = useTranslations("Equipment");
   const tTimer = useTranslations("Timer");
 
-  const [coffee, setCoffee] = useState(() =>
-    Number.isFinite(initialCoffee) && initialCoffee >= MIN_COFFEE
-      ? Math.min(initialCoffee, MAX_COFFEE)
-      : recipe.defaultCoffee,
-  );
+  const [storedDose, setStoredDose] = useStoredDose(recipe.id);
+  const { favorites, toggleFavorite } = useFavorites();
+  const isFavorite = favorites.has(recipe.id);
   const [brewing, setBrewing] = useState(false);
+
+  // 粉量優先順序：網址參數 → 上次用的 → 食譜預設
+  const clampDose = (n: number | null) =>
+    n !== null && Number.isFinite(n) && n >= MIN_COFFEE
+      ? Math.min(n, MAX_COFFEE)
+      : null;
+  const [urlDose, setUrlDose] = useState(() => clampDose(urlCoffee));
+  const coffee = urlDose ?? clampDose(storedDose) ?? recipe.defaultCoffee;
 
   if (brewing) {
     return (
@@ -57,22 +67,35 @@ export default function RecipeSession({
     );
   }
 
-  const changeCoffee = (next: number) =>
-    setCoffee(Math.min(MAX_COFFEE, Math.max(MIN_COFFEE, Math.round(next))));
+  const changeCoffee = (next: number) => {
+    const value = Math.min(MAX_COFFEE, Math.max(MIN_COFFEE, Math.round(next)));
+    setUrlDose(null); // 使用者手動調整後，以記住的值為準
+    setStoredDose(value === recipe.defaultCoffee ? null : value);
+  };
 
   const totalWater = getTotalWater(recipe, coffee);
   const secondaryTemp = getSecondaryTemp(recipe);
+  const ice = getIce(recipe, coffee);
 
   const prepItems = [
     tR("prep_grind", { coffee, grind: t(recipe.grindSize) }),
     tR("prep_heat", { temp: recipe.temp }),
+    ...(ice ? [tR("prep_ice", { ice })] : []),
     ...(secondaryTemp ? [tR("prep_second_temp", { temp: secondaryTemp })] : []),
     tR("prep_scale"),
   ];
 
   const stats = [
-    { label: tR("water"), value: `${totalWater}g` },
-    { label: tR("temp"), value: secondaryTemp ? `${recipe.temp}° / ${secondaryTemp}°` : `${recipe.temp}°C` },
+    {
+      label: tR("water"),
+      value: ice ? `${totalWater}g + ${tR("ice")} ${ice}g` : `${totalWater}g`,
+    },
+    {
+      label: tR("temp"),
+      value: secondaryTemp
+        ? `${recipe.temp}° / ${secondaryTemp}°`
+        : `${recipe.temp}°C`,
+    },
     { label: tR("grind"), value: t(recipe.grindSize) },
     { label: tR("total_time"), value: formatTime(getTotalTime(recipe)) },
   ];
@@ -92,9 +115,35 @@ export default function RecipeSession({
 
         {/* 標題 */}
         <header className="mt-6">
-          <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-400 uppercase">
-            {tMethods(recipe.method)}
-          </span>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-400 uppercase">
+                {tMethods(recipe.method)}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
+                  recipe.difficulty === "beginner"
+                    ? "bg-green-500/10 text-green-400"
+                    : recipe.difficulty === "advanced"
+                      ? "bg-red-500/10 text-red-400"
+                      : "bg-white/5 text-zinc-400"
+                }`}
+              >
+                {tR(`difficulty_${recipe.difficulty}`)}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => toggleFavorite(recipe.id)}
+              aria-pressed={isFavorite}
+              aria-label={tR(isFavorite ? "favorite_remove" : "favorite_add")}
+              className={`flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition-colors active:scale-90 ${
+                isFavorite ? "text-rose-400" : "text-zinc-500 hover:text-white"
+              }`}
+            >
+              <Heart size={18} fill={isFavorite ? "currentColor" : "none"} />
+            </button>
+          </div>
           <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">
             {t(recipe.nameKey)}
           </h1>
@@ -126,7 +175,9 @@ export default function RecipeSession({
         {/* 粉量調整 + 參數 */}
         <section className="mt-8 rounded-3xl border border-white/[0.08] bg-zinc-900/50 p-5">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-zinc-400">{tR("dose")}</span>
+            <span className="text-sm font-semibold text-zinc-400">
+              {tR("dose")}
+            </span>
             <div className="flex items-center gap-3">
               <button
                 onClick={() => changeCoffee(coffee - 1)}
@@ -142,7 +193,9 @@ export default function RecipeSession({
                   min={MIN_COFFEE}
                   max={MAX_COFFEE}
                   value={coffee}
-                  onChange={(e) => changeCoffee(Number(e.target.value) || MIN_COFFEE)}
+                  onChange={(e) =>
+                    changeCoffee(Number(e.target.value) || MIN_COFFEE)
+                  }
                   aria-label={tR("dose")}
                   className="w-14 bg-transparent text-center text-3xl font-black tabular-nums focus:outline-none"
                 />
@@ -157,11 +210,26 @@ export default function RecipeSession({
               </button>
             </div>
           </div>
+          {coffee !== recipe.defaultCoffee && (
+            <button
+              onClick={() => changeCoffee(recipe.defaultCoffee)}
+              className="mt-2 ml-auto block text-xs text-zinc-500 underline-offset-4 hover:text-white hover:underline"
+            >
+              {tR("reset_dose", { dose: recipe.defaultCoffee })}
+            </button>
+          )}
           <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {stats.map(({ label, value }) => (
-              <div key={label} className="rounded-2xl bg-white/[0.03] px-3 py-3">
-                <dt className="text-[11px] font-semibold text-zinc-500">{label}</dt>
-                <dd className="mt-1 text-base font-bold text-white tabular-nums">{value}</dd>
+              <div
+                key={label}
+                className="rounded-2xl bg-white/[0.03] px-3 py-3"
+              >
+                <dt className="text-[11px] font-semibold text-zinc-500">
+                  {label}
+                </dt>
+                <dd className="mt-1 text-base font-bold text-white tabular-nums">
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -199,7 +267,10 @@ export default function RecipeSession({
           <h2 className="mb-3 text-lg font-black">{tR("prepare_title")}</h2>
           <ul className="space-y-2">
             {prepItems.map((item) => (
-              <li key={item} className="flex gap-3 text-sm leading-relaxed text-zinc-300">
+              <li
+                key={item}
+                className="flex gap-3 text-sm leading-relaxed text-zinc-300"
+              >
                 <Check size={16} className="mt-0.5 shrink-0 text-amber-400" />
                 {item}
               </li>
@@ -217,7 +288,9 @@ export default function RecipeSession({
             {recipe.steps.map((step, i) => {
               const water = scaleWater(recipe, step.targetWater, coffee);
               const prevWater =
-                i > 0 ? scaleWater(recipe, recipe.steps[i - 1].targetWater, coffee) : 0;
+                i > 0
+                  ? scaleWater(recipe, recipe.steps[i - 1].targetWater, coffee)
+                  : 0;
               const delta = water - prevWater;
               const typeKey =
                 step.type === BREW_STEP_TYPES.BLOOM
@@ -231,11 +304,16 @@ export default function RecipeSession({
                   <div className="flex items-baseline justify-between gap-4">
                     <div>
                       <p className="text-xs font-semibold text-zinc-500">
-                        <span className="font-mono tabular-nums">{formatTime(step.startAt)}</span>
+                        <span className="font-mono tabular-nums">
+                          {formatTime(step.startAt)}
+                        </span>
                         {" · "}
                         {tTimer(typeKey)}
                         {step.temp && step.temp !== recipe.temp && (
-                          <span className="text-cyan-400"> · {step.temp}°C</span>
+                          <span className="text-cyan-400">
+                            {" "}
+                            · {step.temp}°C
+                          </span>
                         )}
                         {step.switch && (
                           <span
@@ -254,12 +332,18 @@ export default function RecipeSession({
                           </span>
                         )}
                       </p>
-                      <p className="mt-0.5 text-sm text-zinc-200">{t(step.noteKey)}</p>
+                      <p className="mt-0.5 text-sm text-zinc-200">
+                        {t(step.noteKey)}
+                      </p>
                     </div>
                     <p className="shrink-0 text-right tabular-nums">
-                      <span className="text-base font-bold text-white">{water}g</span>
+                      <span className="text-base font-bold text-white">
+                        {water}g
+                      </span>
                       {delta > 0 && (
-                        <span className="block text-xs text-amber-400">+{delta}g</span>
+                        <span className="block text-xs text-amber-400">
+                          +{delta}g
+                        </span>
                       )}
                     </p>
                   </div>
@@ -274,8 +358,8 @@ export default function RecipeSession({
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/5 bg-zinc-950/90 px-5 py-4 backdrop-blur-md">
         <div className="mx-auto flex max-w-2xl items-center gap-4">
           <div className="hidden text-sm text-zinc-400 sm:block">
-            <span className="font-bold text-white tabular-nums">{coffee}g</span> ·{" "}
-            <span className="tabular-nums">{totalWater}g</span> ·{" "}
+            <span className="font-bold text-white tabular-nums">{coffee}g</span>{" "}
+            · <span className="tabular-nums">{totalWater}g</span> ·{" "}
             <span className="tabular-nums">{recipe.temp}°C</span>
           </div>
           <button

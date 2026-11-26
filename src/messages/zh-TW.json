@@ -26,7 +26,9 @@
     "how_3_title": "跟著計時",
     "how_3_desc": "把杯子放上電子秤歸零，倒到畫面上的重量，每一步都會提示。",
     "recipes_title": "食譜",
-    "recipe_count": "共 {count} 個食譜"
+    "recipe_count": "共 {count} 個食譜",
+    "filter_beginner": "新手友善",
+    "filter_favorites": "收藏"
   },
   "recipes": {
     "tetsu_46": {
@@ -180,7 +182,15 @@
     "source": "觀看原始出處",
     "needs_review": "部分秒數為估計值，請依你的豆子調整。",
     "decrease": "減少粉量",
-    "increase": "增加粉量"
+    "increase": "增加粉量",
+    "difficulty_beginner": "新手友善",
+    "difficulty_intermediate": "進階",
+    "difficulty_advanced": "挑戰",
+    "ice": "冰塊",
+    "prep_ice": "在下壺放入 {ice}g 冰塊。",
+    "reset_dose": "恢復預設 {dose}g",
+    "favorite_add": "加入收藏",
+    "favorite_remove": "取消收藏"
   },
   "Timer": {
     "pour_to": "倒到",

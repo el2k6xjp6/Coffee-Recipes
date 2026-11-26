@@ -1,4 +1,4 @@
-import type { Equipment, Recipe } from "@/types/recipes";
+import type { Difficulty, Equipment, Recipe } from "@/types/recipes";
 
 /** 幾乎每個食譜都需要，卡片上不重複顯示 */
 export const BASIC_EQUIPMENT: Equipment[] = ["scale", "grinder", "gooseneck_kettle"];
@@ -21,6 +21,17 @@ export const scaleWater = (recipe: Recipe, water: number, coffee: number) =>
  */
 export const getTotalWater = (recipe: Recipe, coffee = recipe.defaultCoffee) =>
   scaleWater(recipe, recipe.steps[recipe.steps.length - 1].targetWater, coffee);
+
+/** 首頁排序用：新手友善的排前面 */
+export const DIFFICULTY_RANK: Record<Difficulty, number> = {
+  beginner: 0,
+  intermediate: 1,
+  advanced: 2,
+};
+
+/** 冰塊重量跟著粉量等比例換算 */
+export const getIce = (recipe: Recipe, coffee = recipe.defaultCoffee) =>
+  recipe.ice ? Math.round((recipe.ice / recipe.defaultCoffee) * coffee) : null;
 
 /** 食譜中與主要水溫不同的溫度（例如惡魔手沖的 70°C） */
 export const getSecondaryTemp = (recipe: Recipe) => {

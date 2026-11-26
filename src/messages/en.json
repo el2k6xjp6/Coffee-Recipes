@@ -26,7 +26,9 @@
     "how_3_title": "Brew along",
     "how_3_desc": "Put your cup on the scale and tare. Pour to the weight shown — we'll beep at each step.",
     "recipes_title": "Recipes",
-    "recipe_count": "{count} recipes"
+    "recipe_count": "{count} recipes",
+    "filter_beginner": "Beginner-friendly",
+    "filter_favorites": "Favorites"
   },
   "recipes": {
     "tetsu_46": {
@@ -180,7 +182,15 @@
     "source": "Watch the original",
     "needs_review": "Some timings are estimates — adjust them to your coffee.",
     "decrease": "Less coffee",
-    "increase": "More coffee"
+    "increase": "More coffee",
+    "difficulty_beginner": "Beginner-friendly",
+    "difficulty_intermediate": "Intermediate",
+    "difficulty_advanced": "Advanced",
+    "ice": "Ice",
+    "prep_ice": "Put {ice}g of ice in the server.",
+    "reset_dose": "Reset to {dose}g",
+    "favorite_add": "Save to favorites",
+    "favorite_remove": "Remove from favorites"
   },
   "Timer": {
     "pour_to": "Pour to",

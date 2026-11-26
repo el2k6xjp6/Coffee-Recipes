@@ -35,6 +35,8 @@ export type Equipment =
   | "spoon"
   | "ice";
 
+export type Difficulty = "beginner" | "intermediate" | "advanced";
+
 export interface Recipe {
   id: string;
   method: BrewMethod;
@@ -52,6 +54,10 @@ export interface Recipe {
   optionalEquipment?: Equipment[];
   /** 原始出處（影片 / 文章） */
   sourceUrl?: string;
+  /** 難度：首頁依此排序，新手友善的排前面 */
+  difficulty: Difficulty;
+  /** 冰塊重量（以 defaultCoffee 為基準，會跟粉量等比例換算） */
+  ice?: number;
   /** 預計總沖煮時間（秒），未設定時以最後一步 + 30 秒估算 */
   totalTime?: number;
   /** 步驟秒數尚未對照原始影片確認 */

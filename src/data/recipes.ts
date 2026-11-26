@@ -10,6 +10,7 @@ export const recipes: Recipe[] = [
   // --- 粕谷哲 惡魔手沖 2025 新版（2025/1 公開）---
   {
     id: "god-devil-standard",
+    difficulty: "advanced",
     method: "V60 Switch",
     nameKey: "recipes.god_devil_standard.name",
     author: "Tetsu Kasuya",
@@ -68,6 +69,7 @@ export const recipes: Recipe[] = [
   // --- 粕谷哲 惡魔手沖 初版 ---
   {
     id: "god-devil-switch",
+    difficulty: "advanced",
     method: "V60 Switch",
     nameKey: "recipes.devil_pour.name",
     author: "Tetsu Kasuya",
@@ -119,6 +121,7 @@ export const recipes: Recipe[] = [
   // --- 粕谷哲 4:6（平衡版 60/60）---
   {
     id: "tetsu-kasuya-46",
+    difficulty: "intermediate",
     method: "V60",
     nameKey: "recipes.tetsu_46.name",
     author: "Tetsu Kasuya",
@@ -144,6 +147,7 @@ export const recipes: Recipe[] = [
   // --- Matt Winton 五段注水（2021 WBrC 冠軍）---
   {
     id: "matt-winton-five-pour",
+    difficulty: "intermediate",
     method: "V60",
     nameKey: "recipes.winton_five_pour.name",
     author: "Matt Winton",
@@ -168,6 +172,7 @@ export const recipes: Recipe[] = [
   // --- James Hoffmann Ultimate V60（原版 30g / 500g）---
   {
     id: "hoffmann-ultimate-v60",
+    difficulty: "intermediate",
     method: "V60",
     nameKey: "recipes.hoffmann_v60.name",
     author: "James Hoffmann",
@@ -191,6 +196,7 @@ export const recipes: Recipe[] = [
   // --- James Hoffmann Better 1 Cup V60（15g / 250g）---
   {
     id: "hoffmann-better-1-cup-v60",
+    difficulty: "intermediate",
     method: "V60",
     nameKey: "recipes.hoffmann_1cup.name",
     author: "James Hoffmann",
@@ -215,6 +221,7 @@ export const recipes: Recipe[] = [
   // --- Scott Rao V60（Rao Spin）---
   {
     id: "scott-rao-v60",
+    difficulty: "intermediate",
     method: "V60",
     nameKey: "recipes.rao_v60.name",
     author: "Scott Rao",
@@ -239,12 +246,14 @@ export const recipes: Recipe[] = [
   // --- 日式冰手沖 ---
   {
     id: "japanese-iced-v60",
+    difficulty: "intermediate",
     method: "V60",
     nameKey: "recipes.japanese_iced.name",
     author: "Classic",
     descriptionKey: "recipes.japanese_iced.description",
     defaultCoffee: 20,
-    ratio: 10, // 熱水 200g，另備冰塊約 100g
+    ratio: 10, // 熱水 200g
+    ice: 100, // 冰塊約為熱水的一半
     temp: 93,
     grindSize: "Grind.MediumFine",
     equipment: ["v60", "scale", "grinder", "gooseneck_kettle", "ice"],
@@ -259,6 +268,7 @@ export const recipes: Recipe[] = [
   // --- Switch 簡易浸泡 ---
   {
     id: "simple-switch-immersion",
+    difficulty: "beginner",
     method: "Switch / Clever",
     nameKey: "recipes.switch_immersion.name",
     author: "Classic",
@@ -298,6 +308,7 @@ export const recipes: Recipe[] = [
   // --- James Hoffmann Ultimate AeroPress ---
   {
     id: "aeropress-standard",
+    difficulty: "beginner",
     method: "Aeropress",
     nameKey: "recipes.aeropress_standard.name",
     author: "James Hoffmann",
@@ -319,6 +330,7 @@ export const recipes: Recipe[] = [
   // --- James Hoffmann 法式濾壓壺 ---
   {
     id: "hoffmann-french-press",
+    difficulty: "beginner",
     method: "French Press",
     nameKey: "recipes.french_press_classic.name",
     author: "James Hoffmann",
@@ -341,6 +353,7 @@ export const recipes: Recipe[] = [
   // --- Chemex 經典 ---
   {
     id: "chemex-classic",
+    difficulty: "intermediate",
     method: "Chemex",
     nameKey: "recipes.chemex_classic.name",
     author: "Classic",

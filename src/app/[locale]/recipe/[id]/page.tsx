@@ -75,8 +75,8 @@ export default async function RecipeDetailPage({
 
   const jsonLd = generateRecipeJsonLd(recipe, locale);
 
-  // 2. 取得初始粉量（優先從 URL 拿，沒有則用預設）
-  const initialCoffee = coffee ? Number(coffee) : recipe.defaultCoffee;
+  // 2. 分享連結上的粉量（?coffee=），沒有的話由前端讀取上次用的粉量
+  const urlCoffee = coffee ? Number(coffee) : null;
 
   return (
     <>
@@ -84,7 +84,7 @@ export default async function RecipeDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <RecipeSession recipe={recipe} initialCoffee={initialCoffee} />
+      <RecipeSession recipe={recipe} urlCoffee={urlCoffee} />
     </>
   );
 }
