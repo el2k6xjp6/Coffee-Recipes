@@ -25,6 +25,12 @@ pnpm dev
 
 Open http://localhost:3000.
 
+Run the tests (recipe logic + data checks for every recipe and translation):
+
+```bash
+pnpm test
+```
+
 **Before deploying, run a production build.** Some problems (e.g. pages failing static generation with `DYNAMIC_SERVER_USAGE`) only appear in production:
 
 ```bash
@@ -55,6 +61,7 @@ pnpm build && pnpm start
    - `grinderSettings`: only when the source names a grinder setting.
    - `feedbackTips`: recipe-specific adjustment advice.
 5. If the recipe uses a new brewer, add it to a guide in `src/data/methods.ts`.
+6. Run `pnpm test`: it checks step order, water, pour windows, total time and translations for every recipe.
 
 If a client component starts using a new translation namespace, add it to `src/i18n/clientMessages.ts`, otherwise the key name is shown instead of the text.
 
