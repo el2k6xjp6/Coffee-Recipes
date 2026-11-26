@@ -1,7 +1,11 @@
 import type { Difficulty, Equipment, Recipe } from "@/types/recipes";
 
 /** 幾乎每個食譜都需要，卡片上不重複顯示 */
-export const BASIC_EQUIPMENT: Equipment[] = ["scale", "grinder", "gooseneck_kettle"];
+export const BASIC_EQUIPMENT: Equipment[] = [
+  "scale",
+  "grinder",
+  "gooseneck_kettle",
+];
 
 export const formatTime = (totalSeconds: number) => {
   const s = Math.max(0, Math.round(totalSeconds));
@@ -40,3 +44,67 @@ export const getSecondaryTemp = (recipe: Recipe) => {
     .filter((t): t is number => t !== undefined && t !== recipe.temp);
   return temps.length ? Math.min(...temps) : null;
 };
+
+// --- 粕谷哲 4:6 的風味 / 濃度選項 ---
+// 依據：2016 WBrC 逐字稿（Kurasu）、2022 Hario UK 訪談
+// 前 40% 分兩段：第一段水越少越甜，越多越酸。後 60% 等分：次數越多越濃。
+
+export type FourSixTaste = "sweet" | "balanced" | "bright";
+export type FourSixStrength = "light" | "standard" | "strong";
+
+/** 前 40%（以 20g / 300g 為基準的 120g）怎麼分成兩段 */
+const TASTE_SPLIT: Record<FourSixTaste, [number, number]> = {
+  sweet: [50, 70],
+  balanced: [60, 60],
+  bright: [70, 50],
+};
+
+/** 後 60%（180g）分成幾次倒 */
+export const STRENGTH_POURS: Record<FourSixStrength, number> = {
+  light: 2,
+  standard: 3,
+  strong: 4,
+};
+
+const POUR_INTERVAL = 45; // 粕谷哲：每 45 秒倒一次
+const FINISH_AFTER_LAST_POUR = 30; // 最後一次注水後 30 秒移開濾杯（標準版 3:00 → 3:30）
+
+/** 依選項產生 4:6 的步驟與總時間（水量以 recipe.defaultCoffee 為基準） */
+export function buildFourSix(
+  recipe: Recipe,
+  taste: FourSixTaste,
+  strength: FourSixStrength,
+): Recipe {
+  const total = recipe.steps[recipe.steps.length - 1].targetWater; // 300g
+  const first40 = (total * 0.4) / 120; // 依總水量等比例縮放分配
+  const [a, b] = TASTE_SPLIT[taste].map((g) => Math.round(g * first40));
+  const n = STRENGTH_POURS[strength];
+  const remaining = total - a - b;
+
+  const steps: Recipe["steps"] = [
+    { type: "bloom", startAt: 0, targetWater: a, noteKey: "steps.bloom" },
+    {
+      type: "pour",
+      startAt: POUR_INTERVAL,
+      targetWater: a + b,
+      noteKey: "steps.pour_sweetness",
+    },
+  ];
+  for (let i = 1; i <= n; i++) {
+    steps.push({
+      type: "pour",
+      startAt: POUR_INTERVAL * (i + 1),
+      targetWater: i === n ? total : Math.round(a + b + (remaining * i) / n),
+      noteKey: i === n ? "steps.pour_final" : "steps.pour_strength",
+    });
+  }
+  const lastPour = steps[steps.length - 1].startAt;
+  steps.push({
+    type: "wait",
+    startAt: lastPour + FINISH_AFTER_LAST_POUR / 2,
+    targetWater: total,
+    noteKey: "steps.drain",
+  });
+
+  return { ...recipe, steps, totalTime: lastPour + FINISH_AFTER_LAST_POUR };
+}

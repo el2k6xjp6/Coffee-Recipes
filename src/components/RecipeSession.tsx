@@ -16,18 +16,30 @@ import {
 } from "lucide-react";
 import { BREW_STEP_TYPES, SWITCH_STATUS } from "@/constants/recipes";
 import {
+  buildFourSix,
   formatTime,
   getIce,
   getSecondaryTemp,
   getTotalTime,
   getTotalWater,
   scaleWater,
+  type FourSixStrength,
+  type FourSixTaste,
 } from "@/utils/recipe";
+
+const FOUR_SIX_TASTE_KEY = "coffee-timer:46:taste";
+const FOUR_SIX_STRENGTH_KEY = "coffee-timer:46:strength";
 import BrewTimer from "./BrewTimer";
 import SiteHeader from "./SiteHeader";
 import GrindGuide from "./GrindGuide";
 import { FeedbackReminder } from "./BrewFeedback";
-import { useFavorites, useStoredDose } from "@/hooks/useStored";
+import {
+  useFavorites,
+  useStoredDose,
+  useStoredRaw,
+  writeStored,
+} from "@/hooks/useStored";
+import FourSixOptions, { STRENGTHS, TASTES } from "./FourSixOptions";
 
 const MIN_COFFEE = 5;
 const MAX_COFFEE = 60;
@@ -47,6 +59,21 @@ export default function RecipeSession({
   const tTimer = useTranslations("Timer");
 
   const [storedDose, setStoredDose] = useStoredDose(recipe.id);
+
+  // 4:6 的風味 / 濃度選項（選擇會記住），步驟依選項重新產生
+  const tasteRaw = useStoredRaw(FOUR_SIX_TASTE_KEY);
+  const strengthRaw = useStoredRaw(FOUR_SIX_STRENGTH_KEY);
+  const taste: FourSixTaste = TASTES.includes(tasteRaw as FourSixTaste)
+    ? (tasteRaw as FourSixTaste)
+    : "balanced";
+  const strength: FourSixStrength = STRENGTHS.includes(
+    strengthRaw as FourSixStrength,
+  )
+    ? (strengthRaw as FourSixStrength)
+    : "standard";
+  const brew = recipe.fourSixOptions
+    ? buildFourSix(recipe, taste, strength)
+    : recipe;
   const { favorites, toggleFavorite } = useFavorites();
   const isFavorite = favorites.has(recipe.id);
   const [brewing, setBrewing] = useState(false);
@@ -62,7 +89,7 @@ export default function RecipeSession({
   if (brewing) {
     return (
       <BrewTimer
-        recipe={recipe}
+        recipe={brew}
         coffee={coffee}
         onExit={() => setBrewing(false)}
       />
@@ -99,7 +126,7 @@ export default function RecipeSession({
         : `${recipe.temp}°C`,
     },
     { label: tR("grind"), value: t(recipe.grindSize) },
-    { label: tR("total_time"), value: formatTime(getTotalTime(recipe)) },
+    { label: tR("total_time"), value: formatTime(getTotalTime(brew)) },
   ];
 
   return (
@@ -238,6 +265,19 @@ export default function RecipeSession({
           </dl>
         </section>
 
+        {recipe.fourSixOptions && (
+          <FourSixOptions
+            taste={taste}
+            strength={strength}
+            onTaste={(v) =>
+              writeStored(FOUR_SIX_TASTE_KEY, v === "balanced" ? null : v)
+            }
+            onStrength={(v) =>
+              writeStored(FOUR_SIX_STRENGTH_KEY, v === "standard" ? null : v)
+            }
+          />
+        )}
+
         {/* 所需器具 */}
         <section className="mt-8">
           <h2 className="mb-3 text-lg font-black">{tR("equipment")}</h2>
@@ -290,11 +330,11 @@ export default function RecipeSession({
         <section className="mt-8">
           <h2 className="mb-3 text-lg font-black">{tR("steps_title")}</h2>
           <ol className="relative space-y-1 border-l border-white/10 pl-5">
-            {recipe.steps.map((step, i) => {
+            {brew.steps.map((step, i) => {
               const water = scaleWater(recipe, step.targetWater, coffee);
               const prevWater =
                 i > 0
-                  ? scaleWater(recipe, recipe.steps[i - 1].targetWater, coffee)
+                  ? scaleWater(recipe, brew.steps[i - 1].targetWater, coffee)
                   : 0;
               const delta = water - prevWater;
               const typeKey =

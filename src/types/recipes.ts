@@ -75,6 +75,8 @@ export interface Recipe {
   totalTime?: number;
   /** 原始出處明確寫出的磨豆機刻度，優先於通用對照表 */
   grinderSettings?: { grinder: GrinderId; value: string }[];
+  /** 粕谷哲 4:6：可選擇風味與濃度，步驟會依選項重新產生 */
+  fourSixOptions?: boolean;
   /** 食譜專屬的調整建議（翻譯 key），會接在通用建議後面 */
   feedbackTips?: Partial<Record<FeedbackIssue, string>>;
   /** 步驟秒數尚未對照原始影片確認 */

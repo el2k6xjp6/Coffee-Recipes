@@ -245,8 +245,21 @@
     "advice_fast": "A fast drawdown usually tastes sour and thin. Grind a little finer next time.",
     "advice_slow": "A slow drawdown usually tastes bitter and dry. Grind a little coarser and pour more gently.",
     "advice_good": "Keep this dose and grind setting and brew it the same way next time.",
-    "tip_46_sweeter": "4:6 tip from Kasuya: in the first 40%, pour less in the first pour and more in the second — less water first means more sweetness.",
-    "tip_46_stronger": "4:6 tip from Kasuya: split the last 60% into more pours (e.g. 4 instead of 3) for a stronger cup.",
-    "tip_46_lighter": "4:6 tip from Kasuya: split the last 60% into fewer pours (e.g. 2 instead of 3) for a lighter cup."
+    "tip_46_sweeter": "4:6 tip from Kasuya: next time choose “Sweeter” under Adjust the taste — less water in the first pour means more sweetness.",
+    "tip_46_stronger": "4:6 tip from Kasuya: next time choose “Stronger” under Adjust the taste — more pours in the last 60% make a stronger cup.",
+    "tip_46_lighter": "4:6 tip from Kasuya: next time choose “Lighter” under Adjust the taste — fewer pours in the last 60% make a lighter cup."
+  },
+  "FourSix": {
+    "title": "Adjust the taste",
+    "taste": "Taste",
+    "strength": "Strength",
+    "taste_sweet": "Sweeter",
+    "taste_balanced": "Balanced",
+    "taste_bright": "Brighter",
+    "strength_light": "Lighter",
+    "strength_standard": "Standard",
+    "strength_strong": "Stronger",
+    "pours": "{count} pours",
+    "explain": "Kasuya's 4:6 rule: the first 40% sets sweetness vs. acidity (less water in the first pour = sweeter), and the last 60% sets strength (more pours = stronger)."
   }
 }

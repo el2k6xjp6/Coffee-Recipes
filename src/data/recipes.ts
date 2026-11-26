@@ -147,6 +147,7 @@ export const recipes: Recipe[] = [
     sourceUrl:
       "https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya",
     totalTime: 210,
+    fourSixOptions: true,
     // 粕谷哲本人的調法（2016 WBrC 逐字稿、2022 Hario 訪談）
     feedbackTips: {
       sour: "Feedback.tip_46_sweeter",
@@ -186,7 +187,7 @@ export const recipes: Recipe[] = [
       },
       {
         type: BREW_STEP_TYPES.WAIT,
-        startAt: 225,
+        startAt: 195,
         targetWater: 300,
         noteKey: "steps.drain",
       },
