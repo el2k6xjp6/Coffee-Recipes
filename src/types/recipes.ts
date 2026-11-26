@@ -67,6 +67,8 @@ export interface Recipe {
   optionalEquipment?: Equipment[];
   /** 原始出處（影片 / 文章） */
   sourceUrl?: string;
+  /** 內容最後更新日期（YYYY-MM-DD），用於 sitemap 的 lastmod */
+  updatedAt: string;
   /** 難度：首頁依此排序，新手友善的排前面 */
   difficulty: Difficulty;
   /** 冰塊重量（以 defaultCoffee 為基準，會跟粉量等比例換算） */

@@ -108,3 +108,16 @@ export function buildFourSix(
 
   return { ...recipe, steps, totalTime: lastPour + FINISH_AFTER_LAST_POUR };
 }
+
+/** 相關食譜：相同器具優先，其次相同難度，最多 limit 個 */
+export function getRelatedRecipes(recipe: Recipe, all: Recipe[], limit = 3) {
+  const score = (r: Recipe) =>
+    (r.method === recipe.method ? 2 : 0) +
+    (r.difficulty === recipe.difficulty ? 1 : 0);
+  return all
+    .filter((r) => r.id !== recipe.id)
+    .map((r, i) => ({ r, s: score(r), i }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, limit)
+    .map(({ r }) => r);
+}

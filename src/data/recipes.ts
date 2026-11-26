@@ -11,6 +11,7 @@ export const recipes: Recipe[] = [
   {
     id: "god-devil-standard",
     difficulty: "advanced",
+    updatedAt: "2026-11-26",
     method: "V60 Switch",
     nameKey: "recipes.god_devil_standard.name",
     author: "Tetsu Kasuya",
@@ -77,6 +78,7 @@ export const recipes: Recipe[] = [
   {
     id: "god-devil-switch",
     difficulty: "advanced",
+    updatedAt: "2026-11-26",
     method: "V60 Switch",
     nameKey: "recipes.devil_pour.name",
     author: "Tetsu Kasuya",
@@ -135,6 +137,7 @@ export const recipes: Recipe[] = [
   {
     id: "tetsu-kasuya-46",
     difficulty: "intermediate",
+    updatedAt: "2026-11-26",
     method: "V60",
     nameKey: "recipes.tetsu_46.name",
     author: "Tetsu Kasuya",
@@ -198,6 +201,7 @@ export const recipes: Recipe[] = [
   {
     id: "matt-winton-five-pour",
     difficulty: "intermediate",
+    updatedAt: "2026-11-26",
     method: "V60",
     nameKey: "recipes.winton_five_pour.name",
     author: "Matt Winton",
@@ -254,6 +258,7 @@ export const recipes: Recipe[] = [
   {
     id: "hoffmann-ultimate-v60",
     difficulty: "intermediate",
+    updatedAt: "2026-11-26",
     method: "V60",
     nameKey: "recipes.hoffmann_v60.name",
     author: "James Hoffmann",
@@ -305,6 +310,7 @@ export const recipes: Recipe[] = [
   {
     id: "hoffmann-better-1-cup-v60",
     difficulty: "intermediate",
+    updatedAt: "2026-11-26",
     method: "V60",
     nameKey: "recipes.hoffmann_1cup.name",
     author: "James Hoffmann",
@@ -365,6 +371,7 @@ export const recipes: Recipe[] = [
   {
     id: "scott-rao-v60",
     difficulty: "intermediate",
+    updatedAt: "2026-11-26",
     method: "V60",
     nameKey: "recipes.rao_v60.name",
     author: "Scott Rao",
@@ -410,6 +417,7 @@ export const recipes: Recipe[] = [
   {
     id: "japanese-iced-v60",
     difficulty: "intermediate",
+    updatedAt: "2026-11-26",
     method: "V60",
     nameKey: "recipes.japanese_iced.name",
     author: "Classic",
@@ -452,6 +460,7 @@ export const recipes: Recipe[] = [
   {
     id: "simple-switch-immersion",
     difficulty: "beginner",
+    updatedAt: "2026-11-26",
     method: "Switch / Clever",
     nameKey: "recipes.switch_immersion.name",
     author: "Classic",
@@ -492,6 +501,7 @@ export const recipes: Recipe[] = [
   {
     id: "aeropress-standard",
     difficulty: "beginner",
+    updatedAt: "2026-11-26",
     method: "Aeropress",
     nameKey: "recipes.aeropress_standard.name",
     author: "James Hoffmann",
@@ -529,6 +539,7 @@ export const recipes: Recipe[] = [
   {
     id: "hoffmann-french-press",
     difficulty: "beginner",
+    updatedAt: "2026-11-26",
     method: "French Press",
     nameKey: "recipes.french_press_classic.name",
     author: "James Hoffmann",
@@ -577,6 +588,7 @@ export const recipes: Recipe[] = [
   {
     id: "chemex-classic",
     difficulty: "intermediate",
+    updatedAt: "2026-11-26",
     method: "Chemex",
     nameKey: "recipes.chemex_classic.name",
     author: "Classic",

@@ -1,10 +1,11 @@
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Locale, locales } from "@/i18n/config";
 import "../globals.css";
-import { Metadata, Viewport } from "next"; // 1. 引入型別
+import { Metadata, Viewport } from "next";
+import { BASE_URL } from "@/utils/seo"; // 1. 引入型別
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,7 +36,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const baseUrl = "https://coffee.el2k6xjp6.com";
+  const baseUrl = BASE_URL;
 
   const isZh = locale === "zh-TW";
   const siteName = "Coffee Brew Timer";
@@ -96,6 +97,7 @@ export default async function LocaleLayout({
   if (!locales.includes(locale as Locale)) {
     notFound();
   }
+  setRequestLocale(locale);
 
   const messages = await getMessages();
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { Recipe } from "@/types/recipes";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -19,6 +19,7 @@ import {
   buildFourSix,
   formatTime,
   getIce,
+  getRelatedRecipes,
   getSecondaryTemp,
   getTotalTime,
   getTotalWater,
@@ -27,11 +28,24 @@ import {
   type FourSixTaste,
 } from "@/utils/recipe";
 
+/** 讀取網址的 ?coffee= 參數；伺服器渲染時回傳 null */
+const noopSubscribe = () => () => {};
+function useUrlCoffee() {
+  const raw = useSyncExternalStore(
+    noopSubscribe,
+    () => new URLSearchParams(window.location.search).get("coffee"),
+    () => null,
+  );
+  return raw === null ? null : Number(raw);
+}
+
 const FOUR_SIX_TASTE_KEY = "coffee-timer:46:taste";
 const FOUR_SIX_STRENGTH_KEY = "coffee-timer:46:strength";
 import BrewTimer from "./BrewTimer";
 import SiteHeader from "./SiteHeader";
 import GrindGuide from "./GrindGuide";
+import RecipeCard from "./RecipeCard";
+import { recipes } from "@/data/recipes";
 import { FeedbackReminder } from "./BrewFeedback";
 import {
   useFavorites,
@@ -44,14 +58,7 @@ import FourSixOptions, { STRENGTHS, TASTES } from "./FourSixOptions";
 const MIN_COFFEE = 5;
 const MAX_COFFEE = 60;
 
-export default function RecipeSession({
-  recipe,
-  urlCoffee,
-}: {
-  recipe: Recipe;
-  /** 網址上的 ?coffee= 參數（分享連結用），優先於記住的粉量 */
-  urlCoffee: number | null;
-}) {
+export default function RecipeSession({ recipe }: { recipe: Recipe }) {
   const t = useTranslations();
   const tR = useTranslations("Recipe");
   const tMethods = useTranslations("Methods");
@@ -83,7 +90,10 @@ export default function RecipeSession({
     n !== null && Number.isFinite(n) && n >= MIN_COFFEE
       ? Math.min(n, MAX_COFFEE)
       : null;
-  const [urlDose, setUrlDose] = useState(() => clampDose(urlCoffee));
+  // 網址上的 ?coffee=（分享連結用）在瀏覽器讀取，頁面才能靜態產生
+  const urlCoffee = useUrlCoffee();
+  const [urlDoseCleared, setUrlDoseCleared] = useState(false);
+  const urlDose = urlDoseCleared ? null : clampDose(urlCoffee);
   const coffee = urlDose ?? clampDose(storedDose) ?? recipe.defaultCoffee;
 
   if (brewing) {
@@ -98,7 +108,7 @@ export default function RecipeSession({
 
   const changeCoffee = (next: number) => {
     const value = Math.min(MAX_COFFEE, Math.max(MIN_COFFEE, Math.round(next)));
-    setUrlDose(null); // 使用者手動調整後，以記住的值為準
+    setUrlDoseCleared(true); // 使用者手動調整後，以記住的值為準
     setStoredDose(value === recipe.defaultCoffee ? null : value);
   };
 
@@ -344,7 +354,11 @@ export default function RecipeSession({
                     ? "type_wait"
                     : "type_pour";
               return (
-                <li key={i} className="relative py-2.5">
+                <li
+                  key={i}
+                  id={`step-${i}`}
+                  className="relative scroll-mt-20 py-2.5"
+                >
                   <span className="absolute top-4 -left-[25px] h-2 w-2 rounded-full bg-zinc-600" />
                   <div className="flex items-baseline justify-between gap-4">
                     <div>
@@ -398,6 +412,22 @@ export default function RecipeSession({
               );
             })}
           </ol>
+        </section>
+        {/* 相關食譜：內部連結，讓使用者和爬蟲都能繼續瀏覽 */}
+        <section className="mt-12" aria-labelledby="related-title">
+          <h2 id="related-title" className="mb-4 text-lg font-black">
+            {tR("related_title")}
+          </h2>
+          <div className="grid gap-4">
+            {getRelatedRecipes(recipe, recipes).map((related) => (
+              <RecipeCard
+                key={related.id}
+                recipe={related}
+                isFavorite={favorites.has(related.id)}
+                onToggleFavorite={() => toggleFavorite(related.id)}
+              />
+            ))}
+          </div>
         </section>
       </main>
 

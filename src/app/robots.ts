@@ -1,14 +1,14 @@
 import { MetadataRoute } from "next";
+import { BASE_URL } from "@/utils/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://coffee.el2k6xjp6.com";
-
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/_next/", "/static/"],
+      // 不要擋 /_next/：Googlebot 需要讀取 JS / CSS 才能正確渲染頁面
+      disallow: ["/api/"],
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${BASE_URL}/sitemap.xml`,
   };
 }

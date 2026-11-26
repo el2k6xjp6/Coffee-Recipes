@@ -1,30 +1,42 @@
 import { MetadataRoute } from "next";
-// 請確認這個 import路徑 是正確指向你存放 recipes 的檔案
 import { recipes } from "@/data/recipes";
+import { locales } from "@/i18n/config";
+import { BASE_URL } from "@/utils/seo";
 
+/**
+ * lastModified 使用實際的內容更新日期，而不是「現在」：
+ * Google 發現 lastmod 不可信時會直接忽略它。
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://coffee.el2k6xjp6.com";
+  // 首頁的更新日期 = 最近一次更新的食譜
+  const homeUpdatedAt = recipes
+    .map((r) => r.updatedAt)
+    .sort()
+    .at(-1)!;
 
-  // 定義你支援的語系
-  const locales = ["zh-TW", "en"];
+  // 每個網址都標註各語言版本（hreflang）
+  const alternates = (path: string) => ({
+    languages: {
+      ...Object.fromEntries(locales.map((l) => [l, `${BASE_URL}/${l}${path}`])),
+      "x-default": `${BASE_URL}/zh-TW${path}`,
+    },
+  });
 
-  // 1. 產生「首頁」的 Sitemap (包含多語系)
   const homeEntries: MetadataRoute.Sitemap = locales.map((locale) => ({
-    url: `${baseUrl}/${locale}`,
-    lastModified: new Date(),
+    url: `${BASE_URL}/${locale}`,
+    lastModified: homeUpdatedAt,
     changeFrequency: "weekly",
-    priority: 1, // 首頁權重最高
+    priority: 1,
+    alternates: alternates(""),
   }));
 
-  // 2. 產生「食譜內頁」的 Sitemap
-  // 使用 flatMap 把 (食譜 x 語系) 的所有組合展開
   const recipeEntries: MetadataRoute.Sitemap = recipes.flatMap((recipe) =>
     locales.map((locale) => ({
-      // 這裡自動讀取 recipe.id (例如: god-devil-standard)
-      url: `${baseUrl}/${locale}/recipe/${recipe.id}`,
-      lastModified: new Date(),
+      url: `${BASE_URL}/${locale}/recipe/${recipe.id}`,
+      lastModified: recipe.updatedAt,
       changeFrequency: "monthly",
-      priority: 0.8, // 內頁權重次之
+      priority: 0.8,
+      alternates: alternates(`/recipe/${recipe.id}`),
     })),
   );
 

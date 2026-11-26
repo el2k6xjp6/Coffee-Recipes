@@ -1,65 +1,115 @@
-import { Recipe } from "@/types/recipes";
-import { getTotalWater } from "@/utils/recipe";
+import { getTranslations } from "next-intl/server";
+import type { Recipe } from "@/types/recipes";
+import {
+  formatTime,
+  getIce,
+  getTotalTime,
+  getTotalWater,
+} from "@/utils/recipe";
+
+export const BASE_URL = "https://coffee.el2k6xjp6.com";
+
+/** 秒數 → ISO 8601 duration，例如 210 → "PT3M30S" */
+const toIsoDuration = (seconds: number) => {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `PT${m ? `${m}M` : ""}${s ? `${s}S` : ""}` || "PT0S";
+};
 
 /**
- * 產生食譜的 JSON-LD 結構化資料
- * @param recipe 食譜資料物件
- * @param locale 目前語系
- * @returns Google 認得的 JSON 物件
+ * 食譜的 JSON-LD（schema.org/Recipe）
+ * Google 食譜複合式搜尋結果必填：name、image
  */
-export function generateRecipeJsonLd(recipe: Recipe, locale: string) {
-  const baseUrl = "https://coffee.el2k6xjp6.com";
+export async function generateRecipeJsonLd(recipe: Recipe, locale: string) {
+  const t = await getTranslations({ locale });
+  const url = `${BASE_URL}/${locale}/recipe/${recipe.id}`;
+  const water = getTotalWater(recipe);
+  const ice = getIce(recipe);
 
-  // 這裡回傳符合 Schema.org/Recipe 的物件
   return {
     "@context": "https://schema.org",
     "@type": "Recipe",
-    name: recipe.method, // 理想狀況這邊應該傳入翻譯後的字串
-    author: {
-      "@type": "Person",
-      name: recipe.author,
-    },
-    description: "Professional coffee brewing recipe",
-    recipeCategory: "Coffee",
-    recipeYield: "1 cup",
+    name: t(recipe.nameKey),
+    description: t(recipe.descriptionKey),
+    image: [`${url}/opengraph-image`],
+    url,
+    inLanguage: locale,
+    // 「Classic」是通用配方，不是真實人物
+    ...(recipe.author !== "Classic" && {
+      author: { "@type": "Person", name: recipe.author },
+    }),
+    ...(recipe.sourceUrl && { isBasedOn: recipe.sourceUrl }),
+    dateModified: recipe.updatedAt,
+    recipeCategory: t("Seo.category"),
+    keywords: [t(`Methods.${recipe.method}`), recipe.author, t("Seo.keyword")]
+      .filter((k) => k !== "Classic")
+      .join(", "),
+    recipeYield: t("Seo.yield"),
     prepTime: "PT5M",
-    totalTime: "PT10M",
-
-    // 材料轉換
+    cookTime: toIsoDuration(getTotalTime(recipe)),
+    totalTime: toIsoDuration(getTotalTime(recipe) + 300),
     recipeIngredient: [
-      `${recipe.defaultCoffee}g Coffee Beans`,
-      `${getTotalWater(recipe)}g Water`, // 自動計算水量
-      `${recipe.temp}°C Water`,
-      `${recipe.grindSize} Grind`,
+      t("Seo.ingredient_coffee", {
+        coffee: recipe.defaultCoffee,
+        grind: t(recipe.grindSize),
+      }),
+      t("Seo.ingredient_water", { water, temp: recipe.temp }),
+      ...(ice ? [t("Seo.ingredient_ice", { ice })] : []),
     ],
-
-    // 步驟轉換
-    recipeInstructions: recipe.steps.map((step, index) => ({
-      "@type": "HowToStep",
-      name: `Step ${index + 1}`,
-      text: `Pour water until ${step.targetWater}g.`,
-      url: `${baseUrl}/${locale}/recipe/${recipe.id}#step-${index}`,
+    tool: recipe.equipment.map((item) => ({
+      "@type": "HowToTool",
+      name: t(`Equipment.${item}`),
     })),
+    recipeInstructions: recipe.steps.map((step, i) => {
+      const prev = i > 0 ? recipe.steps[i - 1].targetWater : 0;
+      const note = t(step.noteKey);
+      const time = formatTime(step.startAt);
+      return {
+        "@type": "HowToStep",
+        name: note,
+        text:
+          step.targetWater > prev
+            ? t("Seo.step_pour", { time, note, water: step.targetWater })
+            : t("Seo.step_other", { time, note }),
+        url: `${url}#step-${i}`,
+      };
+    }),
   };
 }
 
-/**
- * 產生首頁的 JSON-LD
- * 告訴 Google 這是一個網站/應用程式
- */
-export function generateWebSiteJsonLd(locale: string) {
-  const baseUrl = "https://coffee.el2k6xjp6.com";
-
+/** 食譜頁的麵包屑：首頁 › 食譜名稱 */
+export async function generateBreadcrumbJsonLd(recipe: Recipe, locale: string) {
+  const t = await getTranslations({ locale });
   return {
     "@context": "https://schema.org",
-    "@type": "WebSite", // 或者可以用 "SoftwareApplication" 因為你是 PWA
-    name: "Coffee Brew Timer",
-    url: `${baseUrl}/${locale}`,
-    description: "Your open-source coffee brewing companion and timer.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${baseUrl}/${locale}/search?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: t("Index.title"),
+        item: `${BASE_URL}/${locale}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t(recipe.nameKey),
+        item: `${BASE_URL}/${locale}/recipe/${recipe.id}`,
+      },
+    ],
+  };
+}
+
+/** 首頁的 JSON-LD（不宣告 SearchAction：本站沒有搜尋頁） */
+export async function generateWebSiteJsonLd(locale: string) {
+  const t = await getTranslations({ locale });
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: t("Index.title"),
+    alternateName: "Coffee Brew Timer",
+    url: `${BASE_URL}/${locale}`,
+    description: t("Index.tagline"),
+    inLanguage: locale,
   };
 }

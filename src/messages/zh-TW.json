@@ -190,7 +190,8 @@
     "prep_ice": "在下壺放入 {ice}g 冰塊。",
     "reset_dose": "恢復預設 {dose}g",
     "favorite_add": "加入收藏",
-    "favorite_remove": "取消收藏"
+    "favorite_remove": "取消收藏",
+    "related_title": "其他推薦食譜"
   },
   "Timer": {
     "pour_to": "倒到",
@@ -261,5 +262,20 @@
     "strength_strong": "濃",
     "pours": "{count} 次",
     "explain": "粕谷哲的 4:6 原則：前 40% 決定酸甜（第一段水越少越甜），後 60% 決定濃淡（分越多次越濃）。"
+  },
+  "Seo": {
+    "category": "咖啡",
+    "keyword": "手沖咖啡",
+    "yield": "1 份",
+    "ingredient_coffee": "咖啡豆 {coffee}g（{grind}）",
+    "ingredient_water": "熱水 {water}g（{temp}°C）",
+    "ingredient_ice": "冰塊 {ice}g",
+    "step_pour": "{time}｜{note}，注水到秤上累計 {water}g。",
+    "step_other": "{time}｜{note}。"
+  },
+  "NotFound": {
+    "title": "找不到這個頁面",
+    "description": "這個食譜可能已經改名或移除了。",
+    "back": "瀏覽所有食譜"
   }
 }

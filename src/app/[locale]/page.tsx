@@ -1,5 +1,5 @@
 import { recipes } from "@/data/recipes";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { generateWebSiteJsonLd } from "@/utils/seo";
 import Footer from "@/components/Footer";
 import RecipeExplorer from "@/components/RecipeExplorer";
@@ -12,7 +12,8 @@ export default async function IndexPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const jsonLd = generateWebSiteJsonLd(locale);
+  setRequestLocale(locale);
+  const jsonLd = await generateWebSiteJsonLd(locale);
   const t = await getTranslations("Index");
 
   const howSteps = [
@@ -67,10 +68,14 @@ export default async function IndexPage({
                 </span>
                 <div>
                   <p className="text-sm font-bold text-white">
-                    <span className="mr-1.5 text-zinc-600 tabular-nums">{i + 1}.</span>
+                    <span className="mr-1.5 text-zinc-600 tabular-nums">
+                      {i + 1}.
+                    </span>
                     {title}
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-zinc-500">{desc}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-zinc-500">
+                    {desc}
+                  </p>
                 </div>
               </li>
             ))}
@@ -78,9 +83,16 @@ export default async function IndexPage({
         </section>
 
         {/* 食譜 */}
-        <section id="recipes" aria-labelledby="recipes-title" className="scroll-mt-20 pb-20">
+        <section
+          id="recipes"
+          aria-labelledby="recipes-title"
+          className="scroll-mt-20 pb-20"
+        >
           <div className="mb-5 flex items-baseline justify-between">
-            <h2 id="recipes-title" className="text-2xl font-black tracking-tight">
+            <h2
+              id="recipes-title"
+              className="text-2xl font-black tracking-tight"
+            >
               {t("recipes_title")}
             </h2>
             <span className="text-sm text-zinc-500">

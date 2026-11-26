@@ -190,7 +190,8 @@
     "prep_ice": "Put {ice}g of ice in the server.",
     "reset_dose": "Reset to {dose}g",
     "favorite_add": "Save to favorites",
-    "favorite_remove": "Remove from favorites"
+    "favorite_remove": "Remove from favorites",
+    "related_title": "More recipes to try"
   },
   "Timer": {
     "pour_to": "Pour to",
@@ -261,5 +262,20 @@
     "strength_strong": "Stronger",
     "pours": "{count} pours",
     "explain": "Kasuya's 4:6 rule: the first 40% sets sweetness vs. acidity (less water in the first pour = sweeter), and the last 60% sets strength (more pours = stronger)."
+  },
+  "Seo": {
+    "category": "Coffee",
+    "keyword": "pour-over coffee",
+    "yield": "1 serving",
+    "ingredient_coffee": "{coffee}g coffee beans ({grind})",
+    "ingredient_water": "{water}g water at {temp}°C",
+    "ingredient_ice": "{ice}g ice",
+    "step_pour": "{time} – {note}. Pour to {water}g total on the scale.",
+    "step_other": "{time} – {note}."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "This recipe may have moved or no longer exists.",
+    "back": "Browse all recipes"
   }
 }

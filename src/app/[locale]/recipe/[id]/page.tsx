@@ -1,19 +1,29 @@
 import { recipes } from "@/data/recipes";
 import { notFound } from "next/navigation";
 import RecipeSession from "@/components/RecipeSession";
-import { generateRecipeJsonLd } from "@/utils/seo";
+import {
+  BASE_URL,
+  generateBreadcrumbJsonLd,
+  generateRecipeJsonLd,
+} from "@/utils/seo";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { locales } from "@/i18n/config";
 import { getTotalWater } from "@/utils/recipe";
-const baseUrl = "https://coffee.el2k6xjp6.com";
+const baseUrl = BASE_URL;
 
-export async function generateStaticParams() {
-  return recipes.map((recipe) => ({ id: recipe.id }));
+// 只允許預先產生的網址，不存在的食譜直接回 404
+export const dynamicParams = false;
+
+// 預先產生「語系 × 食譜」所有頁面
+export function generateStaticParams() {
+  return locales.flatMap((locale) =>
+    recipes.map((recipe) => ({ locale, id: recipe.id })),
+  );
 }
 
 type Props = {
   params: Promise<{ id: string; locale: string }>;
-  searchParams: Promise<{ coffee?: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -62,21 +72,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function RecipeDetailPage({
-  params,
-  searchParams,
-}: Props) {
+export default async function RecipeDetailPage({ params }: Props) {
   const { id, locale } = await params;
-  const { coffee } = await searchParams;
+  setRequestLocale(locale); // 讓 next-intl 不讀 headers，頁面才能靜態產生
 
   // 1. 尋找對應的配方
   const recipe = recipes.find((r) => r.id === id);
   if (!recipe) notFound();
 
-  const jsonLd = generateRecipeJsonLd(recipe, locale);
-
-  // 2. 分享連結上的粉量（?coffee=），沒有的話由前端讀取上次用的粉量
-  const urlCoffee = coffee ? Number(coffee) : null;
+  const jsonLd = [
+    await generateRecipeJsonLd(recipe, locale),
+    await generateBreadcrumbJsonLd(recipe, locale),
+  ];
 
   return (
     <>
@@ -84,7 +91,7 @@ export default async function RecipeDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <RecipeSession recipe={recipe} urlCoffee={urlCoffee} />
+      <RecipeSession recipe={recipe} />
     </>
   );
 }
