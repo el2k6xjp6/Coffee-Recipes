@@ -166,7 +166,8 @@
     "coffee": "Buy me a coffee",
     "contact": "Contact Author",
     "support_blurb": "Free and open source. If it helped your coffee, you can support the project.",
-    "done_blurb": "Enjoying these recipes? The site is free and open source — a coffee helps keep it going."
+    "done_blurb": "Enjoying these recipes? The site is free and open source — a coffee helps keep it going.",
+    "attribution": "Recipes belong to their original authors · Sources"
   },
   "Grind": {
     "Coarse": "Coarse",

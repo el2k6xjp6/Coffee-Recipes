@@ -37,7 +37,15 @@ export default function Footer() {
 
       {/* 3. 版權宣告 & 版本號 */}
       <div className="flex flex-col items-center gap-1 text-[10px] tracking-widest text-zinc-600 uppercase">
-        <p>© 2026 Coffee Timer. Open Source Project.</p>
+        <p>© 2026 Coffee Timer</p>
+        <a
+          href="https://github.com/el2k6xjp6/Coffee-Recipes/blob/main/ATTRIBUTION.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tracking-normal normal-case underline-offset-2 hover:text-zinc-300 hover:underline"
+        >
+          {t("attribution")}
+        </a>
         <p className="opacity-50">v1.0.0 • Made with ❤️ by el2k6xjp6</p>
       </div>
     </footer>

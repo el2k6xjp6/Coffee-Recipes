@@ -92,6 +92,7 @@ Add links to `buyLinks` in `src/data/methods.ts`. The "Where to buy" section and
 
 Next.js 15 (App Router) · next-intl · Tailwind CSS 4 · next-pwa
 
-## License
+## License & attribution
 
-MIT
+- **Code**: [MIT](LICENSE).
+- **Recipes**: all recipes belong to their original authors. This project only collects them and turns them into a timer — every recipe links to its source. See [ATTRIBUTION.md](ATTRIBUTION.md) for the full list of authors, sources and how to request a correction or removal.
