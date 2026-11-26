@@ -59,6 +59,20 @@ export default function BrewTimer({
   const tTimer = useTranslations("Timer");
 
   const [started, setStarted] = useState(false);
+  // 開始前 3 秒倒數：讓使用者有時間放下手機、拿起手沖壺
+  const [countdown, setCountdown] = useState<number | null>(null);
+  const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const stopCountdown = () => {
+    if (countdownRef.current) clearInterval(countdownRef.current);
+    countdownRef.current = null;
+    setCountdown(null);
+  };
+  useEffect(
+    () => () => {
+      if (countdownRef.current) clearInterval(countdownRef.current);
+    },
+    [],
+  );
   const [soundOn, setSoundOn] = useState(true);
   const audioRef = useRef<AudioContext | null>(null);
   const totalDuration = getTotalTime(recipe);
@@ -100,7 +114,7 @@ export default function BrewTimer({
       : 0;
   const pourDelta = targetWater - prevWater;
   const totalWater = getTotalWater(recipe, coffee);
-  const isPouring = pourDelta > 0;
+  const isPouring = pourDelta > 0 && currentStep.type !== BREW_STEP_TYPES.WAIT;
 
   // 注水時間窗（只有出處明確寫出的食譜才有 pourUntil）
   const pourUntil = isPouring ? currentStep.pourUntil : undefined;
@@ -149,10 +163,35 @@ export default function BrewTimer({
       audioRef.current = new AudioContext();
     }
     audioRef.current?.resume();
+
+    // 倒數中再按一次：跳過倒數，立即開始
+    if (countdown !== null) {
+      stopCountdown();
+      setStarted(true);
+      return;
+    }
+    // 第一次開始才倒數；暫停後繼續則直接開始
+    if (!started && seconds === 0) {
+      setCountdown(3);
+      if (soundOn) cue(audioRef.current);
+      let remaining = 3;
+      countdownRef.current = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          setCountdown(remaining);
+          if (soundOn) cue(audioRef.current);
+        } else {
+          stopCountdown();
+          setStarted(true);
+        }
+      }, 1000);
+      return;
+    }
     setStarted((a) => !a);
   };
 
   const restart = () => {
+    stopCountdown();
     setStarted(false);
     setDoneLatch(false);
     reset();
@@ -221,7 +260,19 @@ export default function BrewTimer({
 
       {/* 主要資訊 */}
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-6 text-center">
-        {isDone ? (
+        {countdown !== null ? (
+          <div aria-live="assertive">
+            <p className="text-sm font-semibold text-zinc-400">
+              {tTimer("get_ready")}
+            </p>
+            <p
+              key={countdown}
+              className="mt-2 animate-pulse text-[9rem] leading-none font-black text-amber-400 tabular-nums"
+            >
+              {countdown}
+            </p>
+          </div>
+        ) : isDone ? (
           <>
             <p className="text-5xl">☕</p>
             <p className="mt-4 text-2xl font-black">{tTimer("done")}</p>
@@ -377,7 +428,11 @@ export default function BrewTimer({
                   ) : (
                     <Play fill="currentColor" size={18} />
                   )}
-                  {isActive ? t("common.pause") : t("common.start_brew")}
+                  {countdown !== null
+                    ? tTimer("start_now")
+                    : isActive
+                      ? t("common.pause")
+                      : t("common.start_brew")}
                 </button>
                 <button
                   onClick={restart}

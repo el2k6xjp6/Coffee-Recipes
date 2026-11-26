@@ -44,6 +44,8 @@ const FOUR_SIX_STRENGTH_KEY = "coffee-timer:46:strength";
 import BrewTimer from "./BrewTimer";
 import SiteHeader from "./SiteHeader";
 import GrindGuide from "./GrindGuide";
+import { getGuideForMethod } from "@/data/methods";
+import NoScaleGuide from "./NoScaleGuide";
 import RecipeCard from "./RecipeCard";
 import { recipes } from "@/data/recipes";
 import { FeedbackReminder } from "./BrewFeedback";
@@ -84,6 +86,7 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
   const { favorites, toggleFavorite } = useFavorites();
   const isFavorite = favorites.has(recipe.id);
   const [brewing, setBrewing] = useState(false);
+  const guide = getGuideForMethod(recipe.method);
 
   // 粉量優先順序：網址參數 → 上次用的 → 食譜預設
   const clampDose = (n: number | null) =>
@@ -118,10 +121,11 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
 
   const prepItems = [
     tR("prep_grind", { coffee, grind: t(recipe.grindSize) }),
-    tR("prep_heat", { temp: recipe.temp }),
+    ...(recipe.heatOnStove ? [] : [tR("prep_heat", { temp: recipe.temp })]),
     ...(ice ? [tR("prep_ice", { ice })] : []),
     ...(secondaryTemp ? [tR("prep_second_temp", { temp: secondaryTemp })] : []),
     tR("prep_scale"),
+    ...(recipe.prepNoteKeys ?? []).map((key) => t(key)),
   ];
 
   const stats = [
@@ -156,9 +160,18 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
         <header className="mt-6">
           <div className="flex items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1.5">
-              <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-400 uppercase">
-                {tMethods(recipe.method)}
-              </span>
+              {guide ? (
+                <Link
+                  href={`/brew/${guide.slug}`}
+                  className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-400 uppercase transition-colors hover:bg-amber-500/20"
+                >
+                  {tMethods(recipe.method)} ›
+                </Link>
+              ) : (
+                <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-400 uppercase">
+                  {tMethods(recipe.method)}
+                </span>
+              )}
               <span
                 className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
                   recipe.difficulty === "beginner"
@@ -334,6 +347,7 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
           <p className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm text-amber-200/90">
             {tR("prep_weight")}
           </p>
+          <NoScaleGuide currentId={recipe.id} />
         </section>
 
         {/* 步驟總覽 */}
@@ -401,7 +415,7 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
                       <span className="text-base font-bold text-white">
                         {water}g
                       </span>
-                      {delta > 0 && (
+                      {delta > 0 && step.type !== BREW_STEP_TYPES.WAIT && (
                         <span className="block text-xs text-amber-400">
                           +{delta}g
                         </span>

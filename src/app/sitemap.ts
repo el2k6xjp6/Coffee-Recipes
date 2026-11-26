@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { recipes } from "@/data/recipes";
+import { brewGuides } from "@/data/methods";
 import { locales } from "@/i18n/config";
 import { BASE_URL } from "@/utils/seo";
 
@@ -40,5 +41,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [...homeEntries, ...recipeEntries];
+  const guideEntries: MetadataRoute.Sitemap = brewGuides.flatMap((guide) =>
+    locales.map((locale) => ({
+      url: `${BASE_URL}/${locale}/brew/${guide.slug}`,
+      lastModified: homeUpdatedAt,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      alternates: alternates(`/brew/${guide.slug}`),
+    })),
+  );
+
+  return [...homeEntries, ...guideEntries, ...recipeEntries];
 }

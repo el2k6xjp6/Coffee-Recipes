@@ -631,4 +631,202 @@ export const recipes: Recipe[] = [
       },
     ],
   },
+
+  // --- Kalita Wave：Ozone Coffee 單杯版（155）---
+  {
+    id: "kalita-wave-ozone",
+    difficulty: "beginner",
+    updatedAt: "2026-11-26",
+    method: "Kalita Wave",
+    nameKey: "recipes.kalita_ozone.name",
+    author: "Ozone Coffee",
+    descriptionKey: "recipes.kalita_ozone.description",
+    defaultCoffee: 15,
+    ratio: 16.7, // 15g / 250g
+    temp: 93,
+    grindSize: "Grind.Medium", // 比 V60 略粗
+    equipment: ["kalita_wave", "scale", "grinder", "gooseneck_kettle"],
+    sourceUrl: "https://ozonecoffee.co.uk/pages/kalita-wave-brew-guide",
+    totalTime: 165, // 來源：2:30–3:00
+    steps: [
+      {
+        type: BREW_STEP_TYPES.BLOOM,
+        startAt: 0,
+        targetWater: 50,
+        noteKey: "steps.bloom",
+      },
+      {
+        type: BREW_STEP_TYPES.POUR,
+        startAt: 30,
+        targetWater: 150,
+        noteKey: "steps.pour_circle_then_center",
+      },
+      {
+        type: BREW_STEP_TYPES.POUR,
+        startAt: 70,
+        targetWater: 250,
+        noteKey: "steps.pour_circle_then_center",
+      },
+      {
+        type: BREW_STEP_TYPES.WAIT,
+        startAt: 100,
+        targetWater: 250,
+        noteKey: "steps.drain",
+      },
+    ],
+  },
+
+  // --- Origami：杜佳寧 2019 世界沖煮冠軍 ---
+  {
+    id: "origami-du-jianing",
+    difficulty: "advanced",
+    updatedAt: "2026-11-26",
+    method: "Origami",
+    nameKey: "recipes.origami_du.name",
+    author: "Du Jianing",
+    descriptionKey: "recipes.origami_du.description",
+    defaultCoffee: 16,
+    ratio: 15, // 16g / 240g
+    temp: 94,
+    grindSize: "Grind.Medium",
+    equipment: [
+      "origami",
+      "wave_filter",
+      "scale",
+      "grinder",
+      "gooseneck_kettle",
+    ],
+    optionalEquipment: ["thermometer"],
+    sourceUrl:
+      "https://theroasterspack.com/blogs/news/origami-dripper-our-extensive-guide-with-recipes",
+    needsReview: true, // 逐步時間來自第三方整理，最後一段時間原文略有矛盾
+    prepNoteKeys: ["PrepNotes.origami_loosen", "PrepNotes.origami_water"],
+    totalTime: 105, // 來源：1:40–1:50 流完
+    steps: [
+      {
+        type: BREW_STEP_TYPES.BLOOM,
+        startAt: 0,
+        pourUntil: 10,
+        targetWater: 60,
+        noteKey: "steps.pour_rate_6",
+      },
+      {
+        type: BREW_STEP_TYPES.POUR,
+        startAt: 18,
+        pourUntil: 38,
+        targetWater: 140,
+        noteKey: "steps.pour_rate_4",
+      },
+      {
+        type: BREW_STEP_TYPES.POUR,
+        startAt: 56,
+        pourUntil: 70,
+        targetWater: 240,
+        noteKey: "steps.pour_rate_5",
+      },
+      {
+        type: BREW_STEP_TYPES.WAIT,
+        startAt: 75,
+        targetWater: 240,
+        noteKey: "steps.drain",
+      },
+    ],
+  },
+
+  // --- 虹吸壺：Hario 官方 ---
+  {
+    id: "siphon-hario",
+    difficulty: "intermediate",
+    updatedAt: "2026-11-26",
+    method: "Siphon",
+    nameKey: "recipes.siphon_hario.name",
+    author: "Hario",
+    descriptionKey: "recipes.siphon_hario.description",
+    defaultCoffee: 17,
+    ratio: 14.7, // 17g / 250g
+    temp: 93, // 官方未標示；水沸騰後上升到上壺約 90–94°C
+    grindSize: "Grind.MediumFine",
+    equipment: ["siphon", "scale", "grinder", "spoon"],
+    sourceUrl: "https://www.hario.co.uk/pages/brew-guides-syphon",
+    heatOnStove: true,
+    prepNoteKeys: [
+      "PrepNotes.siphon_filter",
+      "PrepNotes.siphon_heat",
+      "PrepNotes.siphon_start",
+    ],
+    totalTime: 110, // 官方：70 秒關火；流完時間未標示，約 30–40 秒
+    steps: [
+      {
+        type: BREW_STEP_TYPES.WAIT,
+        startAt: 0,
+        targetWater: 250,
+        noteKey: "steps.siphon_add_stir",
+      },
+      {
+        type: BREW_STEP_TYPES.WAIT,
+        startAt: 70,
+        targetWater: 250,
+        noteKey: "steps.siphon_off_stir",
+      },
+      {
+        type: BREW_STEP_TYPES.WAIT,
+        startAt: 80,
+        targetWater: 250,
+        noteKey: "steps.siphon_drawdown",
+      },
+    ],
+  },
+
+  // --- 摩卡壺：Hoffmann 手法（以 3 杯份為例）---
+  {
+    id: "moka-pot-hoffmann",
+    difficulty: "beginner",
+    updatedAt: "2026-11-26",
+    method: "Moka Pot",
+    nameKey: "recipes.moka_hoffmann.name",
+    author: "James Hoffmann",
+    descriptionKey: "recipes.moka_hoffmann.description",
+    defaultCoffee: 15,
+    ratio: 10, // 粉槽裝滿、水到洩壓閥下方，約 1:10
+    temp: 100,
+    grindSize: "Grind.MediumFine",
+    equipment: ["moka_pot", "stove", "grinder"],
+    optionalEquipment: ["scale"],
+    sourceUrl:
+      "https://openculture.com/2022/12/how-to-make-coffee-in-the-bialetti-moka-pot-the-ultimate-techique.html",
+    needsReview: true, // 粉量與時間依壺大小與火力而定
+    heatOnStove: true,
+    prepNoteKeys: [
+      "PrepNotes.moka_size",
+      "PrepNotes.moka_fill",
+      "PrepNotes.moka_safety",
+    ],
+    totalTime: 180,
+    steps: [
+      {
+        type: BREW_STEP_TYPES.POUR,
+        startAt: 0,
+        targetWater: 150,
+        noteKey: "steps.moka_fill_base",
+      },
+      {
+        type: BREW_STEP_TYPES.WAIT,
+        startAt: 20,
+        targetWater: 150,
+        noteKey: "steps.moka_heat",
+      },
+      {
+        type: BREW_STEP_TYPES.WAIT,
+        startAt: 90,
+        targetWater: 150,
+        noteKey: "steps.moka_watch",
+      },
+      {
+        type: BREW_STEP_TYPES.WAIT,
+        startAt: 150,
+        targetWater: 150,
+        noteKey: "steps.moka_stop",
+      },
+    ],
+  },
 ];

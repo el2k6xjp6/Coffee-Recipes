@@ -36,7 +36,13 @@ export type Equipment =
   | "temp_kettle" // 溫控壺（需要兩種水溫的食譜）
   | "thermometer"
   | "spoon"
-  | "ice";
+  | "ice"
+  | "kalita_wave" // Kalita Wave 155
+  | "wave_filter" // 波浪型濾紙
+  | "origami"
+  | "moka_pot"
+  | "siphon"
+  | "stove";
 
 /** 沖完後的回饋 */
 export type FeedbackIssue =
@@ -79,6 +85,10 @@ export interface Recipe {
   grinderSettings?: { grinder: GrinderId; value: string }[];
   /** 粕谷哲 4:6：可選擇風味與濃度，步驟會依選項重新產生 */
   fourSixOptions?: boolean;
+  /** 食譜專屬的準備事項（翻譯 key），會加在準備清單最後 */
+  prepNoteKeys?: string[];
+  /** 水在爐上加熱（摩卡壺、虹吸壺），準備清單不顯示「把水加熱到 X°C」 */
+  heatOnStove?: boolean;
   /** 食譜專屬的調整建議（翻譯 key），會接在通用建議後面 */
   feedbackTips?: Partial<Record<FeedbackIssue, string>>;
   /** 步驟秒數尚未對照原始影片確認 */

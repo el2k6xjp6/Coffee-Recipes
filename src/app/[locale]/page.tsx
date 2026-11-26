@@ -4,7 +4,9 @@ import { generateWebSiteJsonLd } from "@/utils/seo";
 import Footer from "@/components/Footer";
 import RecipeExplorer from "@/components/RecipeExplorer";
 import SiteHeader from "@/components/SiteHeader";
-import { BookOpen, Scale, Timer } from "lucide-react";
+import { BookOpen, ChevronRight, Scale, Timer } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { brewGuides } from "@/data/methods";
 
 export default async function IndexPage({
   params,
@@ -15,6 +17,7 @@ export default async function IndexPage({
   setRequestLocale(locale);
   const jsonLd = await generateWebSiteJsonLd(locale);
   const t = await getTranslations("Index");
+  const tGuide = await getTranslations("BrewGuide");
 
   const howSteps = [
     { icon: BookOpen, title: t("how_1_title"), desc: t("how_1_desc") },
@@ -100,6 +103,29 @@ export default async function IndexPage({
             </span>
           </div>
           <RecipeExplorer recipes={recipes} />
+        </section>
+
+        {/* 沖法指南：每個器具的介紹頁 */}
+        <section aria-labelledby="guides-title" className="pb-20">
+          <h2 id="guides-title" className="text-2xl font-black tracking-tight">
+            {tGuide("all_guides")}
+          </h2>
+          <p className="mt-1 mb-5 text-sm text-zinc-500">
+            {tGuide("guides_intro")}
+          </p>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {brewGuides.map((guide) => (
+              <li key={guide.slug}>
+                <Link
+                  href={`/brew/${guide.slug}`}
+                  className="flex items-center justify-between rounded-2xl border border-white/[0.08] bg-zinc-900/50 px-4 py-3.5 text-sm font-bold text-zinc-200 transition-colors hover:border-amber-500/30 hover:text-white"
+                >
+                  {tGuide(`${guide.slug}.short`)}
+                  <ChevronRight size={16} className="text-zinc-600" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 

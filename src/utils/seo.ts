@@ -68,7 +68,7 @@ export async function generateRecipeJsonLd(recipe: Recipe, locale: string) {
         "@type": "HowToStep",
         name: note,
         text:
-          step.targetWater > prev
+          step.targetWater > prev && step.type !== "wait"
             ? t("Seo.step_pour", { time, note, water: step.targetWater })
             : t("Seo.step_other", { time, note }),
         url: `${url}#step-${i}`,

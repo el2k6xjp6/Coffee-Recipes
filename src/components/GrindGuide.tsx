@@ -18,8 +18,8 @@ const CATEGORY_BY_METHOD: Record<BrewMethod, GrindCategory> = {
   "Switch / Clever": "steep_release",
   Aeropress: "aeropress",
   "French Press": "french_press",
-  "Moka Pot": "aeropress",
-  Siphon: "steep_release",
+  "Moka Pot": "moka",
+  Siphon: "siphon",
 };
 
 /** 依食譜研磨度，提示從範圍的哪一端開始 */

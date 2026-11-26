@@ -9,7 +9,9 @@ export type GrindCategory =
   | "pour_over"
   | "steep_release"
   | "aeropress"
-  | "french_press";
+  | "french_press"
+  | "moka"
+  | "siphon";
 
 /** clicks：格數；rotation：1Zpresso 的「圈.數字.格」；setting：電動磨豆機的段數 */
 export type GrinderUnit = "clicks" | "rotation" | "setting";
@@ -40,6 +42,8 @@ export const grinders: Grinder[] = [
       steep_release: ["17", "30"],
       aeropress: ["12", "35"],
       french_press: ["26", "40"],
+      moka: ["14", "24"],
+      siphon: ["14", "29"],
     },
     sourceUrl:
       "https://honestcoffeeguide.com/comandante-c40-mk4-grind-settings",
@@ -53,6 +57,8 @@ export const grinders: Grinder[] = [
       steep_release: ["0.6.0", "1.0.0"],
       aeropress: ["0.4.3", "1.0.0"],
       french_press: ["0.9.1", "1.0.0"],
+      moka: ["0.4.8", "0.8.6"],
+      siphon: ["0.5.0", "1.0.0"],
     },
     sourceUrl: "https://honestcoffeeguide.com/1zpresso-k-ultra-grind-settings",
   },
@@ -65,6 +71,8 @@ export const grinders: Grinder[] = [
       steep_release: ["2.4.3", "4.5.0"],
       aeropress: ["1.7.2", "5.0.0"],
       french_press: ["3.7.3", "5.0.0"],
+      moka: ["1.9.3", "3.6.0"],
+      siphon: ["2.0.2", "4.3.2"],
     },
     sourceUrl: "https://honestcoffeeguide.com/1zpresso-jx-pro-grind-settings",
   },
@@ -77,6 +85,8 @@ export const grinders: Grinder[] = [
       steep_release: ["15", "26"],
       aeropress: ["11", "30"],
       french_press: ["22", "30"],
+      moka: ["12", "20"],
+      siphon: ["12", "25"],
     },
     sourceUrl: "https://honestcoffeeguide.com/timemore-c2-grind-settings",
   },
@@ -89,6 +99,8 @@ export const grinders: Grinder[] = [
       steep_release: ["12", "21"],
       aeropress: ["9", "25"],
       french_press: ["19", "25"],
+      moka: ["10", "17"],
+      siphon: ["10", "21"],
     },
     sourceUrl: "https://honestcoffeeguide.com/timemore-c3-grind-settings/",
   },
@@ -101,6 +113,8 @@ export const grinders: Grinder[] = [
       steep_release: ["9", "24"],
       aeropress: ["3", "29"],
       french_press: ["19", "40"],
+      moka: ["5", "17"],
+      siphon: ["6", "23"],
     },
     sourceUrl: "https://honestcoffeeguide.com/baratza-encore-grind-settings",
   },

@@ -78,6 +78,22 @@
     "japanese_iced": {
       "name": "Japanese Iced Pour Over",
       "description": "Brew hot coffee directly onto ice (about half the hot water's weight) to lock in aroma. Bright, clean and refreshing."
+    },
+    "kalita_ozone": {
+      "name": "Kalita Wave Single Cup",
+      "description": "Ozone Coffee's simple three-pour Wave recipe. The flat bed and three small holes make it forgiving — a great first pour-over."
+    },
+    "origami_du": {
+      "name": "Du Jianing's Origami (2019 WBrC)",
+      "description": "The recipe that won the 2019 World Brewers Cup: three pours at controlled speeds through a fast-flowing wave filter, finishing in under two minutes."
+    },
+    "siphon_hario": {
+      "name": "Hario Siphon",
+      "description": "Hario's official syphon method. Vapour pressure pushes the water up, the coffee steeps, then it draws back through a cloth filter for a clean, aromatic cup."
+    },
+    "moka_hoffmann": {
+      "name": "Better Moka Pot",
+      "description": "Based on James Hoffmann's technique: start with just-boiled water, don't tamp, brew with the lid open and stop before it sputters to avoid bitterness."
     }
   },
   "steps": {
@@ -114,7 +130,18 @@
     "wait_settle": "Let it settle for 5 minutes",
     "plunge_surface_pour": "Press only to the surface, pour gently",
     "pour_after_70_spin": "When ~70% has drained, pour to target, then a gentle spin",
-    "pour_immersion_cool": "Close the switch, pour cooler water and steep"
+    "pour_immersion_cool": "Close the switch, pour cooler water and steep",
+    "pour_circle_then_center": "Pour half in circles, then the rest into the center",
+    "pour_rate_6": "Pour fast (about 6 g/s)",
+    "pour_rate_4": "Pour slowly (about 4 g/s)",
+    "pour_rate_5": "Pour steadily (about 5 g/s) to target",
+    "siphon_add_stir": "Add coffee, stir 3–5 times, turn heat down",
+    "siphon_off_stir": "Turn off the heat and stir 3 times",
+    "siphon_drawdown": "Wait for the coffee to draw back down",
+    "moka_fill_base": "Fill the base with just-boiled water, below the valve",
+    "moka_heat": "Add the basket (no tamping), screw on, heat on medium with the lid open",
+    "moka_watch": "When coffee starts flowing, keep it a gentle, steady stream",
+    "moka_stop": "When it starts to hiss, take it off the heat and cool the base under cold water"
   },
   "common": {
     "all": "All",
@@ -159,7 +186,13 @@
     "temp_kettle": "Temp-control kettle (2 temps)",
     "thermometer": "Thermometer",
     "spoon": "Spoon",
-    "ice": "Ice"
+    "ice": "Ice",
+    "kalita_wave": "Kalita Wave 155",
+    "wave_filter": "Wave filter paper",
+    "origami": "Origami dripper",
+    "moka_pot": "Moka pot",
+    "siphon": "Siphon (with burner)",
+    "stove": "Stove"
   },
   "Recipe": {
     "back": "All recipes",
@@ -210,7 +243,9 @@
     "type_pour": "Pour",
     "type_wait": "Wait",
     "pour_within": "Finish pouring in {time}",
-    "pour_done": "Done pouring — wait for the next step"
+    "pour_done": "Done pouring — wait for the next step",
+    "get_ready": "Get ready to pour",
+    "start_now": "Start now"
   },
   "Grinder": {
     "title": "Grind setting",
@@ -277,5 +312,147 @@
     "title": "Page not found",
     "description": "This recipe may have moved or no longer exists.",
     "back": "Browse all recipes"
+  },
+  "NoScale": {
+    "title": "No scale? Here's what to do",
+    "why": "This timer tells you what weight to pour to at each step, so it's hard to follow without a scale.",
+    "water_label": "Water: ",
+    "water": "1 ml of water weighs about 1 g, so a measuring cup works for the total amount.",
+    "coffee_label": "Coffee: ",
+    "coffee": "Measuring spoons are only a rough guide — bean size and roast change the weight a lot.",
+    "try_these": "Start with these single-pour recipes — measure the water and pour it in all at once:",
+    "buy": "If you plan to brew often, a basic kitchen scale is the most worthwhile upgrade. One that reads to 0.1 g is better for weighing coffee."
+  },
+  "PrepNotes": {
+    "origami_loosen": "Use a wave (flat-bottom) filter. After adding the coffee, loosen the grounds with a toothpick or fork.",
+    "origami_water": "Du used custom water (4 ppm calcium, 15 ppm magnesium); good filtered water is fine at home.",
+    "siphon_filter": "Soak the cloth filter in warm water, fit it in the upper chamber and hook the chain.",
+    "siphon_heat": "Pour 250g of hot water into the lower bowl and heat it; seat the upper chamber once it boils.",
+    "siphon_start": "Press start once the water has risen into the upper chamber.",
+    "moka_size": "Dose depends on your pot: these numbers are for a typical 3-cup pot. Always fill the basket and fill water to just below the valve.",
+    "moka_fill": "Fill the basket to the top and level it — don't tamp.",
+    "moka_safety": "The base will be very hot: use a towel to screw it together."
+  },
+  "BrewGuide": {
+    "breadcrumb_home": "Home",
+    "taste": "Taste",
+    "best_for": "Best for",
+    "gear": "What you'll need",
+    "tips": "Key tips",
+    "recipes": "Recipes",
+    "references": "Sources & further reading",
+    "buy": "Where to buy",
+    "disclosure": "Some links are affiliate links: we may earn a commission at no extra cost to you.",
+    "all_guides": "Brewing guides",
+    "guides_intro": "New to a brewer? Start with its guide.",
+    "view_guide": "{name} guide",
+    "v60": {
+      "title": "Hario V60 Guide & Recipes",
+      "short": "V60",
+      "intro": "The V60 is a cone dripper with one large hole and spiral ribs, so the flow rate depends almost entirely on how you pour. That makes it great at showing a coffee's clarity, and it's one of the most common brewers at the World Brewers Cup.",
+      "taste": "Clean, bright and well-defined.",
+      "best_for": "Anyone learning pour-over who's willing to practise a steady pour.",
+      "tips": [
+        "A consistent pour matters more than fancy technique — keep the stream height and thickness steady.",
+        "Too fast and sour: grind finer. Too slow and bitter: grind coarser.",
+        "Rinse the paper with hot water, which also preheats the dripper and server."
+      ]
+    },
+    "switch": {
+      "title": "Hario Switch / Clever Dripper Guide & Recipes",
+      "short": "Switch",
+      "intro": "The Switch and the Clever add a valve to the bottom of the dripper: closed it's an immersion brewer, open it's a pour-over. You can brew a reliable immersion cup, or switch mid-brew like Tetsu Kasuya's Devil's Recipe.",
+      "taste": "Immersion gives body and sweetness; hybrid recipes combine clarity with sweetness.",
+      "best_for": "People who want consistency without much pouring skill, and anyone curious about hybrid brewing.",
+      "tips": [
+        "For pure immersion you can grind a little finer than for pour-over.",
+        "Once the valve is open, let it drain completely — the last part is the sweetest.",
+        "The Clever only opens when placed on a cup, so time that move with the timer."
+      ]
+    },
+    "kalita-wave": {
+      "title": "Kalita Wave Guide & Recipes",
+      "short": "Kalita Wave",
+      "intro": "The Kalita Wave is a flat-bottom dripper with wave filters and three small holes. The flat bed gives a steady flow, so it's much more forgiving of pouring technique than cone drippers.",
+      "taste": "Balanced, sweet and rounded.",
+      "best_for": "Pour-over beginners and anyone who wants a great cup every day.",
+      "tips": [
+        "Grind slightly coarser than for a V60.",
+        "Pour onto the coffee bed rather than directly onto the filter's ridges.",
+        "Use small pulses so the bed stays submerged."
+      ]
+    },
+    "origami": {
+      "title": "Origami Dripper Guide & Recipes",
+      "short": "Origami",
+      "intro": "The Origami is a folded-paper-shaped ceramic dripper from Japan that takes both cone and wave filters — and the two give noticeably different cups. Du Jianing won the 2019 World Brewers Cup with it.",
+      "taste": "Cone filters: clean and bright. Wave filters: sweeter with more body.",
+      "best_for": "Experienced brewers who want to explore different styles with one dripper.",
+      "tips": [
+        "Pick cone or wave filters first — grind and pour timing differ.",
+        "The Origami drains fast, so keep your pours closer together than with a V60.",
+        "Preheat the ceramic well or the water temperature will drop quickly."
+      ]
+    },
+    "chemex": {
+      "title": "Chemex Guide & Recipes",
+      "short": "Chemex",
+      "intro": "The Chemex is a one-piece glass brewer with thick bonded filters. The paper removes most oils and fines for an exceptionally clean cup, and it's great for brewing several cups at once.",
+      "taste": "Very clean, bright and light-bodied.",
+      "best_for": "Fans of a crisp, light cup, or anyone brewing for two or three.",
+      "tips": [
+        "Put the triple-fold side of the filter against the spout so air can escape.",
+        "The Chemex drains slowly, so grind coarser than for a V60.",
+        "Always rinse the filter with hot water to remove paper taste."
+      ]
+    },
+    "aeropress": {
+      "title": "AeroPress Guide & Recipes",
+      "short": "AeroPress",
+      "intro": "The AeroPress combines immersion with pressure, pushing coffee through a paper filter with a plunger. It's light, tough and easy to clean, works upright or inverted, and is a favourite for travel and the office.",
+      "taste": "Clean and sweet, with a little more body than pour-over.",
+      "best_for": "Beginners, travel and the office — or anyone who wants a quick cup.",
+      "tips": [
+        "Press slowly and steadily, about 30 seconds — pressing hard makes it bitter.",
+        "Stop at the hiss; there's no need to push out the last of the air.",
+        "No scale needed: measure the water in a jug and pour it all in."
+      ]
+    },
+    "french-press": {
+      "title": "French Press Guide & Recipes",
+      "short": "French press",
+      "intro": "The French press is the simplest immersion brewer: add water, wait, press. The metal mesh keeps the coffee's oils for the fullest body, and a little patience while it settles removes most of the sludge.",
+      "taste": "Rich, oily and full-bodied.",
+      "best_for": "Beginners and anyone who loves body and wants a no-skill brew.",
+      "tips": [
+        "After steeping, break the crust and skim the foam, then let the fines settle.",
+        "Only press the plunger down to the surface — pressing to the bottom stirs up the fines.",
+        "Leave the last bit in the pot; that's where most of the sediment is."
+      ]
+    },
+    "moka-pot": {
+      "title": "Moka Pot Guide & Recipes",
+      "short": "Moka pot",
+      "intro": "The moka pot uses steam pressure from boiling water in the base to push hot water up through the coffee. The result is strong and close to espresso — great on its own or as the base for a latte.",
+      "taste": "Strong, heavy and bittersweet.",
+      "best_for": "People who like strong coffee or lattes but don't have an espresso machine.",
+      "tips": [
+        "Fill the base with just-boiled water to shorten heating and reduce burnt flavours.",
+        "Fill the basket and level it — don't tamp.",
+        "Take it off the heat as soon as it hisses and cool the base under cold water."
+      ]
+    },
+    "siphon": {
+      "title": "Siphon Coffee Guide & Recipes",
+      "short": "Siphon",
+      "intro": "A siphon uses vapour pressure to push water into the upper chamber, where it steeps with the coffee; when the heat is off, the coffee is drawn back down through a filter. It's a theatrical brew with a clean, aromatic result.",
+      "taste": "Clean, aromatic and rounded.",
+      "best_for": "Anyone who enjoys the ritual and wants café-style siphon coffee at home.",
+      "tips": [
+        "Rinse the cloth filter after use and store it in water in the fridge.",
+        "Stir gently — just enough to wet all the grounds.",
+        "Seat the upper chamber straight and snug or the water won't rise properly."
+      ]
+    }
   }
 }
