@@ -22,6 +22,7 @@ export const recipes: Recipe[] = [
     equipment: ["hario_switch", "scale", "grinder", "gooseneck_kettle", "temp_kettle"],
     optionalEquipment: ["thermometer"],
     sourceUrl: "https://youtu.be/4FeUp_zNiiY",
+    grinderSettings: [{ grinder: "comandante_c40", value: "28" }],
     totalTime: 210,
     steps: [
       {

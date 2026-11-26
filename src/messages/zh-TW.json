@@ -210,5 +210,20 @@
     "type_wait": "等待",
     "pour_within": "{time} 內倒完",
     "pour_done": "倒完了，等待下一步"
+  },
+  "Grinder": {
+    "title": "研磨刻度",
+    "select_label": "我的磨豆機",
+    "select_placeholder": "選擇你的磨豆機",
+    "range": "建議範圍",
+    "unit_clicks": "格",
+    "unit_rotation": "圈.數字.格",
+    "unit_setting": "段",
+    "hint_fine": "這個食譜偏細，從範圍偏細的一端開始。",
+    "hint_middle": "從範圍中間開始。",
+    "hint_coarse": "這個食譜偏粗，從範圍偏粗的一端開始。",
+    "recipe_setting": "{author} 本人使用 {value}",
+    "source_note": "從歸零（磨盤鎖緊）開始算，請依豆子和口感微調。範圍參考",
+    "not_listed": "沒有你的磨豆機？請參考上方的研磨度。"
   }
 }

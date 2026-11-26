@@ -25,6 +25,7 @@ import {
 } from "@/utils/recipe";
 import BrewTimer from "./BrewTimer";
 import SiteHeader from "./SiteHeader";
+import GrindGuide from "./GrindGuide";
 import { useFavorites, useStoredDose } from "@/hooks/useStored";
 
 const MIN_COFFEE = 5;
@@ -261,6 +262,8 @@ export default function RecipeSession({
             ))}
           </ul>
         </section>
+
+        <GrindGuide recipe={recipe} />
 
         {/* 開始之前 */}
         <section className="mt-8">

@@ -210,5 +210,20 @@
     "type_wait": "Wait",
     "pour_within": "Finish pouring in {time}",
     "pour_done": "Done pouring — wait for the next step"
+  },
+  "Grinder": {
+    "title": "Grind setting",
+    "select_label": "My grinder",
+    "select_placeholder": "Choose your grinder",
+    "range": "Suggested range",
+    "unit_clicks": "clicks",
+    "unit_rotation": "rotation.number.tick",
+    "unit_setting": "setting",
+    "hint_fine": "This recipe runs fine — start at the finer end.",
+    "hint_middle": "Start in the middle of the range.",
+    "hint_coarse": "This recipe runs coarse — start at the coarser end.",
+    "recipe_setting": "{author} uses {value}",
+    "source_note": "Counted from zero (burrs fully closed) — dial in by taste. Ranges from",
+    "not_listed": "Grinder not listed? Use the grind size above."
   }
 }

@@ -1,4 +1,5 @@
 import { BREW_STEP_TYPES, SWITCH_STATUS } from "@/constants/recipes";
+import type { GrinderId } from "@/data/grinders";
 
 export type BrewMethod =
   | "V60" // 錐形代表
@@ -62,6 +63,8 @@ export interface Recipe {
   ice?: number;
   /** 預計總沖煮時間（秒），未設定時以最後一步 + 30 秒估算 */
   totalTime?: number;
+  /** 原始出處明確寫出的磨豆機刻度，優先於通用對照表 */
+  grinderSettings?: { grinder: GrinderId; value: string }[];
   /** 步驟秒數尚未對照原始影片確認 */
   needsReview?: boolean;
 }
