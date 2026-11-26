@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Locale, locales } from "@/i18n/config";
 import "../globals.css";
 import { Metadata, Viewport } from "next";
+import { BASE_NAMESPACES, pickMessages } from "@/i18n/clientMessages";
 import { BASE_URL } from "@/utils/seo"; // 1. 引入型別
 
 const geistSans = Geist({
@@ -107,7 +108,9 @@ export default async function LocaleLayout({
         suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider
+          messages={pickMessages(messages, BASE_NAMESPACES)}
+        >
           {children}
         </NextIntlClientProvider>
       </body>

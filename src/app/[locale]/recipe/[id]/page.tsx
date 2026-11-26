@@ -7,7 +7,13 @@ import {
   generateRecipeJsonLd,
 } from "@/utils/seo";
 import { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
+import { RECIPE_NAMESPACES, pickMessages } from "@/i18n/clientMessages";
 import { locales } from "@/i18n/config";
 import { getTotalWater } from "@/utils/recipe";
 const baseUrl = BASE_URL;
@@ -91,7 +97,12 @@ export default async function RecipeDetailPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <RecipeSession recipe={recipe} />
+      {/* 食譜頁需要較多翻譯（計時器、回饋、磨豆機），另外提供 */}
+      <NextIntlClientProvider
+        messages={pickMessages(await getMessages(), RECIPE_NAMESPACES)}
+      >
+        <RecipeSession recipe={recipe} />
+      </NextIntlClientProvider>
     </>
   );
 }

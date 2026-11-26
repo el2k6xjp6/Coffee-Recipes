@@ -1,16 +1,20 @@
 # Coffee Brew Timer ☕
 
 開源手沖咖啡計時器，收錄世界冠軍與知名咖啡師的配方，一步一步帶你沖煮。
-An open-source pour-over timer with step-by-step recipes from world champions and well-known baristas.
+An open-source coffee brewing timer with step-by-step recipes from world champions and well-known baristas.
 
 🔗 https://coffee.el2k6xjp6.com
 
 ## Features
 
-- **Verified recipes**: Tetsu Kasuya (4:6, Devil's Recipe 2025 / Original), James Hoffmann (V60, 1 Cup, AeroPress, French Press), Matt Winton, Scott Rao, and more — each with a link to the original source
-- **Prepare screen**: required gear, adjustable dose, auto-scaled water, prep checklist and a full step overview
-- **Brew timer**: target weight + amount for this pour, next-step countdown, sound & vibration cues, screen wake lock, drift-free timing
-- Traditional Chinese / English, installable PWA
+- **16 sourced recipes** across 9 brewers — V60, Switch / Clever, Kalita Wave, Origami, Chemex, AeroPress, French press, moka pot and siphon. Includes Tetsu Kasuya (4:6, Devil's Recipe 2025 / Original), James Hoffmann, Matt Winton, Scott Rao, Du Jianing (2019 WBrC) and Hario. Every recipe links to its original source; unconfirmed timings are labelled.
+- **Brewing guides** (`/brew/[slug]`): an intro, tips, gear and all recipes for each brewer, with sources and a reserved slot for affiliate links.
+- **Prepare screen**: adjustable dose with auto-scaled water and ice, required gear, prep checklist, step overview, a "no scale?" guide, and grind settings for 6 popular grinders.
+- **Brew timer**: 3-second countdown, target weight + amount for this pour, pour-time windows, next-step countdown, sound & vibration cues, screen wake lock and drift-free timing.
+- **After brewing**: taste feedback with adjustment tips (plus Kasuya's own 4:6 tuning rules), remembered for next time.
+- **4:6 options**: sweeter / balanced / brighter and lighter / standard / stronger, following Kasuya's rules.
+- Favourites, remembered dose and grinder (stored in the browser), difficulty sorting, Traditional Chinese / English, installable PWA.
+- **SEO**: statically generated pages, Recipe / Breadcrumb / ItemList structured data, per-page metadata, hreflang and sitemap.
 
 ## Development
 
@@ -21,11 +25,42 @@ pnpm dev
 
 Open http://localhost:3000.
 
+**Before deploying, run a production build.** Some problems (e.g. pages failing static generation with `DYNAMIC_SERVER_USAGE`) only appear in production:
+
+```bash
+pnpm build && pnpm start
+```
+
+## Project structure
+
+| Path                         | What it is                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| `src/data/recipes.ts`        | All recipes. `targetWater` is the **cumulative** weight on the scale.           |
+| `src/data/methods.ts`        | Brewing guide pages (one per brewer), including `buyLinks` for affiliate links. |
+| `src/data/grinders.ts`       | Grinder settings by brew method (source: Honest Coffee Guide).                  |
+| `src/messages/*.json`        | Translations (`en`, `zh-TW`).                                                   |
+| `src/i18n/clientMessages.ts` | Which translation namespaces are sent to the browser.                           |
+| `src/utils/seo.ts`           | Structured data (JSON-LD) and the site URL.                                     |
+
 ## Adding a recipe
 
-1. Add an entry to `src/data/recipes.ts`. `targetWater` is the **cumulative** weight on the scale.
-2. Add the name, description and any new step texts to both `src/messages/en.json` and `src/messages/zh-TW.json`.
+1. Add an entry to `src/data/recipes.ts`. Required: `difficulty`, `updatedAt` (YYYY-MM-DD, used in the sitemap) and `equipment`.
+2. Add the name, description and any new step / equipment texts to **both** `src/messages/en.json` and `src/messages/zh-TW.json`.
 3. Set `sourceUrl` to the original video or article. If step timings aren't confirmed, set `needsReview: true`.
+4. Optional fields:
+   - `totalTime`: the source's total brew time in seconds.
+   - `pourUntil` on a step: only when the source states how long the pour should take.
+   - `prepNoteKeys`: extra prep checklist items.
+   - `heatOnStove`: for brewers heated on the stove (moka pot, siphon).
+   - `grinderSettings`: only when the source names a grinder setting.
+   - `feedbackTips`: recipe-specific adjustment advice.
+5. If the recipe uses a new brewer, add it to a guide in `src/data/methods.ts`.
+
+If a client component starts using a new translation namespace, add it to `src/i18n/clientMessages.ts`, otherwise the key name is shown instead of the text.
+
+## Affiliate links
+
+Add links to `buyLinks` in `src/data/methods.ts`. The "Where to buy" section and the disclosure only appear when a guide has links, and the links get `rel="sponsored"` automatically.
 
 ## Tech
 
