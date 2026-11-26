@@ -19,6 +19,8 @@ export interface BrewStep {
   noteKey: string;
   temp?: number;
   switch?: SwitchStatus;
+  /** 注水應在第幾秒前倒完（只有出處明確寫出時才填） */
+  pourUntil?: number;
 }
 
 export type Equipment =

@@ -5,9 +5,21 @@ import { useTimer, useWakeLock } from "@/hooks/useTimer";
 import type { Recipe } from "@/types/recipes";
 import { ProgressBar } from "./ProgressBar";
 import { useTranslations } from "next-intl";
-import { ArrowLeft, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import {
+  ArrowLeft,
+  Pause,
+  Play,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { BREW_STEP_TYPES, SWITCH_STATUS } from "@/constants/recipes";
-import { formatTime, getTotalTime, getTotalWater, scaleWater } from "@/utils/recipe";
+import {
+  formatTime,
+  getTotalTime,
+  getTotalWater,
+  scaleWater,
+} from "@/utils/recipe";
 
 /** 短促提示音 + 震動（AudioContext 需在使用者點擊後建立） */
 function cue(ctx: AudioContext | null, times = 1) {
@@ -62,7 +74,9 @@ export default function BrewTimer({
 
   const stepEnd = nextStep ? nextStep.startAt : totalDuration;
   const stepProgress = Math.min(
-    ((seconds - currentStep.startAt) / Math.max(1, stepEnd - currentStep.startAt)) * 100,
+    ((seconds - currentStep.startAt) /
+      Math.max(1, stepEnd - currentStep.startAt)) *
+      100,
     100,
   );
   const totalProgress = Math.min((seconds / totalDuration) * 100, 100);
@@ -72,11 +86,29 @@ export default function BrewTimer({
   const targetWater = scaleWater(recipe, currentStep.targetWater, coffee);
   const prevWater =
     currentStepIndex > 0
-      ? scaleWater(recipe, recipe.steps[currentStepIndex - 1].targetWater, coffee)
+      ? scaleWater(
+          recipe,
+          recipe.steps[currentStepIndex - 1].targetWater,
+          coffee,
+        )
       : 0;
   const pourDelta = targetWater - prevWater;
   const totalWater = getTotalWater(recipe, coffee);
   const isPouring = pourDelta > 0;
+
+  // 注水時間窗（只有出處明確寫出的食譜才有 pourUntil）
+  const pourUntil = isPouring ? currentStep.pourUntil : undefined;
+  const pourWindowOpen = pourUntil !== undefined && seconds < pourUntil;
+  const pourFinished = pourUntil !== undefined && seconds >= pourUntil;
+  const pourWindowProgress =
+    pourUntil !== undefined
+      ? Math.min(
+          ((seconds - currentStep.startAt) /
+            (pourUntil - currentStep.startAt)) *
+            100,
+          100,
+        )
+      : 0;
 
   // 換步驟時提示
   const lastStepRef = useRef(currentStepIndex);
@@ -85,6 +117,14 @@ export default function BrewTimer({
     lastStepRef.current = currentStepIndex;
     if (isActive && soundOn) cue(audioRef.current);
   }, [currentStepIndex, isActive, soundOn]);
+
+  // 注水時間到，提示停止注水
+  const lastPourEndRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (!pourFinished || pourUntil === lastPourEndRef.current) return;
+    lastPourEndRef.current = pourUntil ?? null;
+    if (isActive && soundOn) cue(audioRef.current);
+  }, [pourFinished, pourUntil, isActive, soundOn]);
 
   // 完成時提示
   useEffect(() => {
@@ -95,7 +135,11 @@ export default function BrewTimer({
   const toggle = () => {
     if (isDone) return;
     // 在使用者點擊時建立 / 喚醒 AudioContext，行動裝置才會出聲
-    if (!audioRef.current && typeof window !== "undefined" && "AudioContext" in window) {
+    if (
+      !audioRef.current &&
+      typeof window !== "undefined" &&
+      "AudioContext" in window
+    ) {
       audioRef.current = new AudioContext();
     }
     audioRef.current?.resume();
@@ -107,6 +151,7 @@ export default function BrewTimer({
     setDoneLatch(false);
     reset();
     lastStepRef.current = 0;
+    lastPourEndRef.current = null;
   };
 
   const typeLabel =
@@ -119,7 +164,11 @@ export default function BrewTimer({
   return (
     <div className="relative flex min-h-dvh flex-col bg-zinc-950 text-white">
       <div className="fixed top-0 left-0 z-50 w-full">
-        <ProgressBar progress={totalProgress} colorClass="bg-amber-500" heightClass="h-[3px]" />
+        <ProgressBar
+          progress={totalProgress}
+          colorClass="bg-amber-500"
+          heightClass="h-[3px]"
+        />
       </div>
 
       {/* 頂部 */}
@@ -132,7 +181,9 @@ export default function BrewTimer({
           <ArrowLeft size={18} />
         </button>
         <div className="min-w-0 px-3 text-center">
-          <p className="truncate text-sm font-bold text-zinc-200">{t(recipe.nameKey)}</p>
+          <p className="truncate text-sm font-bold text-zinc-200">
+            {t(recipe.nameKey)}
+          </p>
           <p className="text-[11px] text-zinc-500 tabular-nums">
             {coffee}g · {totalWater}g
           </p>
@@ -168,7 +219,9 @@ export default function BrewTimer({
           <>
             <p className="text-6xl">☕</p>
             <p className="mt-6 text-2xl font-black">{tTimer("done")}</p>
-            <p className="mt-2 text-sm text-zinc-500 tabular-nums">{formatTime(seconds)}</p>
+            <p className="mt-2 text-sm text-zinc-500 tabular-nums">
+              {formatTime(seconds)}
+            </p>
           </>
         ) : (
           <>
@@ -186,7 +239,9 @@ export default function BrewTimer({
                 >
                   <span
                     className={`h-1.5 w-1.5 animate-pulse rounded-full ${
-                      currentStep.switch === SWITCH_STATUS.OPEN ? "bg-green-400" : "bg-orange-400"
+                      currentStep.switch === SWITCH_STATUS.OPEN
+                        ? "bg-green-400"
+                        : "bg-orange-400"
                     }`}
                   />
                   {t(
@@ -199,7 +254,7 @@ export default function BrewTimer({
             </div>
 
             <p className="text-sm font-semibold text-zinc-500">
-              {isPouring ? tTimer("pour_to") : tTimer("hold")}
+              {isPouring && !pourFinished ? tTimer("pour_to") : tTimer("hold")}
             </p>
             <div className="flex items-end gap-1.5">
               <span className="text-[6.5rem] leading-none font-black tracking-tighter text-white tabular-nums">
@@ -208,7 +263,7 @@ export default function BrewTimer({
               <span className="mb-3 text-2xl font-bold text-zinc-500">g</span>
             </div>
             <p className="mt-2 text-sm text-zinc-500 tabular-nums">
-              {isPouring && (
+              {isPouring && !pourFinished && (
                 <span className="mr-2 rounded-md bg-amber-500/10 px-2 py-0.5 font-bold text-amber-400">
                   {tTimer("this_pour")} +{pourDelta}g
                 </span>
@@ -216,7 +271,31 @@ export default function BrewTimer({
               {tTimer("of_total", { total: totalWater })}
             </p>
 
-            <p className="mt-6 text-lg font-semibold text-zinc-200">{t(currentStep.noteKey)}</p>
+            {/* 注水時間窗：倒數 + 進度條 */}
+            {pourWindowOpen && (
+              <div className="mt-4 w-44">
+                <p className="text-sm font-bold text-amber-400 tabular-nums">
+                  {tTimer("pour_within", {
+                    time: formatTime(pourUntil! - seconds),
+                  })}
+                </p>
+                <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-zinc-800">
+                  <div
+                    className="h-full rounded-full bg-amber-400 transition-all duration-300 ease-linear"
+                    style={{ width: `${pourWindowProgress}%` }}
+                  />
+                </div>
+              </div>
+            )}
+            {pourFinished && (
+              <p className="mt-4 text-sm font-semibold text-green-400">
+                {tTimer("pour_done")}
+              </p>
+            )}
+
+            <p className="mt-6 text-lg font-semibold text-zinc-200">
+              {t(currentStep.noteKey)}
+            </p>
             <p
               className={`mt-2 text-sm font-semibold tabular-nums ${
                 isLowTemp ? "text-cyan-400" : "text-orange-400"
@@ -232,25 +311,39 @@ export default function BrewTimer({
       <div className="mx-auto w-full max-w-md px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-zinc-900/70 backdrop-blur-xl">
           <div className="flex items-center justify-between px-5 pt-4">
-            <span className="font-mono text-4xl font-black tabular-nums">{formatTime(seconds)}</span>
+            <span className="font-mono text-4xl font-black tabular-nums">
+              {formatTime(seconds)}
+            </span>
             {nextStep && !isDone ? (
               <div className="min-w-0 text-right">
                 <p className="text-[11px] font-bold tracking-widest text-zinc-500 uppercase">
                   {tTimer("next")} ·{" "}
                   <span className="text-amber-400 tabular-nums">
-                    {tTimer("next_in", { time: formatTime(nextStep.startAt - seconds) })}
+                    {tTimer("next_in", {
+                      time: formatTime(nextStep.startAt - seconds),
+                    })}
                   </span>
                 </p>
-                <p className="truncate text-sm text-zinc-400">{t(nextStep.noteKey)}</p>
+                <p className="truncate text-sm text-zinc-400">
+                  {t(nextStep.noteKey)}
+                </p>
               </div>
             ) : (
               !isActive &&
-              seconds === 0 && <p className="text-right text-xs text-zinc-500">{tTimer("ready")}</p>
+              seconds === 0 && (
+                <p className="text-right text-xs text-zinc-500">
+                  {tTimer("ready")}
+                </p>
+              )
             )}
           </div>
 
           <div className="px-5 pt-3">
-            <ProgressBar progress={isDone ? 100 : stepProgress} colorClass="bg-amber-500" heightClass="h-1" />
+            <ProgressBar
+              progress={isDone ? 100 : stepProgress}
+              colorClass="bg-amber-500"
+              heightClass="h-1"
+            />
           </div>
 
           <div className="grid grid-cols-4 gap-2.5 p-4">
@@ -272,7 +365,11 @@ export default function BrewTimer({
                       : "bg-white text-zinc-950 shadow-[0_0_24px_rgba(255,255,255,0.1)]"
                   }`}
                 >
-                  {isActive ? <Pause fill="currentColor" size={18} /> : <Play fill="currentColor" size={18} />}
+                  {isActive ? (
+                    <Pause fill="currentColor" size={18} />
+                  ) : (
+                    <Play fill="currentColor" size={18} />
+                  )}
                   {isActive ? t("common.pause") : t("common.start_brew")}
                 </button>
                 <button

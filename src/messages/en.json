@@ -207,6 +207,8 @@
     "sound_off": "Sound off",
     "type_bloom": "Bloom",
     "type_pour": "Pour",
-    "type_wait": "Wait"
+    "type_wait": "Wait",
+    "pour_within": "Finish pouring in {time}",
+    "pour_done": "Done pouring — wait for the next step"
   }
 }

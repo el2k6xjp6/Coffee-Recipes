@@ -207,6 +207,8 @@
     "sound_off": "聲音關",
     "type_bloom": "悶蒸",
     "type_pour": "注水",
-    "type_wait": "等待"
+    "type_wait": "等待",
+    "pour_within": "{time} 內倒完",
+    "pour_done": "倒完了，等待下一步"
   }
 }

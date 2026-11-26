@@ -306,6 +306,8 @@ export default function RecipeSession({
                       <p className="text-xs font-semibold text-zinc-500">
                         <span className="font-mono tabular-nums">
                           {formatTime(step.startAt)}
+                          {step.pourUntil !== undefined &&
+                            `–${formatTime(step.pourUntil)}`}
                         </span>
                         {" · "}
                         {tTimer(typeKey)}
