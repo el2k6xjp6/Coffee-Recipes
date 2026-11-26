@@ -8,6 +8,10 @@ import { BASE_URL } from "@/utils/seo";
  * lastModified 使用實際的內容更新日期，而不是「現在」：
  * Google 發現 lastmod 不可信時會直接忽略它。
  */
+
+// 純靜態輸出：建置時產生
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // 首頁的更新日期 = 最近一次更新的食譜
   const homeUpdatedAt = recipes
@@ -19,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const alternates = (path: string) => ({
     languages: {
       ...Object.fromEntries(locales.map((l) => [l, `${BASE_URL}/${l}${path}`])),
-      "x-default": `${BASE_URL}/zh-TW${path}`,
+      "x-default": `${BASE_URL}/en${path}`,
     },
   });
 

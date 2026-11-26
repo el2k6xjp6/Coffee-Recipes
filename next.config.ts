@@ -1,81 +1,31 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
-import withPWAInit from "next-pwa"; // 這裡通常建議重新命名避免混淆
+import withSerwistInit from "@serwist/next";
+
+/**
+ * 純靜態輸出：next build 產生 out/ 資料夾，直接部署到 Cloudflare Pages。
+ * 線上沒有 Next.js 伺服器，所以：
+ * - 轉址寫在 public/_redirects
+ * - 安全標頭（CSP 等）寫在 public/_headers
+ * - 首頁 / 的語言判斷在 src/app/(root)/page.tsx（瀏覽器端）
+ */
 
 const withNextIntl = createNextIntlPlugin();
 
-// 1. 初始化 PWA 設定 (TypeScript 下這樣寫比較穩)
-const withPWA = withPWAInit({
-  dest: "public",
-  register: true,
-  skipWaiting: true,
+// PWA：離線快取（取代已停止維護的 next-pwa）
+const withSerwist = withSerwistInit({
+  swSrc: "src/app/sw.ts",
+  swDest: "public/sw.js",
   disable: process.env.NODE_ENV === "development",
+  // 只預先快取圖示與 manifest：_headers、_redirects 是 Cloudflare 的設定檔，
+  // 線上無法下載，放進預先快取會讓整個 service worker 安裝失敗
+  globPublicPatterns: ["*.{png,ico,webmanifest}"],
 });
 
-const cspHeader = `
-    default-src 'self';
-    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com;
-    style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data: https:;
-    font-src 'self';
-    object-src 'none';
-    base-uri 'self';
-    form-action 'self';
-    frame-ancestors 'none';
-    block-all-mixed-content;
-    upgrade-insecure-requests;
-`;
-
-// 2. 明確指定型別 : NextConfig
 const nextConfig: NextConfig = {
-  // PWA 設定已經移到上面的 withPWAInit 裡了，這裡不需要再寫 pwa: {}
-
-  // 食譜 id 更名後的舊網址轉址
-  async redirects() {
-    return [
-      {
-        source: "/:locale(en|zh-TW)/recipe/french-press-classic",
-        destination: "/:locale/recipe/hoffmann-french-press",
-        permanent: true,
-      },
-      {
-        source: "/:locale(en|zh-TW)/recipe/hoffmann-v60-1cup",
-        destination: "/:locale/recipe/hoffmann-better-1-cup-v60",
-        permanent: true,
-      },
-    ];
-  },
-
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          {
-            key: "X-Frame-Options",
-            value: "DENY",
-          },
-          {
-            key: "X-Content-Type-Options",
-            value: "nosniff",
-          },
-          {
-            key: "Referrer-Policy",
-            value: "strict-origin-when-cross-origin",
-          },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
-          },
-          {
-            key: "Content-Security-Policy",
-            value: cspHeader.replace(/\n/g, ""),
-          },
-        ],
-      },
-    ];
-  },
+  output: "export",
+  // 靜態輸出沒有圖片最佳化伺服器
+  images: { unoptimized: true },
 };
 
-// 3. 組合匯出
-export default withNextIntl(withPWA(nextConfig));
+export default withSerwist(withNextIntl(nextConfig));

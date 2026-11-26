@@ -3,6 +3,12 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Locale, locales } from "@/i18n/config";
+
+// 純靜態輸出：預先產生所有語系
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+export const dynamicParams = false;
 import "../globals.css";
 import { Metadata, Viewport } from "next";
 import { BASE_NAMESPACES, pickMessages } from "@/i18n/clientMessages";
@@ -58,7 +64,7 @@ export async function generateMetadata({
       languages: {
         en: `${baseUrl}/en`,
         "zh-TW": `${baseUrl}/zh-TW`,
-        "x-default": `${baseUrl}/zh-TW`,
+        "x-default": `${baseUrl}/en`,
       },
     },
     openGraph: {

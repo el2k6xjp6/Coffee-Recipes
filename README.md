@@ -31,10 +31,29 @@ Run the tests (recipe logic + data checks for every recipe and translation):
 pnpm test
 ```
 
-**Before deploying, run a production build.** Some problems (e.g. pages failing static generation with `DYNAMIC_SERVER_USAGE`) only appear in production:
+## Deployment (Cloudflare Pages, static export)
+
+The site is a **fully static export**: `pnpm build` writes plain HTML / CSS / JS to `out/`, and Cloudflare Pages serves those files. There is no Next.js server in production.
+
+Cloudflare Pages settings:
+
+| Setting                | Value                   |
+| ---------------------- | ----------------------- |
+| Framework preset       | None                    |
+| Build command          | `pnpm build`            |
+| Build output directory | `out`                   |
+| Node.js version        | read from `.nvmrc` (24) |
+
+Because there's no server:
+
+- Redirects live in `public/_redirects` and security headers (CSP etc.) in `public/_headers`.
+- The root `/` picks a language in the browser (saved choice → browser language → English) in `src/app/(root)/page.tsx`.
+- Open Graph images are generated at build time.
+
+To test exactly like Cloudflare Pages (applies `_headers` and `_redirects`):
 
 ```bash
-pnpm build && pnpm start
+pnpm build && npx wrangler pages dev out
 ```
 
 ## Project structure

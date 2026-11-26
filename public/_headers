@@ -1,0 +1,17 @@
+# Cloudflare Pages 安全標頭（取代 next.config 的 headers()）
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# Service worker 不可長時間快取，否則更新不會生效
+/sw.js
+  Cache-Control: no-cache
+
+# OG 圖是建置時產生、沒有副檔名的 PNG，需明確指定類型，社群平台才會顯示預覽
+/:locale/opengraph-image
+  Content-Type: image/png
+/:locale/recipe/:id/opengraph-image
+  Content-Type: image/png

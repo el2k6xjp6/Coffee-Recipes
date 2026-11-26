@@ -13,6 +13,9 @@ export default function LocaleSwitcher() {
 
   const toggleLocale = () => {
     const nextLocale = locale === "en" ? "zh-TW" : "en";
+    try {
+      localStorage.setItem("coffee-timer:locale", nextLocale);
+    } catch {}
     const query = Object.fromEntries(searchParams.entries());
     router.replace({ pathname, query }, { locale: nextLocale });
   };

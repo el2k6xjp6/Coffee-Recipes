@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         en: `${BASE_URL}/en${path}`,
         "zh-TW": `${BASE_URL}/zh-TW${path}`,
-        "x-default": `${BASE_URL}/zh-TW${path}`,
+        "x-default": `${BASE_URL}/en${path}`,
       },
     },
     openGraph: {

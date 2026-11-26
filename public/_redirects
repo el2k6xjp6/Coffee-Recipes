@@ -1,0 +1,4 @@
+# Cloudflare Pages 轉址（取代 next.config 的 redirects()）
+# 食譜 id 更名後的舊網址
+/:locale/recipe/french-press-classic  /:locale/recipe/hoffmann-french-press  301
+/:locale/recipe/hoffmann-v60-1cup     /:locale/recipe/hoffmann-better-1-cup-v60  301

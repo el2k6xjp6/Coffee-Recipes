@@ -1,6 +1,9 @@
 import { MetadataRoute } from "next";
 import { BASE_URL } from "@/utils/seo";
 
+// 純靜態輸出：建置時產生
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {

@@ -1,0 +1,48 @@
+# 每次 push / PR 自動檢查：lint、單元測試、正式版建置。
+# 只做檢查，不會部署；部署由 Cloudflare Pages 負責（純靜態輸出，out/）。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm 版本取自 package.json 的 packageManager
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit tests
+        run: pnpm test
+
+      # next build 會一併檢查型別；部分錯誤（例如靜態產生失敗）只有正式版建置才會出現
+      - name: Production build (static export)
+        run: pnpm build
+
+      # 確認靜態輸出包含 Cloudflare Pages 需要的檔案
+      - name: Check static output
+        run: |
+          for f in index.html en.html zh-TW.html 404.html _headers _redirects sitemap.xml robots.txt sw.js \
+                   en/brew/v60.html zh-TW/recipe/tetsu-kasuya-46.html en/opengraph-image; do
+            test -f "out/$f" || { echo "missing out/$f"; exit 1; }
+          done
+          echo "static output OK: $(find out -name '*.html' | wc -l) HTML files"
