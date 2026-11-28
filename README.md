@@ -88,6 +88,73 @@ If a client component starts using a new translation namespace, add it to `src/i
 
 Add links to `buyLinks` in `src/data/methods.ts`. The "Where to buy" section and the disclosure only appear when a guide has links, and the links get `rel="sponsored"` automatically.
 
+## Search Console: pages to request indexing
+
+After a deploy, open Search Console → **URL inspection** → paste a URL → **Test live URL** → **Request indexing**. Google limits how many requests you can send per day, so work through the list in order (home pages first) over several days and tick them off here. The sitemap (`/sitemap.xml`) already lists every page, so Google will also find the rest on its own.
+
+52 URLs in total. `pnpm test` fails if this list gets out of sync with the sitemap.
+
+### 1. 首頁（先送這兩個） (2)
+
+- [ ] https://coffee.el2k6xjp6.com/en
+- [ ] https://coffee.el2k6xjp6.com/zh-TW
+
+### 2. 沖法頁 (18)
+
+- [ ] https://coffee.el2k6xjp6.com/en/brew/v60
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/brew/v60
+- [ ] https://coffee.el2k6xjp6.com/en/brew/switch
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/brew/switch
+- [ ] https://coffee.el2k6xjp6.com/en/brew/kalita-wave
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/brew/kalita-wave
+- [ ] https://coffee.el2k6xjp6.com/en/brew/origami
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/brew/origami
+- [ ] https://coffee.el2k6xjp6.com/en/brew/chemex
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/brew/chemex
+- [ ] https://coffee.el2k6xjp6.com/en/brew/aeropress
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/brew/aeropress
+- [ ] https://coffee.el2k6xjp6.com/en/brew/french-press
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/brew/french-press
+- [ ] https://coffee.el2k6xjp6.com/en/brew/moka-pot
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/brew/moka-pot
+- [ ] https://coffee.el2k6xjp6.com/en/brew/siphon
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/brew/siphon
+
+### 3. 食譜頁 (32)
+
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/god-devil-standard
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/god-devil-standard
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/god-devil-switch
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/god-devil-switch
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/tetsu-kasuya-46
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/tetsu-kasuya-46
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/matt-winton-five-pour
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/matt-winton-five-pour
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/hoffmann-ultimate-v60
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/hoffmann-ultimate-v60
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/hoffmann-better-1-cup-v60
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/hoffmann-better-1-cup-v60
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/scott-rao-v60
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/scott-rao-v60
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/japanese-iced-v60
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/japanese-iced-v60
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/simple-switch-immersion
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/simple-switch-immersion
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/aeropress-standard
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/aeropress-standard
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/hoffmann-french-press
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/hoffmann-french-press
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/chemex-classic
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/chemex-classic
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/kalita-wave-ozone
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/kalita-wave-ozone
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/origami-du-jianing
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/origami-du-jianing
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/siphon-hario
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/siphon-hario
+- [ ] https://coffee.el2k6xjp6.com/en/recipe/moka-pot-hoffmann
+- [ ] https://coffee.el2k6xjp6.com/zh-TW/recipe/moka-pot-hoffmann
+
 ## Tech
 
 Next.js 15 (App Router) · next-intl · Tailwind CSS 4 · next-pwa

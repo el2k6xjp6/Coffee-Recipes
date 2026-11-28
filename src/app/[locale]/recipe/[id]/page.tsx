@@ -1,6 +1,7 @@
 import { recipes } from "@/data/recipes";
 import { notFound } from "next/navigation";
 import RecipeSession from "@/components/RecipeSession";
+import RecipeExplainer from "@/components/RecipeExplainer";
 import {
   BASE_URL,
   generateBreadcrumbJsonLd,
@@ -101,7 +102,10 @@ export default async function RecipeDetailPage({ params }: Props) {
       <NextIntlClientProvider
         messages={pickMessages(await getMessages(), RECIPE_NAMESPACES)}
       >
-        <RecipeSession recipe={recipe} />
+        <RecipeSession
+          recipe={recipe}
+          explainer={<RecipeExplainer recipe={recipe} locale={locale} />}
+        />
       </NextIntlClientProvider>
     </>
   );

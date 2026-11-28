@@ -10,6 +10,7 @@ export const recipes: Recipe[] = [
   // --- 粕谷哲 惡魔手沖 2025 新版（2025/1 公開）---
   {
     id: "god-devil-standard",
+    explainerKey: "devil",
     difficulty: "advanced",
     updatedAt: "2026-11-26",
     method: "V60 Switch",
@@ -77,6 +78,7 @@ export const recipes: Recipe[] = [
   // --- 粕谷哲 惡魔手沖 初版 ---
   {
     id: "god-devil-switch",
+    explainerKey: "devil",
     difficulty: "advanced",
     updatedAt: "2026-11-26",
     method: "V60 Switch",
@@ -136,6 +138,7 @@ export const recipes: Recipe[] = [
   // --- 粕谷哲 4:6（平衡版 60/60）---
   {
     id: "tetsu-kasuya-46",
+    explainerKey: "four_six",
     difficulty: "intermediate",
     updatedAt: "2026-11-26",
     method: "V60",

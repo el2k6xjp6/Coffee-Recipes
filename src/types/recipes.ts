@@ -89,6 +89,8 @@ export interface Recipe {
   prepNoteKeys?: string[];
   /** 水在爐上加熱（摩卡壺、虹吸壺），準備清單不顯示「把水加熱到 X°C」 */
   heatOnStove?: boolean;
+  /** 食譜頁底部的深入解說（翻譯檔 Explainer.<key>）；多個食譜可共用同一篇 */
+  explainerKey?: "four_six" | "devil";
   /** 食譜專屬的調整建議（翻譯 key），會接在通用建議後面 */
   feedbackTips?: Partial<Record<FeedbackIssue, string>>;
   /** 步驟秒數尚未對照原始影片確認 */

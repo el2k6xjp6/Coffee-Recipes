@@ -62,7 +62,14 @@ import FourSixOptions, { STRENGTHS, TASTES } from "./FourSixOptions";
 const MIN_COFFEE = 5;
 const MAX_COFFEE = 60;
 
-export default function RecipeSession({ recipe }: { recipe: Recipe }) {
+export default function RecipeSession({
+  recipe,
+  explainer,
+}: {
+  recipe: Recipe;
+  /** 伺服器端渲染的深入解說（可選） */
+  explainer?: React.ReactNode;
+}) {
   const t = useTranslations();
   const tR = useTranslations("Recipe");
   const tMethods = useTranslations("Methods");
@@ -447,6 +454,8 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
             })}
           </ol>
         </section>
+        {explainer}
+
         {/* 相關食譜：內部連結，讓使用者和爬蟲都能繼續瀏覽 */}
         <section className="mt-12" aria-labelledby="related-title">
           <h2 id="related-title" className="mb-4 text-lg font-black">

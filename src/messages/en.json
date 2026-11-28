@@ -463,5 +463,92 @@
         "Seat the upper chamber straight and snug or the water won't rise properly."
       ]
     }
+  },
+  "Explainer": {
+    "sources_title": "Sources",
+    "four_six": {
+      "title": "About Tetsu Kasuya's 4:6 method",
+      "intro": "The 4:6 method was shared by Tetsu Kasuya, the 2016 World Brewers Cup champion. Its idea is to split the total water into the first 40% and the last 60%, using one to tune sweetness and acidity and the other to tune strength — so you know what each change does instead of guessing.",
+      "sections": [
+        {
+          "h": "The basic recipe",
+          "p": "The original demonstration uses 20g of coffee and 300g of water (about 1:15), a coarse grind and 92°C water. The water goes in over five pours about 45 seconds apart, and the brew finishes in around 3:30. The default recipe on this site is that standard version."
+        },
+        {
+          "h": "The first 40%: sweetness vs. acidity",
+          "p": "The first two pours add up to 40% of the water (120g for 300g). Kasuya explains that less water in the first pour makes the cup sweeter, while more water in the first pour makes it more acidic. So 50g + 70g is the sweeter split, 70g + 50g is the brighter split, and 60g + 60g is balanced."
+        },
+        {
+          "h": "The last 60%: strength",
+          "p": "The remaining 60% (180g) is divided equally into several pours: more pours make a stronger cup, fewer pours a lighter one. His own demonstration uses three pours of 60g. This site also offers two and four pours; those follow the \"more pours, stronger cup\" rule and are not versions he demonstrated himself."
+        },
+        {
+          "h": "Tips for pouring",
+          "p": "Kasuya stresses starting each pour only after the previous water has mostly drained. The 45-second spacing on the timer is a guide; if the bed hasn't drained yet, wait. As a general rule, a brew that keeps dragging usually means the grind is too fine, so go coarser; if it runs through quickly and tastes sour or thin, go finer."
+        },
+        {
+          "h": "Adjusting after the brew",
+          "p": "After brewing you can tell the timer how the cup tasted, and it reminds you next time you open the recipe. If it was sour, try the sweeter split; if it was weak, use four pours for the last 60%; if it was too strong, use two. Change one thing at a time so you can tell what caused the difference."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Kurasu: 2016 World Brewers Cup champion Tetsu Kasuya (transcript and recipe)",
+          "url": "https://kurasu.kyoto/blogs/kurasu-journal/2016-world-brewers-cup-champion-tetsu-kasuya"
+        },
+        {
+          "label": "Hario UK: Tetsu Kasuya's V60 recipe interview",
+          "url": "https://hario.co.uk/blogs/hario-ambassadors/hario-v60-recipe-interview-with-hario-ambassador-tetsu-kasuya"
+        }
+      ]
+    },
+    "devil": {
+      "title": "About Tetsu Kasuya's Devil's Recipe",
+      "intro": "The Devil's Recipe is a hybrid method Tetsu Kasuya designed for the Hario Switch (the Clever Dripper also works). In one brew you open the valve and pour hot water like a pour-over, then close the valve and steep with cooler water, and finally open it again to drain. The valve lets one dripper switch between pour-over and immersion.",
+      "sections": [
+        {
+          "h": "Why change the temperature and valve mid-brew",
+          "p": "The common explanation: hot water with the valve open (percolation) is about aroma and bright flavours, while cooler water with the valve closed (immersion) adds sweetness without the harshness of long, hot steeping. That's how the community usually reads the design; Kasuya's own videos mostly demonstrate the steps."
+        },
+        {
+          "h": "The two versions on this site",
+          "p": "Original (20g / 280g, about 1:14): bloom 60g with the valve open, pour to 120g at 0:30, then at 1:15 close the valve and add about 70°C water to 280g, steep for 30 seconds, open the valve and finish at about 3:00."
+        },
+        {
+          "h": "The 2025 update",
+          "p": "Published in January 2025 (20g / 300g): the bloom is with the valve closed, the valve opens at 0:40 for a pour to 120g, then 200g at about 1:30, then at about 2:10 the valve closes and about 70°C water takes it to 300g, and at 2:45 the valve opens again, finishing at about 3:30. These timings come from his video and community notes, so check them against the original video."
+        },
+        {
+          "h": "Preparing two temperatures",
+          "p": "The recipe needs 92–93°C and about 70°C water. A temperature-control kettle is easiest; otherwise finish the hot part first, then add some cold water to the kettle to bring it down to about 70°C (some people suggest room-temperature water), and check with a thermometer."
+        },
+        {
+          "h": "Practical tips",
+          "p": "The valve being closed means immersion, so make sure the dripper is seated and the valve is shut. After opening the valve, let the coffee drain completely. Grind a little finer than for a normal pour-over: the original's sources suggest slightly finer, and the 2025 demonstration uses 28 clicks on a Comandante C40. If the drawdown runs well past the recipe's time, grind coarser next time."
+        },
+        {
+          "h": "Which version to try",
+          "p": "Want fewer steps and a first try? Take the original. Want the fuller four-stage flow and don't mind the extra time? Take the 2025 update. Both need two water temperatures, so use a bean you know the first time."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Tetsu Kasuya's 2025 update video (YouTube)",
+          "url": "https://youtu.be/4FeUp_zNiiY"
+        },
+        {
+          "label": "Outpost Coffee: Kasuya's Hario Switch recipe",
+          "url": "https://outpostcoffee.com/blogs/brew-at-home/tetsu-kasuyas-hario-switch-recipe-for-perfect-coffee"
+        },
+        {
+          "label": "Honest Coffee Guide: Kasuya hybrid method",
+          "url": "https://honestcoffeeguide.com/brew-recipes/tetsu-kasuya-hybrid-method/"
+        },
+        {
+          "label": "vocus: Devil's Recipe explained (Chinese)",
+          "url": "https://vocus.cc/article/64820ec4fd89780001fade37"
+        }
+      ]
+    }
   }
 }
