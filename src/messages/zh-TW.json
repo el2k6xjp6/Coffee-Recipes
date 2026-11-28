@@ -28,7 +28,10 @@
     "recipes_title": "食譜",
     "recipe_count": "共 {count} 個食譜",
     "filter_beginner": "新手友善",
-    "filter_favorites": "收藏"
+    "filter_favorites": "收藏",
+    "tune_title": "喝完，調整下一杯",
+    "tune_desc": "每次沖完告訴我們味道如何。我們會記住，下次打開這個食譜時提醒你該調整什麼，4:6 還附上粕谷哲本人的調法。",
+    "tune_example": "舉例"
   },
   "recipes": {
     "tetsu_46": {
@@ -227,7 +230,10 @@
     "reset_dose": "恢復預設 {dose}g",
     "favorite_add": "加入收藏",
     "favorite_remove": "取消收藏",
-    "related_title": "其他推薦食譜"
+    "related_title": "其他推薦食譜",
+    "share": "分享這個食譜",
+    "share_copied": "已複製連結",
+    "share_manual": "請複製這個連結"
   },
   "Timer": {
     "pour_to": "倒到",

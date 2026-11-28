@@ -18,6 +18,7 @@ export default async function IndexPage({
   const jsonLd = await generateWebSiteJsonLd(locale);
   const t = await getTranslations("Index");
   const tGuide = await getTranslations("BrewGuide");
+  const tFeedback = await getTranslations("Feedback");
 
   const howSteps = [
     { icon: BookOpen, title: t("how_1_title"), desc: t("how_1_desc") },
@@ -83,6 +84,40 @@ export default async function IndexPage({
               </li>
             ))}
           </ol>
+        </section>
+
+        {/* 沖完調整：最有特色的功能，放到明面上 */}
+        <section aria-labelledby="tune-title" className="pb-16">
+          <div className="rounded-3xl border border-amber-500/20 bg-amber-500/[0.04] p-6 sm:p-8">
+            <h2 id="tune-title" className="text-2xl font-black tracking-tight">
+              {t("tune_title")}
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
+              {t("tune_desc")}
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-hidden="true">
+              {["sour", "bitter", "weak", "strong", "fast", "slow", "good"].map(
+                (issue) => (
+                  <li
+                    key={issue}
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
+                      issue === "sour"
+                        ? "border-amber-500 bg-amber-500 text-zinc-950"
+                        : "border-white/10 text-zinc-400"
+                    }`}
+                  >
+                    {tFeedback(`issue_${issue}`)}
+                  </li>
+                ),
+              )}
+            </ul>
+            <p className="mt-4 rounded-2xl border border-white/[0.08] bg-zinc-900/70 p-4 text-sm leading-relaxed text-zinc-200">
+              <span className="mr-2 text-xs font-bold text-amber-400">
+                {t("tune_example")}
+              </span>
+              {tFeedback("advice_sour")}
+            </p>
+          </div>
         </section>
 
         {/* 食譜 */}

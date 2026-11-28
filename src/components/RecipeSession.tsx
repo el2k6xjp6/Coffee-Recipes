@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Recipe } from "@/types/recipes";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -44,6 +44,7 @@ const FOUR_SIX_STRENGTH_KEY = "coffee-timer:46:strength";
 import BrewTimer from "./BrewTimer";
 import SiteHeader from "./SiteHeader";
 import Footer from "./Footer";
+import ShareButton from "./ShareButton";
 import GrindGuide from "./GrindGuide";
 import { getGuideForMethod } from "@/data/methods";
 import NoScaleGuide from "./NoScaleGuide";
@@ -100,6 +101,12 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
   const urlDose = urlDoseCleared ? null : clampDose(urlCoffee);
   const coffee = urlDose ?? clampDose(storedDose) ?? recipe.defaultCoffee;
 
+  // 連點 +/- 時，畫面還沒重繪就會再次觸發；用 ref 記住最新值才不會漏掉一次
+  const latestDose = useRef(coffee);
+  useEffect(() => {
+    latestDose.current = coffee;
+  }, [coffee]);
+
   if (brewing) {
     return (
       <BrewTimer
@@ -112,9 +119,12 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
 
   const changeCoffee = (next: number) => {
     const value = Math.min(MAX_COFFEE, Math.max(MIN_COFFEE, Math.round(next)));
+    latestDose.current = value;
     setUrlDoseCleared(true); // 使用者手動調整後，以記住的值為準
     setStoredDose(value === recipe.defaultCoffee ? null : value);
   };
+  const stepCoffee = (delta: number) =>
+    changeCoffee(latestDose.current + delta);
 
   const totalWater = getTotalWater(recipe, coffee);
   const secondaryTemp = getSecondaryTemp(recipe);
@@ -185,17 +195,26 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
                 {tR(`difficulty_${recipe.difficulty}`)}
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => toggleFavorite(recipe.id)}
-              aria-pressed={isFavorite}
-              aria-label={tR(isFavorite ? "favorite_remove" : "favorite_add")}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition-colors active:scale-90 ${
-                isFavorite ? "text-rose-400" : "text-zinc-500 hover:text-white"
-              }`}
-            >
-              <Heart size={18} fill={isFavorite ? "currentColor" : "none"} />
-            </button>
+            <div className="flex items-center gap-2">
+              <ShareButton
+                title={t(recipe.nameKey)}
+                coffee={coffee}
+                defaultCoffee={recipe.defaultCoffee}
+              />
+              <button
+                type="button"
+                onClick={() => toggleFavorite(recipe.id)}
+                aria-pressed={isFavorite}
+                aria-label={tR(isFavorite ? "favorite_remove" : "favorite_add")}
+                className={`flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition-colors active:scale-90 ${
+                  isFavorite
+                    ? "text-rose-400"
+                    : "text-zinc-500 hover:text-white"
+                }`}
+              >
+                <Heart size={18} fill={isFavorite ? "currentColor" : "none"} />
+              </button>
+            </div>
           </div>
           <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">
             {t(recipe.nameKey)}
@@ -234,7 +253,7 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
             </span>
             <div className="flex items-center gap-3">
               <button
-                onClick={() => changeCoffee(coffee - 1)}
+                onClick={() => stepCoffee(-1)}
                 aria-label={tR("decrease")}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:bg-white/5 active:scale-95"
               >
@@ -256,7 +275,7 @@ export default function RecipeSession({ recipe }: { recipe: Recipe }) {
                 <span className="text-sm font-bold text-zinc-500">g</span>
               </label>
               <button
-                onClick={() => changeCoffee(coffee + 1)}
+                onClick={() => stepCoffee(1)}
                 aria-label={tR("increase")}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:bg-white/5 active:scale-95"
               >

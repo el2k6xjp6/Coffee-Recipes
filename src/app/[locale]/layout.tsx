@@ -12,7 +12,8 @@ export const dynamicParams = false;
 import "../globals.css";
 import { Metadata, Viewport } from "next";
 import { BASE_NAMESPACES, pickMessages } from "@/i18n/clientMessages";
-import { BASE_URL } from "@/utils/seo"; // 1. 引入型別
+import { BASE_URL } from "@/utils/seo";
+import { SITE_NAME, getHomeMeta } from "@/utils/siteMeta"; // 1. 引入型別
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,16 +47,13 @@ export async function generateMetadata({
   const baseUrl = BASE_URL;
 
   const isZh = locale === "zh-TW";
-  const siteName = "Coffee Brew Timer";
-  const defaultTitle = isZh ? `手沖咖啡計時器 | ${siteName}` : siteName;
-  const description = isZh
-    ? "開源手沖咖啡計時器與食譜，支援 V60、Switch、Aeropress 等多種沖煮法。"
-    : "Your open-source coffee brewing companion. Recipes and timer for V60, Switch, Aeropress, and more.";
+  const siteName = SITE_NAME;
+  const { title: defaultTitle, description } = getHomeMeta(locale);
 
   return {
     title: {
       default: defaultTitle,
-      template: isZh ? `%s | ${siteName}` : `%s | ${siteName}`,
+      template: `%s | ${siteName}`,
     },
     description,
     metadataBase: new URL(baseUrl),
@@ -71,7 +69,7 @@ export async function generateMetadata({
       title: defaultTitle,
       description,
       url: `${baseUrl}/${locale}`,
-      siteName: "Coffee Brew Timer",
+      siteName,
       locale: isZh ? "zh_TW" : "en_US",
       type: "website",
     },

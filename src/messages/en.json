@@ -28,7 +28,10 @@
     "recipes_title": "Recipes",
     "recipe_count": "{count} recipes",
     "filter_beginner": "Beginner-friendly",
-    "filter_favorites": "Favorites"
+    "filter_favorites": "Favorites",
+    "tune_title": "Taste it, then tune the next cup",
+    "tune_desc": "After each brew, tell us how it tasted. We remember it and remind you what to change the next time you open that recipe — including Tetsu Kasuya's own tuning rules for the 4:6 method.",
+    "tune_example": "For example"
   },
   "recipes": {
     "tetsu_46": {
@@ -227,7 +230,10 @@
     "reset_dose": "Reset to {dose}g",
     "favorite_add": "Save to favorites",
     "favorite_remove": "Remove from favorites",
-    "related_title": "More recipes to try"
+    "related_title": "More recipes to try",
+    "share": "Share this recipe",
+    "share_copied": "Link copied",
+    "share_manual": "Copy this link"
   },
   "Timer": {
     "pour_to": "Pour to",

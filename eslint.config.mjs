@@ -15,6 +15,9 @@ const eslintConfig = defineConfig([
     "**/google*.html",
     "**/sw.js",
     "**/workbox-*.js",
+    // wrangler pages dev 的本機暫存
+    ".wrangler/**",
+    "**/swe-worker-*.js",
   ]),
 ]);
 
