@@ -66,6 +66,7 @@ pnpm build && npx wrangler pages dev out
 | `src/messages/*.json`        | Translations (`en`, `zh-TW`).                                                   |
 | `src/i18n/clientMessages.ts` | Which translation namespaces are sent to the browser.                           |
 | `src/utils/seo.ts`           | Structured data (JSON-LD) and the site URL.                                     |
+| `ATTRIBUTION.md`             | Credits for every recipe. The table is generated: run `pnpm attribution`.       |
 
 ## Adding a recipe
 
@@ -80,7 +81,8 @@ pnpm build && npx wrangler pages dev out
    - `grinderSettings`: only when the source names a grinder setting.
    - `feedbackTips`: recipe-specific adjustment advice.
 5. If the recipe uses a new brewer, add it to a guide in `src/data/methods.ts`.
-6. Run `pnpm test`: it checks step order, water, pour windows, total time and translations for every recipe.
+6. Run `pnpm attribution` to update the credits table in `ATTRIBUTION.md` from the recipe data.
+7. Run `pnpm test`: it checks step order, water, pour windows, total time and translations for every recipe.
 
 If a client component starts using a new translation namespace, add it to `src/i18n/clientMessages.ts`, otherwise the key name is shown instead of the text.
 

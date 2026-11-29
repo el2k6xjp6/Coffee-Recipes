@@ -6,6 +6,8 @@
 
 The recipes on this site were created by the people credited on each recipe page. This project only **collects, translates and turns them into a step-by-step timer**; it does not claim ownership of any recipe, method, video or article. Every recipe links to its original source — **please go there for the full story, the original explanation and the author's own work.**
 
+<!-- attribution-table:start -->
+
 | Recipe                           | Credited to           | Source                                                                                                       | Note                   |
 | -------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------- |
 | Devil's Recipe (2025 Update)     | Tetsu Kasuya          | <https://youtu.be/4FeUp_zNiiY>                                                                               |                        |
@@ -24,6 +26,8 @@ The recipes on this site were created by the people credited on each recipe page
 | Du Jianing's Origami (2019 WBrC) | Du Jianing            | <https://theroasterspack.com/blogs/news/origami-dripper-our-extensive-guide-with-recipes>                    | ⚠️ timings unconfirmed |
 | Hario Siphon                     | Hario                 | <https://www.hario.co.uk/pages/brew-guides-syphon>                                                           |                        |
 | Better Moka Pot                  | James Hoffmann        | <https://openculture.com/2022/12/how-to-make-coffee-in-the-bialetti-moka-pot-the-ultimate-techique.html>     | ⚠️ timings unconfirmed |
+
+<!-- attribution-table:end -->
 
 Notes:
 

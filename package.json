@@ -11,7 +11,8 @@
     "prettier": "prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "attribution": "tsx scripts/generate-attribution.ts"
   },
   "dependencies": {
     "lucide-react": "^0.563.0",
@@ -32,6 +33,7 @@
     "prettier-plugin-tailwindcss": "^0.7.2",
     "serwist": "^9.6.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   },
