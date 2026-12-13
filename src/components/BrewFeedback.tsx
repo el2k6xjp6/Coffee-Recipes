@@ -100,7 +100,7 @@ export function FeedbackReminder({ recipe }: { recipe: Recipe }) {
       <button
         onClick={() => setIssue(null)}
         aria-label={t("dismiss")}
-        className="absolute top-1 right-1 flex h-10 w-10 items-center justify-center rounded-full text-zinc-500 hover:bg-white/5 hover:text-white"
+        className="absolute top-0 right-0 flex h-11 w-11 items-center justify-center rounded-full text-zinc-500 hover:bg-white/5 hover:text-white"
       >
         <X size={16} aria-hidden="true" />
       </button>

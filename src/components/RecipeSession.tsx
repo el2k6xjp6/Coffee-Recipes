@@ -213,7 +213,7 @@ export default function RecipeSession({
                 onClick={() => toggleFavorite(recipe.id)}
                 aria-pressed={isFavorite}
                 aria-label={tR(isFavorite ? "favorite_remove" : "favorite_add")}
-                className={`flex h-10 w-10 items-center justify-center rounded-full border border-white/10 transition-colors active:scale-90 ${
+                className={`flex h-11 w-11 items-center justify-center rounded-full border border-white/10 transition-colors active:scale-90 ${
                   isFavorite
                     ? "text-rose-400"
                     : "text-zinc-500 hover:text-white"
@@ -262,7 +262,7 @@ export default function RecipeSession({
               <button
                 onClick={() => stepCoffee(-1)}
                 aria-label={tR("decrease")}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:bg-white/5 active:scale-95"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:bg-white/5 active:scale-95"
               >
                 <Minus size={16} />
               </button>
@@ -284,7 +284,7 @@ export default function RecipeSession({
               <button
                 onClick={() => stepCoffee(1)}
                 aria-label={tR("increase")}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:bg-white/5 active:scale-95"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:bg-white/5 active:scale-95"
               >
                 <Plus size={16} />
               </button>

@@ -11,7 +11,7 @@ export default function SupportButton({ size = "md" }: { size?: "sm" | "md" }) {
       href={SUPPORT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 rounded-full bg-amber-500 font-bold text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.25)] transition-transform hover:scale-105 active:scale-95 ${
+      className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-amber-500 font-bold text-zinc-950 shadow-[0_0_20px_rgba(245,158,11,0.25)] transition-transform hover:scale-105 active:scale-95 ${
         size === "sm" ? "px-4 py-2 text-xs" : "px-5 py-2.5 text-sm"
       }`}
     >

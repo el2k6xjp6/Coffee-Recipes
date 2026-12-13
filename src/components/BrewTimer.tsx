@@ -221,7 +221,7 @@ export default function BrewTimer({
         <button
           onClick={onExit}
           aria-label={tTimer("back")}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:text-white"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:text-white"
         >
           <ArrowLeft size={18} />
         </button>
@@ -236,7 +236,7 @@ export default function BrewTimer({
         <button
           onClick={() => setSoundOn((s) => !s)}
           aria-label={soundOn ? tTimer("sound_on") : tTimer("sound_off")}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:text-white"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:text-white"
         >
           {soundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}
         </button>

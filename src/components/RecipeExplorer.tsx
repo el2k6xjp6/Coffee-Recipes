@@ -52,7 +52,7 @@ export default function RecipeExplorer({ recipes }: { recipes: Recipe[] }) {
   });
 
   const chip = (active: boolean) =>
-    `shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-all ${
+    `inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-bold transition-all ${
       active
         ? "border-amber-500 bg-amber-500 text-zinc-950"
         : "border-white/10 text-zinc-400 hover:border-white/20 hover:text-white"

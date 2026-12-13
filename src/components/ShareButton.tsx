@@ -65,7 +65,7 @@ export default function ShareButton({
       type="button"
       onClick={share}
       aria-label={t("share")}
-      className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-500 transition-colors hover:text-white active:scale-90"
+      className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-zinc-500 transition-colors hover:text-white active:scale-90"
     >
       {copied ? (
         <Check size={18} className="text-green-400" />

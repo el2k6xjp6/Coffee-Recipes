@@ -50,7 +50,7 @@ export default function RecipeCard({
         className="flex h-full flex-col rounded-3xl border border-white/[0.08] bg-zinc-900/50 p-6 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-amber-500/30 group-hover:bg-zinc-900"
       >
         {/* 器具類型 + 難度（右側留給收藏按鈕） */}
-        <div className="mb-4 flex flex-wrap items-center gap-1.5 pr-10">
+        <div className="mb-4 flex flex-wrap items-center gap-1.5 pr-12">
           <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold tracking-widest text-amber-400 uppercase">
             {tMethods(recipe.method)}
           </span>
@@ -134,7 +134,7 @@ export default function RecipeCard({
         aria-label={t(
           isFavorite ? "Recipe.favorite_remove" : "Recipe.favorite_add",
         )}
-        className={`absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full transition-all group-hover:-translate-y-0.5 active:scale-90 ${
+        className={`absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-full transition-all group-hover:-translate-y-0.5 active:scale-90 ${
           isFavorite
             ? "text-rose-400"
             : "text-zinc-600 hover:bg-white/5 hover:text-zinc-300"

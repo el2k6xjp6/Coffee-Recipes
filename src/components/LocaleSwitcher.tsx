@@ -24,7 +24,7 @@ export default function LocaleSwitcher() {
     <button
       onClick={toggleLocale}
       aria-label={locale === "en" ? "切換為繁體中文" : "Switch to English"}
-      className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
+      className="flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-xs font-semibold text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
     >
       <Languages size={14} />
       {locale === "en" ? "中文" : "EN"}
