@@ -120,7 +120,10 @@ export default async function BrewGuidePage({ params }: Props) {
           aria-label="breadcrumb"
           className="mt-6 flex items-center gap-1 text-sm text-zinc-500"
         >
-          <Link href="/" className="hover:text-white">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 min-w-11 items-center hover:text-white"
+          >
             {t("BrewGuide.breadcrumb_home")}
           </Link>
           <ChevronRight size={14} />
@@ -206,7 +209,7 @@ export default async function BrewGuidePage({ params }: Props) {
                     href={link.url}
                     target="_blank"
                     rel="sponsored noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-amber-300 hover:underline"
+                    className="inline-flex min-h-11 items-center gap-1 text-sm text-amber-300 hover:underline"
                   >
                     {link.label} <ExternalLink size={12} />
                   </a>
@@ -232,7 +235,7 @@ export default async function BrewGuidePage({ params }: Props) {
                     href={ref.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-zinc-400 underline-offset-4 hover:text-white hover:underline"
+                    className="inline-flex min-h-11 items-center gap-1 text-sm text-zinc-400 underline-offset-4 hover:text-white hover:underline"
                   >
                     {ref.label} <ExternalLink size={12} />
                   </a>

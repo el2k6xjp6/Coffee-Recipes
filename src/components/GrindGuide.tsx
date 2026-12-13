@@ -51,7 +51,7 @@ export default function GrindGuide({ recipe }: { recipe: Recipe }) {
           <select
             value={grinder?.id ?? ""}
             onChange={(e) => writeStored(GRINDER_KEY, e.target.value || null)}
-            className="min-w-0 rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-sm font-semibold text-white focus:border-amber-500 focus:outline-none"
+            className="min-h-11 min-w-0 rounded-xl border border-white/10 bg-zinc-950 px-3 text-sm font-semibold text-white focus:border-amber-500 focus:outline-none"
           >
             <option value="">{t("select_placeholder")}</option>
             {grinders.map((g) => (
@@ -93,7 +93,7 @@ export default function GrindGuide({ recipe }: { recipe: Recipe }) {
                 href={grinder.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-zinc-500 hover:text-white"
+                className="inline-flex min-h-11 items-center gap-0.5 text-zinc-500 hover:text-white"
               >
                 Honest Coffee Guide <ExternalLink size={10} />
               </a>

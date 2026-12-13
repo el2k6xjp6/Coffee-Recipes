@@ -48,7 +48,7 @@ export default async function RecipeExplainer({
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-zinc-400 underline-offset-4 hover:text-white hover:underline"
+                className="inline-flex min-h-11 items-center gap-1 text-sm text-zinc-400 underline-offset-4 hover:text-white hover:underline"
               >
                 {source.label}
                 <ExternalLink size={12} />

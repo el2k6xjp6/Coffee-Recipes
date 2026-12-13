@@ -168,7 +168,7 @@ export default function RecipeSession({
       <main className="mx-auto max-w-2xl px-5">
         <Link
           href="/"
-          className="mt-6 inline-flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-white"
+          className="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-white"
         >
           <ArrowLeft size={14} />
           {tR("back")}
@@ -181,7 +181,7 @@ export default function RecipeSession({
               {guide ? (
                 <Link
                   href={`/brew/${guide.slug}`}
-                  className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold tracking-widest text-amber-400 uppercase transition-colors hover:bg-amber-500/20"
+                  className="relative rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold tracking-widest text-amber-400 uppercase transition-colors after:absolute after:inset-x-0 after:-inset-y-3 hover:bg-amber-500/20"
                 >
                   {tMethods(recipe.method)} ›
                 </Link>
@@ -233,7 +233,7 @@ export default function RecipeSession({
                 href={recipe.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-zinc-400 underline-offset-4 hover:text-white hover:underline"
+                className="inline-flex min-h-11 items-center gap-1 text-zinc-400 underline-offset-4 hover:text-white hover:underline"
               >
                 {tR("source")}
                 <ExternalLink size={12} />
@@ -277,7 +277,7 @@ export default function RecipeSession({
                     changeCoffee(Number(e.target.value) || MIN_COFFEE)
                   }
                   aria-label={tR("dose")}
-                  className="w-14 bg-transparent text-center text-3xl font-black tabular-nums focus:outline-none focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="h-11 w-14 bg-transparent text-center text-3xl font-black tabular-nums focus:outline-none focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-amber-400"
                 />
                 <span className="text-sm font-bold text-zinc-500">g</span>
               </label>

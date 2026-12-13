@@ -34,7 +34,7 @@ function Segmented<T extends string>({
             role="radio"
             aria-checked={value === option}
             onClick={() => onChange(option)}
-            className={`rounded-xl px-2 py-2.5 text-sm font-bold transition-all ${
+            className={`min-h-11 rounded-xl px-2 text-sm font-bold transition-all ${
               value === option
                 ? "bg-amber-500 text-zinc-950"
                 : "text-zinc-400 hover:text-white"

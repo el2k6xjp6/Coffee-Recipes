@@ -50,7 +50,7 @@ export default function NoScaleGuide({ currentId }: { currentId: string }) {
               <li key={r.id}>
                 <Link
                   href={`/recipe/${r.id}`}
-                  className="inline-block rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-300 hover:border-amber-500/40 hover:text-white"
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/10 px-3 text-xs text-zinc-300 hover:border-amber-500/40 hover:text-white"
                 >
                   {t(r.nameKey)}
                 </Link>
