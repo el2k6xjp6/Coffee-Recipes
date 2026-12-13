@@ -36,7 +36,7 @@ export default function Footer() {
       </div>
 
       {/* 3. 版權宣告 & 版本號 */}
-      <div className="flex flex-col items-center gap-1 text-[10px] tracking-widest text-zinc-600 uppercase">
+      <div className="flex flex-col items-center gap-1 text-[11px] tracking-widest text-zinc-600 uppercase">
         <p>© 2026 Coffee Timer</p>
         <a
           href="https://github.com/el2k6xjp6/Coffee-Recipes/blob/main/ATTRIBUTION.md"

@@ -274,7 +274,9 @@ export default function BrewTimer({
           </div>
         ) : isDone ? (
           <>
-            <p className="text-5xl">☕</p>
+            <p className="text-5xl" aria-hidden="true">
+              ☕
+            </p>
             <p className="mt-4 text-2xl font-black">{tTimer("done")}</p>
             <p className="mt-2 text-sm text-zinc-500 tabular-nums">
               {formatTime(seconds)}

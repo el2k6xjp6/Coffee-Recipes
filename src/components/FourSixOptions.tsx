@@ -80,7 +80,7 @@ export default function FourSixOptions({
           render={(v) => (
             <span className="flex flex-col items-center leading-tight">
               {t(`strength_${v}`)}
-              <span className="text-[10px] font-semibold opacity-70">
+              <span className="text-[11px] font-semibold opacity-70">
                 {t("pours", { count: STRENGTH_POURS[v] })}
               </span>
             </span>

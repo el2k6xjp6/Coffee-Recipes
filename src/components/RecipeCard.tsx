@@ -51,11 +51,11 @@ export default function RecipeCard({
       >
         {/* 器具類型 + 難度（右側留給收藏按鈕） */}
         <div className="mb-4 flex flex-wrap items-center gap-1.5 pr-10">
-          <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-400 uppercase">
+          <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold tracking-widest text-amber-400 uppercase">
             {tMethods(recipe.method)}
           </span>
           <span
-            className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${DIFFICULTY_STYLE[recipe.difficulty]}`}
+            className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${DIFFICULTY_STYLE[recipe.difficulty]}`}
           >
             {t(`Recipe.difficulty_${recipe.difficulty}`)}
           </span>

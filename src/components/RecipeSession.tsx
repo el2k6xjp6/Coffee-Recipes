@@ -181,17 +181,17 @@ export default function RecipeSession({
               {guide ? (
                 <Link
                   href={`/brew/${guide.slug}`}
-                  className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-400 uppercase transition-colors hover:bg-amber-500/20"
+                  className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold tracking-widest text-amber-400 uppercase transition-colors hover:bg-amber-500/20"
                 >
                   {tMethods(recipe.method)} ›
                 </Link>
               ) : (
-                <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-400 uppercase">
+                <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold tracking-widest text-amber-400 uppercase">
                   {tMethods(recipe.method)}
                 </span>
               )}
               <span
-                className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
+                className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
                   recipe.difficulty === "beginner"
                     ? "bg-green-500/10 text-green-400"
                     : recipe.difficulty === "advanced"
@@ -277,7 +277,7 @@ export default function RecipeSession({
                     changeCoffee(Number(e.target.value) || MIN_COFFEE)
                   }
                   aria-label={tR("dose")}
-                  className="w-14 bg-transparent text-center text-3xl font-black tabular-nums focus:outline-none"
+                  className="w-14 bg-transparent text-center text-3xl font-black tabular-nums focus:outline-none focus-visible:rounded-md focus-visible:ring-2 focus-visible:ring-amber-400"
                 />
                 <span className="text-sm font-bold text-zinc-500">g</span>
               </label>
